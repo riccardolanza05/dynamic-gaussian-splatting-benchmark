@@ -35,7 +35,7 @@ The method remains one of the five studied ([METHODOLOGY.md](METHODOLOGY.md) §1
 
 ### 1.2 Dataset and hardware
 
-**Dataset.** N3DV, six scenes (`coffee_martini`, `cook_spinach`, `cut_roasted_beef`, `flame_salmon_1`, `flame_steak`, `sear_steak`), about 20 synchronised cameras (the release filtered out unsynchronised streams, so the number varies by scene), 300 frames at 30 fps, native 2704×2028.
+**Dataset.** N3DV, six scenes (`coffee_martini`, `cook_spinach`, `cut_roasted_beef`, `flame_salmon_1`, `flame_steak`, `sear_steak`), 18 to 21 cameras per scene (the release left out the cameras it could not synchronise, so the number varies by scene), 300 frames at 30 fps, native 2704×2028. **One camera that remains is not synchronised**: `cam13` of `coffee_martini` (dataset issue [facebookresearch/Neural_3D_Video#5](https://github.com/facebookresearch/Neural_3D_Video/issues/5), open; the dataset's maintainer suggests excluding it). The three repositories use it as released, and so does this study ([OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §11).
 
 **Hardware.** A single cloud GPU, on a [lightning.ai](https://lightning.ai) Studio. The monocular study ran on a Google Colab Tesla T4; the multi-view runs are not tied to that machine, and the notebooks work unchanged on a Studio, on Colab or on any Linux machine with an NVIDIA card (see the [running notes in the README](../README.md#running-on-a-cloud-gpu-over-ssh)).
 

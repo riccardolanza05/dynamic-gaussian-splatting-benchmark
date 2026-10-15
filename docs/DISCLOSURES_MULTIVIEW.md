@@ -148,6 +148,10 @@ Two runs at full budget, at 300 frames, before the six scenes: one per open ques
 * **Rendering of notebook 07 failed on a fresh environment**: `test.py` needs scikit-image, which the setup did not install, and calls it in a way current versions reject. The notebook now installs it and runs `test.py` through the launcher of §6. Rendering also asks for the snapshot the run saved (`--test_iteration` = the budget), since the per-scene `test_iteration` of the official config is not saved by a run of the benchmark.
 * **Preparation on a CPU machine.** `--set PREPARE_ONLY=true` prepares a scene (frames, COLMAP, conversion) and stops before training, so that the 300 per-frame COLMAP runs of Spacetime Gaussians (75 minutes for `flame_salmon_1` on 16 vCPUs) are not paid at GPU prices.
 
+### 2026-10-15
+
+* **"About 20 synchronised cameras" was not true of every camera.** `cam13` of `coffee_martini` is not synchronised (dataset issue #5, open). The three repositories use it as released, and so does the study ([OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §11). The methodology now says so.
+
 ### 2026-10-09 (check of the LPIPS code)
 
 * **"LPIPS (VGG), as reported in all the papers" was wrong for this dataset.** On N3DV, 4DGS native-4D and Spacetime Gaussians report LPIPS with AlexNet, and 4DGaussians does not state its backbone. The notebooks now record both backbones (§3).

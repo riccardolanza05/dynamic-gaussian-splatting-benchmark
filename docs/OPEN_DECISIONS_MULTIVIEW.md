@@ -15,6 +15,7 @@ The decisions keep their original numbers, because the code and the other docume
 | [7](#7-protocol-b-on-the-300-frame-window) | Protocol B on the 300-frame window | **settled 2026-10-13** by decision 2: with one Spacetime Gaussians model, Protocol B is defined on 300 frames for all three methods | notebook 07 accepts a Protocol B run when the window is one model; the targets are still empty |
 | [8](#8-a-temporally-subsampled-window) | A temporally subsampled window (one frame in six) | **decided 2026-10-13**: not run | not implemented |
 | [9](#9-lpips-backend) | LPIPS: which code computes it | **decided 2026-10-09**: the module the three repositories bundle, which was verified to be the same in all three | `lpipsPyTorch` from each repository, VGG as `lpips` and AlexNet as `lpips_alex` |
+| [11](#11-the-unsynchronised-camera-of-coffee_martini) | `cam13` of `coffee_martini`, which is not synchronised | **decided 2026-10-15**: used as released, as the three repositories do | no camera is excluded |
 | [10](#10-how-many-views-protocol-b-evaluates) | How many views Protocol B evaluates to decide when to stop | **open** (2026-10-14), to be discussed with the project's collaborators before the Protocol B runs | all of them (300 views) |
 
 **Irreversible ones.** Changing the GPU (4) or the main window (2) after the runs means rerunning everything. The others are a knob, one notebook to rerun, extra runs in separate folders, or an analysis step.
@@ -421,6 +422,20 @@ A possible extension, not costed: the frames that were skipped are available as 
 * **C — let it replace the contiguous 50-frame study.** Protocol B would then run on a window that is representative of the whole scene, at the same cost.
 
 **Decided:** A.
+
+---
+
+## 11. The unsynchronised camera of `coffee_martini`
+
+**Where:** nowhere: no notebook excludes a camera.
+
+**Decided 2026-10-15: `cam13` of `coffee_martini` is used as released, by all three methods.**
+
+**The problem.** The dataset's README says the released cameras are synchronised, but `cam13` of `coffee_martini` is visibly out of step with the others (dataset issue [facebookresearch/Neural_3D_Video#5](https://github.com/facebookresearch/Neural_3D_Video/issues/5), still open). There the maintainer advises: "Before the issue being sorted out specifically for the coffee_martini scene, please simply exclude this camera and its pose in the sorted index order." Some methods do (the issue that raised it with Spacetime Gaussians cites MixVoxels and K-Planes).
+
+**What the three repositories do: they use it.** The Spacetime Gaussians authors confirm it ("Yes, we used cam13", "We trained our model as what nerual 3d dataset provided", issue [#105](https://github.com/oppo-us-research/SpacetimeGaussians/issues/105)). The N3DV readers of 4DGaussians (`scene/neural_3D_dataset_NDC.py`) and the converter of 4DGS native-4D (`scripts/n3v2blender.py`) exclude no camera but the held-out one.
+
+**Why as released.** It is what produced the published numbers the study compares with, and the same data reaches the three methods. Excluding it would be a fairer input, but one no paper of the three used. Its effect, if any, is limited to one scene and is the same for the three methods; it is declared next to the results.
 
 ---
 
