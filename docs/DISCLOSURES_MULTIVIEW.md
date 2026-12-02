@@ -152,6 +152,11 @@ Two runs at full budget, at 300 frames, before the six scenes: one per open ques
 
 * **"About 20 synchronised cameras" was not true of every camera.** `cam13` of `coffee_martini` is not synchronised (dataset issue #5, open). The three repositories use it as released, and so does the study ([OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §11). The methodology now says so.
 
+### 2026-12-02
+
+* **Notebook 06 could not render its model.** Its two rendering scripts (section 5, and the videos at the end of a run) passed `chkpnt_best.pth` to `Scene` as `loaded_pth`, which hands it to `create_from_pth()`. That function reads a dictionary of initial points; the checkpoint written by training is the tuple `(capture(), iteration)`. Found on a CPU, by calling the repository's own function on such a checkpoint (`TypeError`), before these scripts had run on a GPU. Both scripts now build the scene without `loaded_pth` and load the model with the repository's `restore()`, as `train.py` does to resume from a checkpoint; no repository file is changed (the monocular notebook had patched `scene/__init__.py` for the same reason). No measurement is affected: training never uses `loaded_pth`, which is empty in the six N3DV configs.
+* **The model size per sample is measured, not estimated** ([METHODOLOGY_MULTIVIEW.md](METHODOLOGY_MULTIVIEW.md) §3). Which files and tensors count as the model is checked on a GPU by tracing the files the official rendering opens and rendering a copy reduced to them, which must give byte-identical images. Reading the code already shows that 4DGaussians' `deformation_table.pth` and `deformation_accum.pth`, which its loader reads when they exist, are used only by densification and pruning, never by the renderer.
+
 ### 2026-10-09 (check of the LPIPS code)
 
 * **"LPIPS (VGG), as reported in all the papers" was wrong for this dataset.** On N3DV, 4DGS native-4D and Spacetime Gaussians report LPIPS with AlexNet, and 4DGaussians does not state its backbone. The notebooks now record both backbones (§3).

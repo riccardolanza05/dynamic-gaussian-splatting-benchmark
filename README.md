@@ -121,7 +121,7 @@ This regenerates every CSV table, the 46 figures (PNG and PDF) and `dashboard_da
 
 ## Multi-view study (Neural 3D Video)
 
-The monocular study covers only methods that accept single-camera input. The benchmark is extended to **N3DV**: about 20 synchronised cameras, `cam00` held out for testing, 1352×1014, six scenes of 300 frames each.
+The monocular study covers only methods that accept single-camera input. The benchmark is extended to **N3DV**: 18 to 21 fixed cameras per scene, synchronised except `cam13` of `coffee_martini` ([decision 11](docs/OPEN_DECISIONS_MULTIVIEW.md#11-the-unsynchronised-camera-of-coffee_martini)), `cam00` held out for testing, 1352×1014, six scenes of 300 frames each.
 
 | Method | Paper | Official code | Notebook |
 |---|---|---|---|

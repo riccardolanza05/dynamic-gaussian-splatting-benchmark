@@ -16,7 +16,8 @@ The decisions keep their original numbers, because the code and the other docume
 | [8](#8-a-temporally-subsampled-window) | A temporally subsampled window (one frame in six) | **decided 2026-10-13**: not run | not implemented |
 | [9](#9-lpips-backend) | LPIPS: which code computes it | **decided 2026-10-09**: the module the three repositories bundle, which was verified to be the same in all three | `lpipsPyTorch` from each repository, VGG as `lpips` and AlexNet as `lpips_alex` |
 | [11](#11-the-unsynchronised-camera-of-coffee_martini) | `cam13` of `coffee_martini`, which is not synchronised | **decided 2026-10-15**: used as released, as the three repositories do | no camera is excluded |
-| [10](#10-how-many-views-protocol-b-evaluates) | How many views Protocol B evaluates to decide when to stop | **open** (2026-10-14), to be discussed with the project's collaborators before the Protocol B runs | all of them (300 views) |
+| [10](#10-how-many-views-protocol-b-evaluates) | How many views Protocol B evaluates to decide when to stop | **open** (2026-10-14), to be discussed with the project's collaborators before the Protocol B runs; mostly moot if decision 12 is adopted | all of them (300 views) |
+| [12](#12-protocol-b-read-on-the-protocol-a-curves) | Protocol B read on the Protocol A curves, with a few real Protocol B runs as a check | **proposed 2026-12-02** by the study owner, to be confirmed with the project's collaborators | the per-sample cost is recorded (peaks and model snapshots); the reading itself is an analysis step, not written yet |
 
 **Irreversible ones.** Changing the GPU (4) or the main window (2) after the runs means rerunning everything. The others are a knob, one notebook to rerun, extra runs in separate folders, or an analysis step.
 
@@ -33,7 +34,7 @@ Every method is scored on two axes: **quality** (PSNR, SSIM, LPIPS and L1 on the
 
 ### The dataset
 
-**N3DV** (*Neural 3D Video*): about 20 fixed, synchronised cameras film a kitchen with a person moving in it. Each scene is 300 frames, 10 seconds at 30 fps. Camera `cam00` is held out for testing, as the dataset's own README states.
+**N3DV** (*Neural 3D Video*): 18 to 21 fixed cameras, synchronised except `cam13` of `coffee_martini` (decision 11), film a kitchen with a person moving in it. Each scene is 300 frames, 10 seconds at 30 fps. Camera `cam00` is held out for testing, as the dataset's own README states.
 
 ### The three methods, in one line each
 
@@ -439,6 +440,33 @@ A possible extension, not costed: the frames that were skipped are available as 
 
 ---
 
+## 12. Protocol B read on the Protocol A curves
+
+**Where:** the analysis (to be written) and the monitor's per-sample cost ([METHODOLOGY_MULTIVIEW.md](METHODOLOGY_MULTIVIEW.md) §3, implemented).
+
+**Proposed 2026-12-02** by the study owner; to be confirmed with the project's collaborators before the Protocol B runs.
+
+**The idea.** A Protocol B run is the Protocol A run stopped earlier: the schedules of the three methods are fixed in steps, so the two follow the same trajectory until the stop (§6). The first time a method reaches the target can therefore be read on its Protocol A curve, interpolating between the two samples around it, and its cost read at that point, with no Protocol B training at all. This is option C of decision 7, which was set aside in October for the coarseness of the grid.
+
+**How well it works, measured on the monocular study**, where both protocols were run: for 23 method–scene pairs, the training time to the target read on the Protocol A curve (linear interpolation of the evaluation L1 between samples, 1 000 steps apart) against the first crossing of the real Protocol B run (sampled every 30 s):
+
+| | Median error | Within ±15% | Largest |
+|---|---|---|---|
+| interpolated on the A curve | 7% | 20 of 23 | +55% (Deformable 3DGS, `bouncingballs`), +36% (`lego`), −20% (`hellwarrior`) |
+| next A sample, no interpolation | 10% | 14 of 23 | +79% |
+
+Part of the error is not the method of reading but the difference between two runs: the two runs of a pair are separate trainings, and a single Protocol B run has the same run-to-run spread. The multi-view grid is relatively finer than the monocular one: about 6–7% of the expected time to the target, against 8–20%.
+
+**What it needs from the Protocol A runs**, and what is now recorded at every sample: time, images seen, peak VRAM and host memory up to the sample, and the model size measured on a snapshot of the model. These can only be recorded during the Protocol A runs: they are not recoverable afterwards.
+
+**Cautions.** The method that sets a scene's target reaches it on the flat part of its curve, where little noise in the L1 moves the crossing a lot; the rule of two consecutive samples below the target applies on the A curves as in Protocol B; and the reading is declared as such next to the results.
+
+**The check.** A few real Protocol B runs, for example two scenes with the three methods (about 10–15 credits), evaluated densely where the Protocol A curves place the crossing and sparsely before it, compare the two readings in the multi-view setting.
+
+**Cost.** No Protocol B training beyond the check: about 25–75 credits less than decision 10's options, which would leave room for repeated Protocol A runs (the run-to-run spread) or for the 50-frame study.
+
+---
+
 ## 10. How many views Protocol B evaluates
 
 **Where:** `MAX_EVAL_VIEWS` and `EVAL_EVERY_N_MINUTES` (0.5 for Protocol B), in cell 0.1 of the three notebooks.
@@ -456,6 +484,8 @@ Protocol B stops a run the first time the evaluation L1 meets the target, checke
 * **C — all 300 views, checked less often** (for example every 120 s). Same metric, coarser stopping time: the first crossing is known within 120 s of training instead of 30 s. Only a knob (`--set EVAL_EVERY_N_MINUTES=2`).
 
 **Current default:** A. **Recommendation:** B, which keeps the reported numbers identical in definition and fits the budget; the subset and its effect on the stopping step should be declared next to the results.
+
+**Update of 2026-12-02: the price.** The interruptible L4 now costs 1.30 credits per hour (0.97 on 2026-10-14; it is a spot price and moves). Re-estimated with the same assumptions and a 15% margin: about 78–87 credits for A, 38–43 for C, 34–39 for B; Protocol A itself rises to about 75–86. With A, Protocol A and B together would leave little of the budget; B and C leave about 60. Decision 12 would make this decision concern only the few check runs.
 
 ---
 
