@@ -194,3 +194,21 @@ The videos are for looking at the results. Nothing measured comes from them, and
 **Why.** The viewer contributes nothing to any measurement, it is the most repository-specific code in the monocular notebooks, and an N3DV model at 1352×1014 is a poor fit for streaming from a cloud runtime.
 
 **Consequence:** none for the results. One related gap is real: **rendering speed (FPS) is not measured** by this benchmark, in either study.
+
+---
+
+## 10. One 4DGS native-4D run was resumed after an interruption
+
+**What.** The Protocol A run of 4DGS native-4D on `sear_steak` (official budget: 30 000 steps, batch 4) was stopped by hand on 2026-12-04 at about step 22 240, to reconsider its cost: on the L4 the method grows from 300 000 to 2.65 M primitives by step 15 000 (densification without a cap, as in the official configuration), after which a step takes about 0.92 s, so a full run takes about 7.6 h. It was then **resumed from step 22 000**, instead of being trained again from step 0.
+
+**How.** At every sample the run had written the checkpoint `train.py` writes (`Scene.save`: the model with its optimizer state, METHODOLOGY_MULTIVIEW §3). The repository's `train.py` restarts from such a checkpoint with `--start_checkpoint`: `restore()` puts back the model, the optimizer state and the densification statistics, and the loop continues from the checkpoint's step, with the learning-rate schedule read from the step number. The notebooks do this when `RESUME_FROM` / `RESUME_ITERATION` are set (cell 0.1): the run's JSON keeps the samples up to step 22 000 as they were measured, the training, wall and overhead clocks continue from that sample, and the JSON records the resume (`resume`). The 240 or so steps trained after step 22 000 and before the stop are lost and trained again; their time is not counted.
+
+**What differs from an uninterrupted run.**
+
+* The random number generators and the order of the dataloader's batches after step 22 000 are not those an uninterrupted run would have drawn; the training is otherwise the same computation. This is the same kind of difference as another seed.
+* The VRAM and host-memory peaks of the samples before step 22 000 were lost with the stopped process (they are recorded at the end of a run), so `peak_vram_mb_so_far` and `peak_host_ram_mb_pss_so_far` are empty for those samples, and the run-level peaks are those of the resumed part. The resumed part is at the plateau of 2.65 M primitives reached at step 15 000, where the peaks are expected.
+* `process_wall_time_s` is the earlier run's wall time up to the sample at step 22 000 plus the resumed process.
+* `torch.load` in the repository's `train.py` refuses the checkpoint under PyTorch 2.8 (whose default became `weights_only=True`); the resumed process runs with PyTorch's own switch `TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1`. The repository's code is not patched.
+
+**Lean snapshots for the other scenes of native-4D.** With every snapshot holding the optimizer state, a native-4D run writes about 125 GB of snapshots. From the following runs on (`SNAPSHOT_OPTIMIZER = "latest"`), each snapshot keeps the model only, and the newest one also keeps the full checkpoint (`resume_state.pth`), so an interrupted run can still be resumed: about a third of the size. What is measured and rendered is unchanged: the model tensors of `chkpnt<N>.pth` are those of the full checkpoint, checked tensor by tensor with the repository's own code, and `restore(..., None)`, as the renderers call it, ignores the optimizer state. The resumed `sear_steak` run keeps full snapshots, like its first part.
+
