@@ -3,7 +3,7 @@
 A controlled, reproducible comparison of dynamic 3D Gaussian Splatting methods under one measurement protocol, on a single cloud GPU. Two studies share the same monitor and the same metrics:
 
 * **Monocular study** — three methods on the eight scenes of the D-NeRF synthetic dataset, on a free-tier Google Colab **Tesla T4**. **Complete**: 46 evaluable runs, 1 177 evaluation points, results below.
-* **Multi-view study** — three methods on the six scenes of *Neural 3D Video Synthesis from Multi-View Video* (N3DV). **Notebooks and protocol in place, no run made yet** ([jump](#multi-view-study-neural-3d-video)).
+* **Multi-view study** — three methods on the six scenes of *Neural 3D Video Synthesis from Multi-View Video* (N3DV). **Protocol A complete**: 18 runs (three methods × six scenes, 300 frames) on an NVIDIA L4; Protocol B in preparation ([jump](#multi-view-study-neural-3d-video)).
 
 ## Monocular study (D-NeRF)
 
@@ -92,7 +92,8 @@ Full discussion: [docs/RESULTS.md](docs/RESULTS.md).
 │   ├── OPEN_DECISIONS_MULTIVIEW.md the choices behind the multi-view protocol: taken, and still open
 │   ├── DISCLOSURES_MULTIVIEW.md    what to be careful about when reading the multi-view results
 │   ├── PROTOCOL_B_CALIBRATION.md   derivation of the per-scene L1 targets (both studies)
-│   ├── RESULTS.md                  results of both protocols and conclusions
+│   ├── RESULTS.md                  monocular: results of both protocols and conclusions
+│   ├── RESULTS_MULTIVIEW.md        multi-view: Protocol A results
 │   ├── REFERENCES.md               papers and BibTeX
 │   └── papers_comparison_table.pdf comparison of the five dynamic methods studied
 ├── scripts/
@@ -102,7 +103,7 @@ Full discussion: [docs/RESULTS.md](docs/RESULTS.md).
     ├── deformablegaussian/         raw benchmark JSON, one folder per run
     ├── 4dgaussian_output/          (<scene>_iters*/ = Protocol A, <scene>_loss*/ = Protocol B)
     ├── 4dgs_fudan_output/
-    ├── n3dv/                       data root of the multi-view study (empty: no run yet)
+    ├── n3dv/                       multi-view study: raw benchmark JSON per run, and its analysis/
     └── analysis/
         ├── README_analysis.md      full write-up, results tables and the 7 figures kept here
         ├── benchmark_dashboard.html   interactive, self-contained (its own charts, data inlined)
@@ -148,15 +149,31 @@ The monocular study covers only methods that accept single-camera input. The ben
 
 **Same monitor, same metrics, same analysis.** The core of the benchmark monitor is **byte-identical in the three notebooks** — it is delimited by explicit markers and the check is part of the test suite — and everything repository-specific lives in a glue block behind ten named functions. Spacetime Gaussians has no `training_report(...)` to wrap: its loop calls a narrower per-iteration function, which the monitor wraps instead, reading the rest of the loop state from the calling frame.
 
-**Two windows.** The **main study uses all 300 frames**, which is what the three papers report, so the results can be checked against the published numbers. Spacetime Gaussians covers a sequence in 50-frame blocks by construction, so there it is six independent models per scene, merged into one result as its paper does. A **secondary study uses the first 50 frames**; it is cheaper, every method is a single model in it, and it is where Protocol B is run.
+**Two windows.** The **main study uses all 300 frames**, which is what the three papers report, so the results can be checked against the published numbers. Spacetime Gaussians is trained there as one `ours_full` model over the 300 frames, where its paper uses six 50-frame models ([decision 2](docs/OPEN_DECISIONS_MULTIVIEW.md), [disclosure 2](docs/DISCLOSURES_MULTIVIEW.md#2-spacetime-gaussians-at-300-frames-is-one-model-not-the-papers-six)). A **secondary study uses the first 50 frames**; it is cheaper, and it has not been run.
 
 **Protocol A is each method's official budget, not a common one.** 3 000 + 14 000 steps for 4DGaussians, 30 000 for the other two, with the official per-scene batch sizes, and about 30 samples of the metrics per run. The monocular study showed that a step is not a common unit of work; here the methods are compared on images seen and on training time. Spacetime Gaussians is read both at the end of its run and at the snapshot its own configs evaluate (25 000 steps on four scenes, 10 000 and 12 000 on the other two).
 
 **A fourth method was set aside.** Dynamic 3D Gaussians (Luiten et al., 3DV 2024) was part of this study and was set aside before any run: in the only published N3DV comparison (Spacetime Gaussians paper, Appendix B, Table 6) it is last in quality (30.67 dB PSNR, 0.099 LPIPS against 31.59–32.05 dB and 0.044–0.047) with a model of 2.7 GB against 100–200 MB, and first only in rendering speed, which this benchmark does not measure. It also costs a fixed number of steps per frame, which had forced a 50-frame main window. The reasoning is in [docs/METHODOLOGY_MULTIVIEW.md](docs/METHODOLOGY_MULTIVIEW.md) §1.1.
 
-**Decisions.** The choices behind this protocol are written up, with their trade-offs and sources, in [docs/OPEN_DECISIONS_MULTIVIEW.md](docs/OPEN_DECISIONS_MULTIVIEW.md). Still open: which GPU the whole study runs on (training time and peak VRAM are measured metrics; it will be chosen from a smoke test), how to carry Protocol B to the 300-frame window, and whether to add a temporally subsampled window. What needs no decision but does need care when reading the numbers is in [docs/DISCLOSURES_MULTIVIEW.md](docs/DISCLOSURES_MULTIVIEW.md).
+**Decisions.** The choices behind this protocol are written up, with their trade-offs and sources, in [docs/OPEN_DECISIONS_MULTIVIEW.md](docs/OPEN_DECISIONS_MULTIVIEW.md). The whole study runs on one NVIDIA L4 (24 GB). Still open: the Protocol B target and stopping rule, and how many views its stopping check evaluates. What needs no decision but does need care when reading the numbers is in [docs/DISCLOSURES_MULTIVIEW.md](docs/DISCLOSURES_MULTIVIEW.md).
 
 **Homogeneity.** Eight differences between the methods were removed (evaluation resolution, test split, temporal window, initial point cloud, LPIPS code, background convention, metric definitions, sampling density) and nine could only be declared (iteration budget, batch size, model variant, models per scene, environment map, per-frame initialisation, storage definitions, densification hyper-parameters, and the LPIPS backbone the papers report, which is why every run records LPIPS with both VGG and AlexNet). The full table, with the reason for each, is in [docs/METHODOLOGY_MULTIVIEW.md](docs/METHODOLOGY_MULTIVIEW.md) §4.
+
+### Protocol A results
+
+Means over the six scenes, 300 test views of `cam00` (full tables, per-scene numbers and caveats in [docs/RESULTS_MULTIVIEW.md](docs/RESULTS_MULTIVIEW.md)):
+
+| Method | PSNR final | PSNR best | paper | SSIM | LPIPS-AlexNet | training time | peak VRAM | model |
+|---|---|---|---|---|---|---|---|---|
+| 4DGaussians | 30.96 | 31.64 | 31.15 | 0.937 | 0.060 | 69 min | 4.2–12.7 GB | 36–39 MB |
+| 4DGS native-4D | 30.90 | 31.70 | 32.01 ¹ | 0.942 | 0.051 | 456 min | 12.3–19.6 GB | 1.6 GB |
+| Spacetime Gaussians full | 31.22 | 31.53 | — ² | 0.943 | 0.053 | 86 min | 5.0–5.5 GB | 48–75 MB |
+
+¹ The paper reports the best PSNR during training ([disclosure 11](docs/DISCLOSURES_MULTIVIEW.md#11-4dgs-native-4d-is-compared-with-its-paper-at-its-best-sample)). ² Its paper's number is for six 50-frame models per scene, not comparable.
+
+With one run per method and scene, **PSNR does not separate the three methods**: their means are within 0.32 dB and the ranking changes from scene to scene. **Cost does**: 4DGS native-4D trains about 6.6 times longer than 4DGaussians and 5.3 times longer than Spacetime Gaussians, with models 22–46 times larger, and its best sample comes before half of its budget on four scenes. Spacetime Gaussians has a higher SSIM and a lower LPIPS than 4DGaussians on every scene, at about 8 times its host memory.
+
+![Best PSNR against training time](results/n3dv/analysis/figures/30_quality_vs_cost_scatter.png)
 
 ### Running on a cloud GPU over SSH
 

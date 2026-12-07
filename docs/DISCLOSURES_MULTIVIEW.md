@@ -15,6 +15,9 @@ Choices — taken or still open — are in [OPEN_DECISIONS_MULTIVIEW.md](OPEN_DE
 | [7](#7-corrections-made-before-the-study-runs) | Corrections made before the study runs | what earlier versions of these documents said |
 | [8](#8-a-method-was-set-aside-without-being-run) | A method was set aside without being run | what the study does not cover |
 | [9](#9-videos-instead-of-a-real-time-viewer-in-notebooks-0507) | Videos instead of a real-time viewer in notebooks 05–07 | nothing measured |
+| [10](#10-one-4dgs-native-4d-run-was-resumed-after-an-interruption) | Two 4DGS native-4D runs were resumed; a cap on its primitives | 4DGS native-4D: VRAM of two runs, primitive counts |
+| [11](#11-4dgs-native-4d-is-compared-with-its-paper-at-its-best-sample) | 4DGS native-4D is compared with its paper at its best sample | every comparison with the 4DGS native-4D paper |
+| [12](#12-the-model-size-of-a-4dgs-native-4d-run-is-its-best-checkpoint) | The model size of a 4DGS native-4D run is its best checkpoint | its storage column |
 
 ---
 
@@ -218,3 +221,20 @@ The videos are for looking at the results. Nothing measured comes from them, and
 
 **`cook_spinach` resumed from step 8 000.** That run was resumed from its sample at step 8 000 (its newest full checkpoint, `resume_state.pth`) with the cap in place: it already had 2.69 M primitives there, so densification stops at once. A run with the cap from step 0 would have stopped densifying at its first step at or above 2.66 M, somewhere between steps 7 000 (2.31 M) and 8 000, so the resumed run may hold a few tens of thousands of primitives more than such a run; the samples up to step 8 000 are those measured without the cap, which had not yet bound before that.
 
+---
+
+## 11. 4DGS native-4D is compared with its paper at its best sample
+
+**What.** The 4DGS native-4D paper reports, for N3DV, the best PSNR reached on the test view during training, not the PSNR at the end of the 30 000 steps. Its training script evaluates the test view as it trains and keeps the best checkpoint (`chkpnt_best.pth`, with `exhaust_test` in the official configs), and the authors confirm in issue #36 of the official repository that on N3DV the PSNR falls during training and that the reported number is the best one.
+
+**How to read it.** In [RESULTS_MULTIVIEW.md](RESULTS_MULTIVIEW.md) the 4DGS native-4D column to set next to its paper is *best*, the highest of the ~30 samples of the run (every 1 000 steps). The *final* value is reported too, and it is the one comparable with the other methods' final values. The two differ by 0.03–0.94 dB on five scenes and by 2.90 dB on `flame_steak`, where the held-out view drifts in colour after step 4 000 while the training loss keeps falling (RESULTS_MULTIVIEW §2.4). The run is not repeated: the same code behaves as expected on the other five scenes, and 4DGaussians shows the same drift on that scene.
+
+The study's *best* is read on a 1 000-step grid, and upstream's on its own evaluation schedule, so the two can differ by the movement of the curve between samples.
+
+---
+
+## 12. The model size of a 4DGS native-4D run is its best checkpoint
+
+**What.** A run's `storage.model_storage_mb` is the size of the files the method's official renderer loads, measured at the end of the run (METHODOLOGY_MULTIVIEW §3). For 4DGS native-4D that is `chkpnt_best.pth`, the checkpoint the training script keeps at its best evaluation, so the number describes the model at that step, not at step 30 000. On four scenes the best checkpoint is close to the end and the two agree within 1%; on `flame_steak` it is the step-3 000 model (668 MB, against 1 657 MB at the end) and on `sear_steak` an earlier one (1 171 MB, against 1 628 MB).
+
+**How to read it.** Each sample also records the size of that step's own model (`model_storage_mb` in `entries`), and the cost table of [RESULTS_MULTIVIEW.md](RESULTS_MULTIVIEW.md) uses the last sample's. The run-level column of `runs_summary.csv` keeps the definition above.

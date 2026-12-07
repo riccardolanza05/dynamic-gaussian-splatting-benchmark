@@ -177,16 +177,16 @@ Unchanged in mechanism: stop when the evaluation L1 reaches a per-scene target c
 
 **Protocol B runs on the 300-frame window.** Every method is one model there, Spacetime Gaussians included since it is trained as one model ([OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §7). Notebook `07` still refuses a Protocol B run in the six-block layout, for which "the first time the target is reached" is not defined. How many views each check evaluates is open ([OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §10). A set of targets belongs to one window: targets calibrated on 50-frame runs are not valid for 300 frames.
 
-**The targets ship as `None`.** They are derived from Protocol A results, and no multi-view Protocol A run exists yet; with `None` the Protocol B loop skips the scene and does not train against an invented bar. Cell 4.3 of each notebook prints that method's candidates once its Protocol A loop has run.
+**The targets ship as `None`.** They are derived from Protocol A results; with `None` the Protocol B loop skips the scene and does not train against an invented bar. The 300-frame Protocol A runs are complete (2026-12-08, [RESULTS_MULTIVIEW.md](RESULTS_MULTIVIEW.md)), but the targets are not yet set: how the target and the stopping rule treat curves that do not settle is open ([OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §12). Cell 4.3 of each notebook prints that method's candidates once its Protocol A loop has run.
 
 ## 8. Declared limitations
 
 Everything in [METHODOLOGY.md](METHODOLOGY.md) §9 that is not dataset-specific still applies. In addition:
 
-* **No results yet.** The three notebooks, the protocol and the analysis path exist and have been run end to end on single scenes (smoke and pilot runs, DISCLOSURES §7), but the study has not run, so `docs/RESULTS.md` has no multi-view section and `results/n3dv/` is empty.
+* **Protocol A results are in, Protocol B is not.** The 18 Protocol A runs of the 300-frame study are in `results/n3dv/` and analysed in [RESULTS_MULTIVIEW.md](RESULTS_MULTIVIEW.md). The 50-frame study has not run.
 * **Protocol A is not an equal-budget comparison.** Steps and images seen differ between the methods by design (§6). A method may be ahead because its authors chose a larger budget.
 * **Dynamic 3D Gaussians was set aside without being run** (§1.1). The study says nothing about it.
-* **Protocol B has not run yet**, and how many views its stopping check evaluates is still open (§7, [OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §10).
+* **Protocol B has not run yet**; its targets, its stopping rule and how many views its stopping check evaluates are still open (§7, [OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §10, §12).
 * **The 50-frame study is not comparable with the literature**, and its window is the first 1.67 seconds of each scene, which may not be representative of the whole.
 * **Spacetime Gaussians is not run in its paper's layout.** One model covers the 300 frames, where the paper uses six; its numbers are compared with the paper's only on `flame_salmon_1`, the one scene where the paper reports this configuration (DISCLOSURES §2).
 * **One reader constant is patched** in notebook `05` (§5.1); in the main study it has the upstream value.

@@ -44,7 +44,7 @@ for mdir, mname in METHOD_DIR.items():
         if NUM_FRAMES is not None and _w and int(_w.group(1)) != NUM_FRAMES:
             continue
         b = os.path.join(run, "benchmark")
-        jfs = [f for f in glob.glob(os.path.join(b, "benchmark_*.json")) if "config" not in os.path.basename(f)]
+        jfs = [f for f in glob.glob(os.path.join(b, "benchmark_*.json")) if "config" not in os.path.basename(f) and "before_resume" not in os.path.basename(f)]
         runname = os.path.basename(run)
         partial = runname.endswith("_partial")
         if not jfs:

@@ -212,19 +212,14 @@ else:
 
     _COMMON = ("cam00 held out, 1352x1014, LPIPS-VGG (LPIPS-AlexNet is in the tables). Protocol A runs each method at its official "
                "N3DV budget, so the step axis is not a common unit of work: compare on images seen "
-               "or on time. Spacetime Gaussians appears in the variants that were run (lite, full). ")
+               "or on time. Spacetime Gaussians appears in the variants that were run. ")
     if STUDY == "n3dv":
         # The main study: the whole sequence, as the three papers report it.
         NUM_FRAMES = 300
         CAVEAT = ("Multi-view study, main: Neural 3D Video, all 300 frames of each scene (300 test "
-                  "views), " + _COMMON + "Spacetime Gaussians is trained as six 50-frame models per "
-                  "scene, as in its paper: quality is the mean over the 300 test views, time, steps, "
-                  "images and storage are summed over the six, VRAM is the maximum. No Protocol B "
-                  "in this study.")
-        # Summed images make a common image budget unequal for a method trained in blocks.
-        SAMPLE_NOTE += (" Spacetime Gaussians' images are summed over its six models, so at a "
-                        "common image budget each of its models has seen a sixth of it: read its "
-                        "bar as a lower bound, and prefer the short-window study for this view.")
+                  "views), " + _COMMON + "Spacetime Gaussians is one ours_full model trained on all "
+                  "300 frames (docs/OPEN_DECISIONS_MULTIVIEW.md, decision 2), not the six 50-frame "
+                  "models of its paper. One run per method and scene.")
     else:
         # The short-window study: the first 50 frames, one Spacetime Gaussians block, and
         # the window Protocol B is run on.

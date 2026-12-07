@@ -1,0 +1,1 @@
+method,scene,batch_size,target_eval_loss,fc_total_iterations,fc_images_seen,fc_training_time_s,fc_psnr,fc_ssim,fc_lpips,fc_num_gaussians,final_total_iterations,final_training_time_s,best_psnr,final_psnr,final_ssim,final_lpips,final_eval_l1_loss,final_num_gaussians,model_storage_mb,full_folder_mb,peak_vram_mb,status,target_reached

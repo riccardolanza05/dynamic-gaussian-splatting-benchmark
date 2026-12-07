@@ -28,3 +28,14 @@ logs/
 # Generator of the multi-view notebooks 04-07. Kept locally, deliberately not published:
 # the committed .ipynb files are the source of truth (see docs/DISCLOSURES_MULTIVIEW.md 6).
 notebooks/_build/
+
+# Multi-view analysis: only the figures cited in docs/RESULTS_MULTIVIEW.md stay committed;
+# the full set regenerates from results/n3dv/*/*/benchmark/ via run_all.sh (GS_STUDY=n3dv).
+results/n3dv/analysis/figures/*.png
+results/n3dv/analysis/figures/*.pdf
+!results/n3dv/analysis/figures/08_psnr_vs_traintime.png
+!results/n3dv/analysis/figures/10_psnr_vs_imagesseen.png
+!results/n3dv/analysis/figures/22_peak_vram_iters.png
+!results/n3dv/analysis/figures/27_peak_and_degradation.png
+!results/n3dv/analysis/figures/30_quality_vs_cost_scatter.png
+!results/n3dv/analysis/figures/31_aggregate_quality_dots.png
