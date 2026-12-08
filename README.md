@@ -145,7 +145,7 @@ The monocular study covers only methods that accept single-camera input. The ben
 |---|---|---|---|
 | **4DGaussians / HexPlane** | Wu et al., CVPR 2024 ([arXiv](https://arxiv.org/abs/2310.08528)) | [hustvl/4DGaussians](https://github.com/hustvl/4DGaussians) | [`05_4dgaussians_wu_n3dv.ipynb`](notebooks/05_4dgaussians_wu_n3dv.ipynb) |
 | **4DGS, native 4D primitives** | Yang et al., ICLR 2024 ([arXiv](https://arxiv.org/abs/2310.10642)) | [fudan-zvg/4d-gaussian-splatting](https://github.com/fudan-zvg/4d-gaussian-splatting) | [`06_4dgs_native4d_fudan_n3dv.ipynb`](notebooks/06_4dgs_native4d_fudan_n3dv.ipynb) |
-| **Spacetime Gaussians**, `lite` and `full` | Li et al., CVPR 2024 ([arXiv](https://arxiv.org/abs/2312.16812)) | [oppo-us-research/SpacetimeGaussians](https://github.com/oppo-us-research/SpacetimeGaussians) | [`07_spacetime_gaussians_li_n3dv.ipynb`](notebooks/07_spacetime_gaussians_li_n3dv.ipynb) |
+| **Spacetime Gaussians** (`full` run; the notebook also has `lite`) | Li et al., CVPR 2024 ([arXiv](https://arxiv.org/abs/2312.16812)) | [oppo-us-research/SpacetimeGaussians](https://github.com/oppo-us-research/SpacetimeGaussians) | [`07_spacetime_gaussians_li_n3dv.ipynb`](notebooks/07_spacetime_gaussians_li_n3dv.ipynb) |
 
 **Same monitor, same metrics, same analysis.** The core of the benchmark monitor is **byte-identical in the three notebooks** — it is delimited by explicit markers and the check is part of the test suite — and everything repository-specific lives in a glue block behind ten named functions. Spacetime Gaussians has no `training_report(...)` to wrap: its loop calls a narrower per-iteration function, which the monitor wraps instead, reading the rest of the loop state from the calling frame.
 
@@ -166,14 +166,14 @@ Means over the six scenes, 300 test views of `cam00` (full tables, per-scene num
 | Method | PSNR final | PSNR best | paper | SSIM | LPIPS-AlexNet | training time | peak VRAM | model |
 |---|---|---|---|---|---|---|---|---|
 | 4DGaussians | 30.96 | 31.64 | 31.15 | 0.937 | 0.060 | 69 min | 4.2–12.7 GB | 36–39 MB |
-| 4DGS native-4D | 30.90 | 31.70 | 32.01 ¹ | 0.942 | 0.051 | 456 min | 12.3–19.6 GB | 1.6 GB |
+| 4DGS native-4D | 30.90 | 31.70 | 32.01 ¹ | 0.942 | 0.051 | 456 min | 12.3–19.6 GB ³ | 1.6 GB |
 | Spacetime Gaussians full | 31.22 | 31.53 | — ² | 0.943 | 0.053 | 86 min | 5.0–5.5 GB | 48–75 MB |
 
-¹ The paper reports the best PSNR during training ([disclosure 11](docs/DISCLOSURES_MULTIVIEW.md#11-4dgs-native-4d-is-compared-with-its-paper-at-its-best-sample)). ² Its paper's number is for six 50-frame models per scene, not comparable.
+¹ The paper reports the best PSNR during training ([disclosure 11](docs/DISCLOSURES_MULTIVIEW.md#11-4dgs-native-4d-is-compared-with-its-paper-at-its-best-sample)). ² Its paper's number is for six 50-frame models per scene, not comparable. ³ On two resumed runs, the resumed part only ([disclosure 10](docs/DISCLOSURES_MULTIVIEW.md#10-one-4dgs-native-4d-run-was-resumed-after-an-interruption)).
 
-With one run per method and scene, **PSNR does not separate the three methods**: their means are within 0.32 dB and the ranking changes from scene to scene. **Cost does**: 4DGS native-4D trains about 6.6 times longer than 4DGaussians and 5.3 times longer than Spacetime Gaussians, with models 22–46 times larger, and its best sample comes before half of its budget on four scenes. Spacetime Gaussians has a higher SSIM and a lower LPIPS than 4DGaussians on every scene, at about 8 times its host memory.
+With one run per method and scene, **PSNR does not separate the three methods**: their means are within 0.32 dB and the ranking changes from scene to scene. **Cost does**: 4DGS native-4D trains about 6.6 times longer than 4DGaussians and 5.3 times longer than Spacetime Gaussians, with models 22–46 times larger, and its best sample comes before half of its budget on four scenes. Spacetime Gaussians has a higher SSIM and a lower LPIPS-AlexNet than 4DGaussians on every scene, at about 8 times its host memory.
 
-![Best PSNR against training time](results/n3dv/analysis/figures/30_quality_vs_cost_scatter.png)
+![Best PSNR, SSIM, LPIPS and L1 per scene and their means](results/n3dv/analysis/figures/31_aggregate_quality_dots.png)
 
 ### Running on a cloud GPU over SSH
 
