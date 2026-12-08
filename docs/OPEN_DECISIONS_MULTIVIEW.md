@@ -465,6 +465,38 @@ Part of the error is not the method of reading but the difference between two ru
 
 **Cost.** No Protocol B training beyond the check: about 25–75 credits less than decision 10's options, which would leave room for repeated Protocol A runs (the run-to-run spread) or for the 50-frame study.
 
+
+### Update of 2026-12-08: the options on the 300-frame Protocol A curves (draft, open)
+
+**Decided meanwhile by the study owner (2026-12-05):** one real Protocol B run per method and scene (18 runs), with adaptive sampling (sparse far from the expected crossing, dense near it), next to the reading on the Protocol A curves.
+
+**The targets.** With three methods, the binding minimum is set by a different method on different scenes ([PROTOCOL_B_CALIBRATION.md](PROTOCOL_B_CALIBRATION.md), 300-frame table): 4DGS native-4D on `coffee_martini` and `sear_steak`, 4DGaussians on `cook_spinach` and `flame_steak`, Spacetime Gaussians on `cut_roasted_beef` and `flame_salmon_1`. The concern raised above for 4DGaussians on `sear_steak` no longer binds there: 4DGS native-4D sets that target, 4% above 4DGaussians' own minimum. On the Protocol A curves every one of the 18 runs meets the target at every margin considered (5, 10, 15%), whichever stopping rule below is used.
+
+**The stopping rule must be defined in training time or steps, not in consecutive checks.** On the Protocol A grid two consecutive samples are 500–1 000 steps apart (7–15 minutes late in a 4DGS native-4D run); in a Protocol B run two checks are 30 s apart, so "two consecutive hits" there is nearly a single crossing and gives little protection against a curve that oscillates over hundreds of steps. Options:
+
+* **A — single crossing.** Stop at the first check below the target. Simple; most exposed to noise.
+* **B — sustained crossing:** below the target at two checks at least N steps apart (for example the Protocol A spacing of each method: 500 for 4DGaussians, 1 000 for the others), with the reported time that of the first of the two. The same definition applies to the reading on the Protocol A curves, so the check runs compare like with like.
+* **C — moving average** of the evaluation L1 over a fixed training window (for example the last 5 minutes). Smooths the oscillation, delays the stop.
+
+**Cost (L4 at 1.68 credits/h, 18 runs).** A band from an optimistic model (stop at the first crossing + 1 min, dense checks from 0.8 x the expected crossing, 8 min of setup per run) to a pessimistic one (stop at the sustained crossing on the A grid, dense checks from 0.5 x the expected crossing, as the monocular check found errors up to +55%, 14 min of setup). Checks on a 50-view subset every 30 s of training, a 300-view confirmation at each subset hit and at the stop (decision 10, option B and the hybrid below):
+
+| Margin | Credits, 18 runs | 4DGaussians | 4DGS native-4D | Spacetime Gaussians full |
+|---|---|---|---|---|
+| 5% | 23–44 | 6–8 | 11–26 | 6–10 |
+| 10% | 19–29 | 5–7 | 9–15 | 5–8 |
+| 15% | 17–28 | 5–6 | 9–14 | 4–7 |
+
+With every check on all 300 views (decision 10, option A) the 5% margin and the sustained rule cost about 71 credits. 4DGS native-4D is about half of every total: on `coffee_martini` and `flame_salmon_1` it reaches the target on the flat part of its curve, after about 100 minutes of training at 5% (86 and 68 at 10%).
+
+**4DGS native-4D keeps the Protocol A configuration**, primitive cap included (DISCLOSURES §10), so that its Protocol B run follows the trajectory of its Protocol A run until the stop. **`flame_steak`** does not affect Protocol B: every method crosses its target early there (6–9 minutes of training), before the drift of 4DGS native-4D and 4DGaussians (RESULTS_MULTIVIEW §2.4).
+
+**Decided by the study owner, 2026-12-08:**
+
+* **Target: margin 5%**, as in the monocular study: `target(scene) = 1.05 x max over methods (minimum eval L1)` on the 300-frame Protocol A curves ([PROTOCOL_B_CALIBRATION.md](PROTOCOL_B_CALIBRATION.md)).
+* **Every check evaluates all 300 test views** (decision 10, option A), with **adaptive sampling**: checks are sparse while the run is far from the crossing predicted on its own Protocol A curve, every 2 minutes of training from 0.6 x that prediction (or as soon as the L1 comes within 10% of the target), so the prediction is corrected by the run's own measurements.
+* **Stop: two consecutive checks at or below the target**, 2 minutes of training apart near the target. The reported time is the **first crossing**, found by an **ordered scan**: between checks the model state is copied to host memory every 30 s of training; when the stop is confirmed, the copies kept since the last check above the target are evaluated in order on all 300 views, and the first one at or below the target is the crossing (to 30 s). Each restored copy must render as it did when it was kept, otherwise the first check of the confirming hits is used and the run says so. The model at the crossing is written with the method's own save routine.
+* **Order and budget:** 4DGaussians and Spacetime Gaussians first (12 runs, about 13–19 credits), then 4DGS native-4D on the four scenes where it crosses early (about 5–10), then `coffee_martini` and `flame_salmon_1` within the credits left (about 9–21); if they do not fit, those two are read on the Protocol A curves and declared as such. A run that has not met its target after 2.5 x its predicted training time + 30 minutes stops (safety cap).
+* What Protocol B measures is the time to **reach and hold for one check** the target quality, not to hold it to the end of a budget (DISCLOSURES).
 ---
 
 ## 10. How many views Protocol B evaluates
@@ -483,7 +515,9 @@ Protocol B stops a run the first time the evaluation L1 meets the target, checke
 * **B — the stopping rule on a fixed subset, for example 50 views (one in six, spread over the whole sequence), and the full 300 views on the reported entry.** The check costs about 12 s; the estimate drops to about 35 credits. The subset would decide only *when* to stop, and the number reported would still be the mean over the 300 views. That needs code: today `MAX_EVAL_VIEWS` applies to every evaluation, so a full evaluation of the stopping point would have to be added. A run may stop a check earlier or later than it would on all views.
 * **C — all 300 views, checked less often** (for example every 120 s). Same metric, coarser stopping time: the first crossing is known within 120 s of training instead of 30 s. Only a knob (`--set EVAL_EVERY_N_MINUTES=2`).
 
-**Current default:** A. **Recommendation:** B, which keeps the reported numbers identical in definition and fits the budget; the subset and its effect on the stopping step should be declared next to the results.
+**Decided 2026-12-08: A, all 300 views at every check, made affordable by adaptive sampling and the ordered scan of decision 12** (sparse checks far from the target, few evaluations near it). B and its hybrid were not adopted: they would decide the stop on another set of views than the one the targets are calibrated on.
+
+**Hybrid of B (2026-12-08, draft).** A 50-view subset can sit systematically above or below the 300-view mean the targets are calibrated on, and the Protocol A JSON keep no per-view values to measure that offset. The stop is therefore confirmed: when the subset meets the target, the full 300 views are evaluated, and the run stops only if they meet it too. It costs one full evaluation per subset hit (60–90 s). Like B, it needs new code in the generator of notebooks 05–07 (a subset for the check, a full evaluation on a hit) and new smoke checks; that work runs on a laptop or on the free CPU machine.
 
 **Update of 2026-12-02: the price.** The interruptible L4 now costs 1.30 credits per hour (0.97 on 2026-10-14; it is a spot price and moves). Re-estimated with the same assumptions and a 15% margin: about 78–87 credits for A, 38–43 for C, 34–39 for B; Protocol A itself rises to about 75–86. With A, Protocol A and B together would leave little of the budget; B and C leave about 60. Decision 12 would make this decision concern only the few check runs.
 

@@ -65,8 +65,21 @@ evaluated at 1352x1014 on the views of the held-out camera `cam00`, on the singl
 Three things differ from the monocular case.
 
 * **The Protocol A curves have different lengths.** Each method runs at its official N3DV budget (3 000 + 14 000 steps for 4DGaussians, 30 000 for the other two), not at a common 30 000. The rule never assumed equal budgets: it needs every method to have reached the minimum it is credited with, which holds for a curve of any length. The bar is the worst of the methods' bests, each run as its authors run it.
-* **Protocol B is calibrated and run on the 50-frame window**, over the first 50 frames of each scene (50 test views). There every method is a single model. On the 300-frame window Spacetime Gaussians is six independent models, for which a first crossing is not defined; whether and how to carry Protocol B there is open ([OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §7). Targets belong to the window they were calibrated on.
+* **Protocol B runs on the 300-frame window** (decision 7, settled 2026-10-13): Spacetime Gaussians is one model there, so a first crossing is defined for every method. Targets belong to the window they were calibrated on: the 50-frame table below is for the secondary study, which has not run.
 * **Spacetime Gaussians has up to two curves per scene**, one per variant (`ours_lite`, `ours_full`). Each variant that is run is a method for the purpose of the rule. Its minimum is taken over the whole 30 000-step curve, as for the other methods, not over the curve cut at the snapshot its own configs evaluate.
+
+### Values (300-frame window), calibrated 2026-12-08
+
+Minimum evaluation L1 of each Protocol A run (`best_eval_l1_loss` in `results/n3dv/analysis/tables/runs_summary.csv`; step of the minimum in brackets, fine-stage steps for 4DGaussians), and the target for three candidate margins. **The margin is 5%** (decided 2026-12-08, as in the monocular study): the x1.05 column is the `TARGET_EVAL_LOSS_PER_SCENE` of notebooks 05–07 (to six decimals: 0.022278, 0.015487, 0.016517, 0.020770, 0.016678, 0.016021). The x1.10 and x1.15 columns were the alternatives weighed. Sampling and stopping rule: [OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §12.
+
+| scene | 4DGaussians | 4DGS native-4D | Spacetime Gaussians full | binding | target x1.05 | x1.10 | x1.15 |
+|---|---|---|---|---|---|---|---|
+| coffee_martini | 0.01984 (12 000) | 0.02122 (21 000) | 0.02079 (16 000) | 4DGS native-4D | 0.02228 | 0.02334 | 0.02440 |
+| cook_spinach | 0.01475 (4 000) | 0.01416 (9 000) | 0.01469 (22 000) | 4DGaussians | 0.01549 | 0.01622 | 0.01696 |
+| cut_roasted_beef | 0.01516 (11 500) | 0.01381 (15 000) | 0.01573 (29 000) | Spacetime Gaussians full | 0.01652 | 0.01730 | 0.01809 |
+| flame_salmon_1 | 0.01794 (7 000) | 0.01928 (19 000) | 0.01978 (18 000) | Spacetime Gaussians full | 0.02077 | 0.02176 | 0.02275 |
+| flame_steak | 0.01588 (1 500) | 0.01465 (3 000) | 0.01439 (5 000) | 4DGaussians | 0.01668 | 0.01747 | 0.01827 |
+| sear_steak | 0.01473 (7 000) | 0.01526 (3 000) | 0.01420 (2 000) | 4DGS native-4D | 0.01602 | 0.01678 | 0.01755 |
 
 ### Values (50-frame window)
 

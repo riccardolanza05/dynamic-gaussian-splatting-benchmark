@@ -18,6 +18,7 @@ Choices — taken or still open — are in [OPEN_DECISIONS_MULTIVIEW.md](OPEN_DE
 | [10](#10-one-4dgs-native-4d-run-was-resumed-after-an-interruption) | Two 4DGS native-4D runs were resumed; a cap on its primitives | 4DGS native-4D: VRAM of two runs, primitive counts |
 | [11](#11-4dgs-native-4d-is-compared-with-its-paper-at-its-best-sample) | 4DGS native-4D is compared with its paper at its best sample | every comparison with the 4DGS native-4D paper |
 | [12](#12-the-model-size-of-a-4dgs-native-4d-run-is-its-best-checkpoint) | The model size of a 4DGS native-4D run is its best checkpoint | its storage column |
+| [13](#13-protocol-b-measures-reaching-the-target-not-holding-it) | Protocol B measures reaching the target, not holding it | every Protocol B time |
 
 ---
 
@@ -238,3 +239,13 @@ The study's *best* is read on a 1 000-step grid, and upstream's on its own evalu
 **What.** A run's `storage.model_storage_mb` is the size of the files the method's official renderer loads, measured at the end of the run (METHODOLOGY_MULTIVIEW §3). For 4DGS native-4D that is `chkpnt_best.pth`, the checkpoint the training script keeps at its best evaluation, so the number describes the model at that step, not at step 30 000. On four scenes the best checkpoint is close to the end and the two agree within 1%; on `flame_steak` it is the step-3 000 model (668 MB, against 1 657 MB at the end) and on `sear_steak` an earlier one (1 171 MB, against 1 628 MB).
 
 **How to read it.** Each sample also records the size of that step's own model (`model_storage_mb` in `entries`), and the cost table of [RESULTS_MULTIVIEW.md](RESULTS_MULTIVIEW.md) uses the last sample's. The run-level column of `runs_summary.csv` keeps the definition above.
+
+---
+
+## 13. Protocol B measures reaching the target, not holding it
+
+**What.** A Protocol B run stops after two consecutive checks at or below the target, about 2 minutes of training apart, and reports the first crossing found by the ordered scan of the model copies kept every 30 s (METHODOLOGY_MULTIVIEW §7). It says when a method first reaches the target quality and keeps it for one check; it does not say that the method keeps it for the rest of its official budget.
+
+**Why it matters here.** On the Protocol A curves 4DGS native-4D goes below the target early on `cook_spinach`, `flame_steak` and `sear_steak` and then rises above it again (3–6 of its 28–29 later samples stay below: the drift of RESULTS_MULTIVIEW §2.4). Its Protocol B time on those scenes is the time to its best phase, and is to be read next to its Protocol A curve, not as a quality it holds.
+
+**The first crossing is known to 30 s of training**, the spacing of the kept copies; the copies are evaluated after the stop on all 300 views with the same code as every check. Spacetime Gaussians' scheduled opacity resets (every 3 000 steps until step 10 000) can fall between two checks and delay a confirmation; that delay is part of the method's cost.
