@@ -244,7 +244,7 @@ The study's *best* is read on a 1 000-step grid, and upstream's on its own evalu
 
 ## 13. Protocol B measures reaching the target, not holding it
 
-**What.** A Protocol B run stops after two consecutive checks at or below the target, about 2 minutes of training apart, and reports the first crossing found by the ordered scan of the model copies kept every 30 s (METHODOLOGY_MULTIVIEW §7). It says when a method first reaches the target quality and keeps it for one check; it does not say that the method keeps it for the rest of its official budget.
+**What.** A Protocol B run stops when 2 of its last 3 checks (about 2 minutes of training apart) are at or below the target, and reports the first crossing found by the ordered scan of the model copies kept every 30 s (METHODOLOGY_MULTIVIEW §7). It says when a method first reaches the target quality and comes back to it within the next two checks; it does not say that the method keeps it for the rest of its official budget, nor at every check.
 
 **Why it matters here.** On the Protocol A curves 4DGS native-4D goes below the target early on `cook_spinach`, `flame_steak` and `sear_steak` and then rises above it again (3–6 of its 28–29 later samples stay below: the drift of RESULTS_MULTIVIEW §2.4). Its Protocol B time on those scenes is the time to its best phase, and is to be read next to its Protocol A curve, not as a quality it holds.
 
