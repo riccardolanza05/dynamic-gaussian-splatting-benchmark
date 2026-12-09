@@ -1,6 +1,6 @@
 # Results: Protocols A and B on Neural 3D Video (multi-view)
 
-Analysis of the 18 Protocol A runs of the multi-view study: three methods × the six N3DV scenes, all 300 frames, `cam00` held out (300 test views), 1352×1014, one NVIDIA L4 (24 GB) for every run. One run per method and scene, one seed. The protocol is in [METHODOLOGY_MULTIVIEW.md](METHODOLOGY_MULTIVIEW.md); what to be careful about is in [DISCLOSURES_MULTIVIEW.md](DISCLOSURES_MULTIVIEW.md). Protocol B (equal quality target) is in §5: 17 of its 18 runs were made; the eighteenth is read on the Protocol A curve.
+Analysis of the 18 Protocol A runs of the multi-view study: three methods × the six N3DV scenes, all 300 frames, `cam00` held out (300 test views), 1352×1014, one NVIDIA L4 (24 GB) for every run. One run per method and scene, one seed. The protocol is in [METHODOLOGY_MULTIVIEW.md](METHODOLOGY_MULTIVIEW.md); what to be careful about is in [DISCLOSURES_MULTIVIEW.md](DISCLOSURES_MULTIVIEW.md). Protocol B (equal quality target) is in §5: 17 of its 18 runs reached a confirmed crossing; the eighteenth (4DGS native-4D, `coffee_martini`) had not confirmed one when it was stopped at its credit ceiling.
 
 The raw data are the `benchmark/` folders under [`results/n3dv/`](../results/n3dv): for every run, the configuration (`benchmark_config.json`), the ~30 evaluation samples (`benchmark_iterations.json`), the per-sample memory series (`resource_series.json`) and the attempt log. Every table and figure below is regenerated from them by
 
@@ -104,14 +104,14 @@ Each run trains until its evaluation L1 on the 300 test views reaches the scene'
 
 | Scene | 4DGaussians | 4DGS native-4D | Spacetime Gaussians full | fastest |
 |---|---|---|---|---|
-| `coffee_martini` | 28.4 (5 973) | ~159 ¹ | **21.4** (7 204) | Spacetime Gaussians |
+| `coffee_martini` | 28.4 (5 973) | > 193.6 ¹ | **21.4** (7 204) | Spacetime Gaussians |
 | `cook_spinach` | **13.3** (6 217) | 17.4 (2 649) | 32.0 (11 750) ² | 4DGaussians |
 | `cut_roasted_beef` | **9.5** (4 840) | 15.1 (2 372) | 9.7 (3 249) | 4DGaussians, Spacetime Gaussians (within 0.2 min) |
 | `flame_salmon_1` | 26.2 (5 620) | 163.6 (11 496) | **24.2** (7 666) | Spacetime Gaussians |
 | `flame_steak` | 7.2 (4 000) ³ | 14.5 (2 273) | **4.5** (1 364) | Spacetime Gaussians |
 | `sear_steak` | 11.6 (5 306) | 33.0 (4 250) | **4.5** (1 354) | Spacetime Gaussians |
 
-Steps are total steps (4DGaussians: coarse 3 000 included). ¹ Not run: the queue's time ceiling did not allow it. Read on its Protocol A curve with the same rule (episode confirmed by 2 of 3 samples, crossing interpolated on a 1 000-step grid, about 15 minutes apart): about 159 minutes; its first touch is at 104 minutes. ² Spacetime Gaussians touched the target at 12.0 minutes on `cook_spinach`; the episode was broken by its scheduled opacity resets and confirmed only at 32.0 minutes (DISCLOSURES §14). ³ An upper bound: 4DGaussians was already below the target at fine step 768 (6.6 minutes), before the protocol's minimum of 1 000 fine steps.
+Steps are total steps (4DGaussians: coarse 3 000 included). ¹ Not confirmed within 193.6 minutes of training (13 098 steps), when the run was stopped at its credit ceiling: three isolated hits (157.4, 185.5 and 191.6 minutes; best L1 0.02164 against a target of 0.022278), each followed by checks above the target, so 2 of 3 checks never came. A lower bound. On its Protocol A curve the same rule gives about 159 minutes (first touch at 104). ² Spacetime Gaussians touched the target at 12.0 minutes on `cook_spinach`; the episode was broken by its scheduled opacity resets and confirmed only at 32.0 minutes (DISCLOSURES §14). ³ An upper bound: 4DGaussians was already below the target at fine step 768 (6.6 minutes), before the protocol's minimum of 1 000 fine steps.
 
 ### At the crossing
 
@@ -127,6 +127,6 @@ Per-run values: `results/n3dv/analysis/tables/runs_summary.csv` (`fc_*` columns)
 ### Reading
 
 * **Spacetime Gaussians reaches the target first on four scenes of six**, 4DGaussians on two (`cook_spinach`, and `cut_roasted_beef` within 0.2 minutes of Spacetime Gaussians). Where Spacetime Gaussians is slow (`cook_spinach`), its own scheduled opacity resets break its first episode.
-* **4DGS native-4D is the slowest on five scenes of six** (on `cook_spinach` Spacetime Gaussians is slower, because of its resets), at 1.3–7.4 times the fastest method's time; the gap is largest on `sear_steak`, `flame_salmon_1` and `coffee_martini`, where its curve hovers around the target for a long time (`flame_salmon_1`: first touch at 116 minutes, five unconfirmed hits, confirmed crossing at 164). Its model at the crossing is 15–58 times 4DGaussians' and 4.5–30 times Spacetime Gaussians'.
+* **4DGS native-4D is the slowest on five scenes of six** (on `cook_spinach` Spacetime Gaussians is slower, because of its resets), at 1.3 to more than 9 times the fastest method's time (`coffee_martini`: over 193.6 minutes against 21.4); the gap is largest on `sear_steak`, `flame_salmon_1` and `coffee_martini`, where its curve hovers around the target for a long time (`flame_salmon_1`: first touch at 116 minutes, five unconfirmed hits, confirmed crossing at 164). Its model at the crossing is 15–58 times 4DGaussians' and 4.5–30 times Spacetime Gaussians'.
 * **On `flame_steak`, `sear_steak` and `cook_spinach` native-4D crosses during its best phase**, before the drift of Protocol A (DISCLOSURES §13): its Protocol B time is the time to that phase.
 * **The Protocol A curves do not predict the Protocol B crossing well here**: the crossing interpolated on the A curve of the same method and scene differs from the real one by a median 33% (7 of 17 within 25%), against 7% in the monocular study (OPEN_DECISIONS §12). Near the target the curves are flat and noisy, so a second training run crosses at a different time; reading Protocol B on the Protocol A curves alone would not have been reliable.
