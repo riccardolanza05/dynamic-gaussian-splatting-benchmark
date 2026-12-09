@@ -19,6 +19,7 @@ Choices — taken or still open — are in [OPEN_DECISIONS_MULTIVIEW.md](OPEN_DE
 | [11](#11-4dgs-native-4d-is-compared-with-its-paper-at-its-best-sample) | 4DGS native-4D is compared with its paper at its best sample | every comparison with the 4DGS native-4D paper |
 | [12](#12-the-model-size-of-a-4dgs-native-4d-run-is-its-best-checkpoint) | The model size of a 4DGS native-4D run is its best checkpoint | its storage column |
 | [13](#13-protocol-b-measures-reaching-the-target-not-holding-it) | Protocol B measures reaching the target, not holding it | every Protocol B time |
+| [14](#14-how-the-protocol-b-runs-went) | How the Protocol B runs went | four Protocol B values |
 
 ---
 
@@ -249,3 +250,13 @@ The study's *best* is read on a 1 000-step grid, and upstream's on its own evalu
 **Why it matters here.** On the Protocol A curves 4DGS native-4D goes below the target early on `cook_spinach`, `flame_steak` and `sear_steak` and then rises above it again (3–6 of its 28–29 later samples stay below: the drift of RESULTS_MULTIVIEW §2.4). Its Protocol B time on those scenes is the time to its best phase, and is to be read next to its Protocol A curve, not as a quality it holds.
 
 **The first crossing is known to 30 s of training**, the spacing of the kept copies; the copies are evaluated after the stop on all 300 views with the same code as every check. Spacetime Gaussians' scheduled opacity resets (every 3 000 steps until step 10 000) can fall between two checks and delay a confirmation; that delay is part of the method's cost.
+
+---
+
+## 14. How the Protocol B runs went
+
+* **`coffee_martini`, 4DGS native-4D, was not run.** The queue skipped it when the time left under the session's credit ceiling (6 009 s) was below its pessimistic estimate (24 400 s). Its value in RESULTS_MULTIVIEW §5 is read on its Protocol A curve with the same rule, on a grid of 1 000 steps (about 15 minutes of training), and is marked as such.
+* **The first crossing is that of the confirmed episode.** Where a method touched the target once and lost it before two of three checks confirmed it, the earlier touch is not the reported crossing; it is listed in the runs' check notes and in RESULTS_MULTIVIEW. It happened on four runs: Spacetime Gaussians on `coffee_martini` (touch at 16.9 minutes, crossing 21.4) and `cook_spinach` (12.0 and 32.0), both broken by its scheduled opacity resets; 4DGS native-4D on `flame_steak` (8.0 and 14.5), `sear_steak` (16.4 and 33.0) and `flame_salmon_1` (116.4 and 163.6).
+* **4DGaussians on `flame_steak` is bounded by the minimum step.** The target is ignored below 1 000 steps of the main stage, as in the monocular study; 4DGaussians was already below it at fine step 768 (6.6 minutes), so its time (7.2 minutes, at step 1 000) is an upper bound.
+* **One run was repeated.** 4DGaussians on `coffee_martini` stopped at fine step 1 630 with "CUDA error: an illegal memory access" and was run again with the same code; the second run finished normally. The failed run is kept apart and not reported.
+* **The pilot is the official 4DGaussians `sear_steak` run.** It ran the final code (commit `a58497f`) before the queue. An earlier pilot with the first stopping rule (two consecutive checks) never stopped and is not reported; it is why the rule became 2 of the last 3 (OPEN_DECISIONS §12).

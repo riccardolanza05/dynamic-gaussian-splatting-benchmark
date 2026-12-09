@@ -112,7 +112,16 @@ for mdir, mname in METHOD_DIR.items():
         # first crossing of the L1 target ("primo attraversamento")
         if mode=="target_eval_loss" and ents:
             tgt = cfg.get("target_eval_loss")
-            hit = next((e for e in ents if e.get("eval_l1_loss") is not None and e["eval_l1_loss"]<=tgt), None)
+            # The stop ignores the target below min_iterations_before_stop: the first crossing does too.
+            min_it = int(cfg.get("min_iterations_before_stop", 0) or 0)
+            hit = next((e for e in ents if e.get("eval_l1_loss") is not None and e["eval_l1_loss"]<=tgt
+                        and e.get("iteration", 0) >= min_it), None)
+            # Multi-view runs with adaptive sampling record their first crossing: that of the episode their stop
+            # confirmed (2 of the last 3 checks), found by the ordered scan; an earlier isolated hit is not it.
+            _fc_it = (d.get("first_crossing") or {}).get("iteration")
+            if _fc_it is not None:
+                hit = next((e for e in ents if e.get("iteration") == _fc_it and e.get("eval_l1_loss") is not None
+                            and e["eval_l1_loss"] <= tgt), hit)
             if hit:
                 for k,name in [("iteration","fc_iteration"),("total_iterations","fc_total_iterations"),
                                ("training_time_s","fc_training_time_s"),("wall_time_s","fc_wall_time_s"),
