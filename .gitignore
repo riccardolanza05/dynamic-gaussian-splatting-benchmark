@@ -7,30 +7,27 @@ docs/HARDWARE_ANALYSIS.md
 docs/THIRD_PARTY_LICENCES.md
 docs/VERIFICATION.md
 
-# Full 46-figure analysis set: only the 7 figures backing a public claim stay
-# committed (see results/analysis/README_analysis.md); the rest regenerate
-# from the raw JSON via results/analysis/scripts/run_all.sh.
-results/analysis/figures/*.png
-results/analysis/figures/*.pdf
-!results/analysis/figures/08_psnr_vs_traintime.png
-!results/analysis/figures/17_iso_loss_time_to_target.png
-!results/analysis/figures/22_peak_vram_iters.png
-!results/analysis/figures/27_peak_and_degradation.png
-!results/analysis/figures/30_quality_vs_cost_scatter.png
-!results/analysis/figures/31_aggregate_quality_dots.png
-!results/analysis/figures/44_winner_by_budget_definition.png
-results/analysis/figures_all.pdf
-results/analysis/README_analysis_full.md
+# Full 46-figure analysis sets: only the figures cited in the docs stay committed; the rest
+# regenerate from the raw JSON with scripts/analysis/run_all.sh.
+results/dnerf/analysis/figures/*.png
+results/dnerf/analysis/figures/*.pdf
+!results/dnerf/analysis/figures/08_psnr_vs_traintime.png
+!results/dnerf/analysis/figures/17_iso_loss_time_to_target.png
+!results/dnerf/analysis/figures/22_peak_vram_iters.png
+!results/dnerf/analysis/figures/27_peak_and_degradation.png
+!results/dnerf/analysis/figures/30_quality_vs_cost_scatter.png
+!results/dnerf/analysis/figures/31_aggregate_quality_dots.png
+!results/dnerf/analysis/figures/44_winner_by_budget_definition.png
+results/dnerf/analysis/figures_all.pdf
+results/dnerf/analysis/README_analysis_full.md
 
 # Executed-notebook logs written by scripts/run_benchmark.py
 logs/
 
-# Generator of the multi-view notebooks 04-07. Kept locally, deliberately not published:
-# the committed .ipynb files are the source of truth (see docs/DISCLOSURES_MULTIVIEW.md 6).
+# Generator of the multi-view notebooks 05-07. Kept locally, deliberately not published:
+# the committed .ipynb files are the source of truth (see docs/CAVEATS.md).
 notebooks/_build/
 
-# Multi-view analysis: only the figures cited in docs/RESULTS_MULTIVIEW.md stay committed;
-# the full set regenerates from results/n3dv/*/*/benchmark/ via run_all.sh (GS_STUDY=n3dv).
 results/n3dv/analysis/figures/*.png
 results/n3dv/analysis/figures/*.pdf
 !results/n3dv/analysis/figures/08_psnr_vs_traintime.png

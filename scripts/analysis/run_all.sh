@@ -12,4 +12,4 @@ done
 python3 n3dv_final.py
 python3 export_web.py         # dashboard_data.json
 python3 build_dashboard.py    # benchmark_dashboard.html (Chart.js from CDN)
-echo "done — $(ls ../figures/*.png | wc -l) figures"
+echo "done"

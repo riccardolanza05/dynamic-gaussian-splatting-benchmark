@@ -6,9 +6,8 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-ROOT = os.environ.get("GS_ROOT") or os.path.dirname(os.path.dirname(
-           os.path.dirname(os.path.abspath(__file__))))
-from study import ANALYSIS_DIR
+from study import ANALYSIS_DIR, DEFAULT_ROOT
+ROOT = os.environ.get("GS_ROOT") or DEFAULT_ROOT
 OUT  = os.path.join(ROOT, ANALYSIS_DIR)
 FIG  = os.path.join(OUT, "figures")
 TAB  = os.path.join(OUT, "tables")

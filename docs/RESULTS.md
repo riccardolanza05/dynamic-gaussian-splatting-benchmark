@@ -1,88 +1,175 @@
-# Results: Protocols A and B on the monocular D-NeRF dataset
+# Results
 
-Analysis of the `benchmark_*.json` files in [`results/`](../results) (3 methods × 8 scenes × 2 protocols, 46 evaluable runs, 1 177 evaluation points). Google Colab **Tesla T4**, 800×800, black background, 20 test views, LPIPS-VGG.
+The numbers of both studies, how to read them, and what they say. Protocols and definitions are in [METHODOLOGY.md](METHODOLOGY.md); every caveat referenced below is in [CAVEATS.md](CAVEATS.md). Every table and figure here is regenerated from the raw JSON in [`results/`](../results/README.md) by `scripts/analysis/run_all.sh`.
 
-Every number below can be regenerated from the raw JSON with `results/analysis/scripts/run_all.sh`. A subset of the figures backing the claims here is in `results/analysis/figures/` (run the script above to regenerate the full set locally), the tables are in `results/analysis/tables/`, and the interactive dashboard is `results/analysis/benchmark_dashboard.html`.
+**How to read a run.** A Protocol A run has about 30 samples. *Final* is the last one, *best* the one with the highest PSNR. One run per method, scene and protocol (one seed), so differences of a few tenths of a dB between two methods on one scene are within what a second run could change.
 
-## 1. Caveats that must accompany these numbers
+## 1. Monocular study (D-NeRF)
 
-1. **lego is not evaluable for fudan-zvg**: the run terminates without producing any evaluation entry (the cause was not investigated further). The scene is excluded for that method only.
-2. **The fudan-zvg Protocol A runs on trex and jumpingjacks are partial** (6 000 and 15 000 iterations out of 30 000). They had reached their practical limit on a T4: the number of primitives grows to 8.4·10⁵ and 9.8·10⁵, and a thousand iterations cost 1 062 s and 772 s, two orders of magnitude more than the other two methods. The corresponding Protocol B runs are complete.
-3. The **best** value of each metric over a run is compared, not the last one: fudan-zvg peaks within the first few thousand iterations and then degrades, and this is also the only comparison the partial runs allow.
-4. **An iteration is not the same unit of work for every method**: fudan-zvg uses the per-scene batch of its repository (hellwarrior 1, bouncingballs 2, hook/mutant/standup 8, jumpingjacks 16, trex 24), the other two always use 1. See §4.
-5. Aggregate means use the **five scenes completed by all three methods** (bouncingballs, hellwarrior, hook, mutant, standup).
+Three methods, eight scenes, Tesla T4, 800×800, black background, 20 test views, LPIPS-VGG. 46 runs and 1 177 samples.
 
-## 2. Protocol A: 30 000 iterations for every method (mean over the 5 common scenes)
+**Read with these numbers:** `lego` is not evaluable for 4DGS native-4D, and its Protocol A runs on `trex` and `jumpingjacks` are partial (6 000 and 15 000 of 30 000 steps; the T4 could not finish them). Means are therefore taken over the **five scenes completed by all three methods** (`bouncingballs`, `hellwarrior`, `hook`, `mutant`, `standup`), and Protocol A compares the **best** value of each run, the only comparison the partial runs allow. 4DGS native-4D uses 1 to 24 views per step depending on the scene, the other two always 1.
 
-| Method | PSNR | SSIM | LPIPS | PSNR peak @ iter | PSNR lost peak→30k | 30k run | s / 1 000 it | peak VRAM | # Gaussians @30k |
+### Protocol A: 30 000 steps each
+
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | step of best PSNR | PSNR lost best→end | training time | s per 1 000 steps | peak VRAM | Gaussians at the end |
 |---|---|---|---|---|---|---|---|---|---|
 | Deformable-3DGS | **40.76** | **0.991** | **0.014** | 28 800 | 0.01 | 36.7 min | 73 | 3 331 MB | 49 553 |
-| 4DGaussians (Wu et al.) | 37.81 | 0.983 | 0.027 | 28 400 ¹ | 0.01 | **18.8 min** | **38** | **1 639 MB** | **40 184** |
-| 4DGS native-4D (fudan-zvg) | 34.92 | 0.974 | 0.035 | **10 400** | 0.62 | 113 min | 226 | 2 268 MB | 259 236 |
+| 4DGaussians | 37.81 | 0.983 | 0.027 | 28 400 | 0.01 | **18.8 min** | **38** | **1 639 MB** | **40 184** |
+| 4DGS native-4D | 34.92 | 0.974 | 0.035 | **10 400** | 0.62 | 113 min | 226 | 2 268 MB | 259 236 |
 
-¹ Total steps, coarse stage included (25 400 counted in the fine stage only; this is the value stored in `runs_summary.csv` as `best_psnr_iter` and shown in the dashboard).
+* **Deformable-3DGS is the most accurate on all eight scenes** and on every metric, about 3 dB ahead of 4DGaussians, which is second everywhere (4DGS native-4D has a slightly lower LPIPS on `mutant` and `standup`).
+* **4DGS native-4D peaks early and then degrades** (−0.62 dB on average, up to −2.14 dB on `jumpingjacks`) while its training loss keeps falling and its Gaussians multiply: it overfits in time. Each of its 4D primitives exists only for a stretch of time, and with a single camera that stretch is seen by very few images.
+* `lego` is hard for everyone (about 25 dB) and the only scene where Deformable-3DGS and 4DGaussians tie.
 
-* Deformable-3DGS wins PSNR, SSIM and LPIPS on **all 8 scenes**. 4DGaussians is second in PSNR and SSIM on all scenes, and second in LPIPS on all scenes except mutant and standup, where fudan-zvg has a slightly lower LPIPS (0.0175 vs 0.0209 and 0.0156 vs 0.0161).
-* Mean gaps: Deformable-3DGS → 4DGaussians about 3 dB, 4DGaussians → fudan-zvg about 2.9 dB.
-* Post-peak degradation of fudan-zvg: −0.62 dB on average, up to −1.26 dB (hook) and −2.14 dB (jumpingjacks). Deformable-3DGS and 4DGaussians are still improving at 30 000 iterations. Meanwhile the fudan-zvg training loss keeps decreasing and its number of primitives multiplies: temporal overfitting, consistent with native 4D primitives having finite temporal support and, in the monocular case, being constrained by very few views each.
-* lego is the hard scene for everyone (24.9 / 25.1 dB) and the only one where 4DGaussians and Deformable-3DGS are on par.
+### Protocol B: time to the same quality (first crossing)
 
-## 3. Protocol B: same L1 target, measured at the **first crossing** (mean over the 5 common scenes)
-
-The costs at termination are in the CSV tables but are not the ones to report, because they include the hysteresis delay.
-
-| Method | iterations | images seen | time | PSNR | model on disk | # Gaussians |
+| Method | steps | images seen | time | PSNR at the crossing | model on disk | Gaussians |
 |---|---|---|---|---|---|---|
-| 4DGS native-4D (fudan-zvg) | **5 258** | 24 598 | 15.97 min | 34.44 | 70.0 MB | 103 237 |
-| 4DGaussians (Wu et al.) | 8 315 | **8 315** | **3.49 min** | 33.99 | 17.9 MB | **22 697** |
+| 4DGS native-4D | **5 258** | 24 598 | 15.97 min | 34.44 | 70.0 MB | 103 237 |
+| 4DGaussians | 8 315 | **8 315** | **3.49 min** | 33.99 | 17.9 MB | **22 697** |
 | Deformable-3DGS | 8 302 | 8 302 | 6.71 min | 34.36 | **12.2 MB** | 40 918 |
 
-All three methods land within 0.5 dB of each other, which is what the protocol imposes; what changes is the price. 4DGaussians is the fastest, at a little more than half the time of Deformable-3DGS and a fifth of fudan-zvg. **The fudan-zvg advantage in iterations (−37%) is an artefact of its larger batches**: counted in training samples it consumes about 3× more, it takes 4.6× the time of 4DGaussians, and its model occupies 3.9× the disk of 4DGaussians (5.7× that of Deformable-3DGS).
+The three land within 0.5 dB, as the protocol intends; the price differs. 4DGaussians is the fastest, about half the time of Deformable-3DGS and a fifth of 4DGS native-4D. **4DGS native-4D's lead in steps is an effect of its larger batches**: counted in images it uses three times as many as 4DGaussians, 4.6 times the time, and 3.9 times the disk (5.7 times Deformable-3DGS's).
 
-## 4. What counts as an equal budget (figure 44)
+### Equal budget, three definitions
 
-The ratio iterations / images seen is not an axis: it is exactly `1/batch`, constant within each run. The usable version of the same idea is to **change the independent variable**: not "how many iterations" but "how many samples" or "how many seconds". Three budgets, three answers (mean PSNR over the 5 common scenes). Unlike §2, which reports the *best* value of each run, these are the values *at* the budget, linearly interpolated on the evaluation grid, which is why fudan-zvg reads 34.30 here and 34.92 in §2:
+Mean PSNR over the five common scenes, read *at* the budget (interpolated between samples, so not the *best* values above):
 
 | Budget | 4DGaussians | 4DGS native-4D | Deformable-3DGS |
 |---|---|---|---|
-| at 30 000 **iterations** | 37.80 | 34.30 | **40.74** |
-| at 30 000 **images seen** | 37.80 | 34.37 | **40.74** |
-| at equal **wall-clock** time (full run of the fastest method, 756–2 284 s) | 37.80 | 34.08 | **38.36** |
+| 30 000 steps | 37.80 | 34.30 | **40.74** |
+| 30 000 images seen | 37.80 | 34.37 | **40.74** |
+| equal training time (the full run of the fastest method) | 37.80 | 34.08 | **38.36** |
 
-* Moving from iterations to samples **does not change the ranking** and moves fudan-zvg by +0.07 dB: it saturates so early that the extra samples bought by large batches do not become quality. What the sample budget fixes is **coverage**: at 30 000 images the partial trex and jumpingjacks runs are complete (they had done 1 250 and 1 875 steps), so all eight scenes become comparable, with 27.57 dB on trex and 30.89 dB on jumpingjacks for fudan-zvg.
-* Moving to wall-clock time **does change the ranking**: the Deformable-3DGS margin shrinks from 2.9 to 0.6 dB, and 4DGaussians wins on hook, mutant and jumpingjacks, because in the time 4DGaussians completes its run Deformable-3DGS has done only part of its own.
-* **hellwarrior is the control experiment**: it is the only scene where fudan-zvg also uses batch 1, so the three axes coincide and the ranking is the same under every budget definition.
-* Recommended reading: the quality-versus-time curve (figure 08) as the main figure, the iteration budget as the algorithmic comparison, together with the note on per-scene batches. The cost per 1 000 samples is the honest version of throughput.
+Steps and images give the same ranking. Equal time shrinks Deformable-3DGS's lead from 2.9 to 0.6 dB, and 4DGaussians wins on `hook`, `mutant` and `jumpingjacks`. `hellwarrior`, where every method uses one view per step, is the control: the ranking is the same under all three.
 
-## 5. Conclusions
+![Winner under each definition of the budget](../results/dnerf/analysis/figures/44_winner_by_budget_definition.png)
 
-* **If maximum quality matters and time is not the constraint: Deformable-3DGS.** It wins on every scene and every metric, by about 3 dB, and at 30 000 iterations it has not yet saturated (its original default is 40 000), so the comparison slightly penalises it. The price is twice the training time and the highest VRAM.
-* **If the quality/cost ratio matters: 4DGaussians.** Second in absolute quality, but half the training time of Deformable-3DGS, the lowest VRAM (1.6 GB), the lowest time to a fixed quality target, and first at equal wall-clock time on three of the eight scenes. Its model on disk has a fixed component due to the HexPlane grid, independent of the number of primitives, so on simple scenes it can occupy more than Deformable-3DGS with fewer primitives.
-* **4DGS with native 4D primitives** converges in very few optimisation steps but on this dataset is the most expensive in time, model size and number of primitives, and it is the only method that degrades when trained past its optimum. On the high-batch scenes it cannot even complete 30 000 iterations on a T4. The limit appears structural rather than implementational: native 4D primitives are penalised by the monocular setting, where each instant offers a single view, and the authors state that they introduce no architectural prior for this case.
-* **The practical constraint is time, not memory.** Peak VRAM never exceeded 5.1 GB of the 16 GB available.
+### What the monocular study says
 
-## 6. Declared limitations
+* **Best quality, if time is not the constraint: Deformable-3DGS**, on every scene and metric, at twice the training time of 4DGaussians and the highest VRAM.
+* **Best quality for the cost: 4DGaussians**: second in quality, half the training time, the least VRAM, the fastest to the common target, first at equal time on three scenes. Its model has a fixed-size part (the HexPlane grid), so on simple scenes it can take more disk than Deformable-3DGS with fewer Gaussians.
+* **4DGS native-4D** needs the fewest steps but the most time, disk and primitives, degrades after its peak, and cannot finish 30 000 steps on a T4 on its high-batch scenes. A single camera suits native 4D primitives poorly.
+* **Time, not memory, was the constraint**: peak VRAM never passed 5.1 GB of the T4's 16 GB.
 
-See [METHODOLOGY.md](METHODOLOGY.md) §9. In short: lego is excluded for fudan-zvg; two fudan-zvg Protocol A runs are partial; the uniform budget misaligns the upstream schedules (tuned for 20 000, 20 000 and 40 000 steps); Gaussian counts depend on densification hyper-parameters; one run per configuration without repeated seeds (fluctuations of about 0.1 dB); training times also reflect the quality of each CUDA implementation.
+## 2. Multi-view study (N3DV)
 
-## 7. Extending the benchmark
+Three methods, six scenes, all 300 frames, `cam00` held out (300 test views), 1352×1014, one NVIDIA L4. 18 Protocol A runs and 18 Protocol B runs.
 
-To add a method or a scene to **this** (monocular) study:
+**Read with these numbers** (details in [CAVEATS.md](CAVEATS.md)): Protocol A is each method's official budget, not an equal one; Spacetime Gaussians is one `ours_full` model for the 300 frames, not its paper's six, so its paper's headline number is not comparable; 4DGS native-4D ran with a cap of 2.66 M primitives and two of its runs were resumed after an interruption; its paper reports the best PSNR during training, so *best* is its column to set next to the paper.
 
-1. Copy its output folder next to the others in `results/`, with the same `<run>/benchmark/benchmark_*.json` layout.
-2. `results/analysis/scripts/study.py`, in the `monocular` branch: add the folder to `METHOD_DIR` and the label to `SHORT`; add the short tag to `C` (colour, from the validated palette), `ORDER` and `LABEL`; add new scenes to `SCENES` and `SCENE_LABEL`; mark partial runs in `PARTIAL` and non-evaluable method/scene pairs in `NOT_EVAL`; update `FAIR` (the scenes completed by every method). Every figure handles all of this automatically (dashed lines, hatching, "n/a", grouped bars centred for any number of methods).
-3. Run `./run_all.sh`.
+### Protocol A: quality
 
-## 8. The multi-view study
+PSNR (dB) on the 300 test views; step of the best sample in brackets.
 
-The benchmark has been extended to the **multi-view** setting — *Neural 3D Video Synthesis from Multi-View Video* (N3DV), three methods, notebooks [`05`](../notebooks/05_4dgaussians_wu_n3dv.ipynb)–[`07`](../notebooks/07_spacetime_gaussians_li_n3dv.ipynb) — with the same monitor, the same metrics and the same Protocol B; its Protocol A runs each method at its official budget and not at a common one. Its conventions, and the full list of the differences between the methods that could be equalised and of those that could only be declared, are in [METHODOLOGY_MULTIVIEW.md](METHODOLOGY_MULTIVIEW.md).
+| Scene | 4DGaussians final | best | paper | native-4D final | best | paper | Spacetime final | best |
+|---|---|---|---|---|---|---|---|---|
+| `coffee_martini` | 29.14 | 29.21 (12 000) | 27.34 | 28.19 | 28.22 (27 000) | 28.33 | 28.11 | 28.38 (14 000) |
+| `cook_spinach` | 31.62 | 32.35 (4 000) | 32.46 | 32.14 | 33.08 (9 000) | 32.93 | 32.41 | 32.63 (22 000) |
+| `cut_roasted_beef` | 32.32 | 32.74 (10 500) | 32.90 | 33.68 | 33.76 (15 000) | 33.85 | 32.35 | 32.73 (29 000) |
+| `flame_salmon_1` | 29.62 | 29.68 (12 500) | 29.20 | 29.06 | 29.10 (22 000) | 29.38 | 28.47 | 28.58 (24 000) |
+| `flame_steak` | 30.75 | 32.31 (8 500) | 32.51 | 29.93 | 32.83 (3 000) | 34.03 | 32.73 | 33.20 (15 000) |
+| `sear_steak` | 32.33 | 33.53 (7 000) | 32.49 | 32.39 | 33.21 (6 000) | 33.51 | 33.27 | 33.68 (5 000) |
+| **mean** | **30.96** | **31.64** | **31.15** | **30.90** | **31.70** | **32.01** | **31.22** | **31.53** |
 
-**The multi-view study has not run yet** (only smoke and pilot runs, described in [DISCLOSURES_MULTIVIEW.md](DISCLOSURES_MULTIVIEW.md) §7, which are not results), so there are no multi-view numbers on this page and `results/n3dv/` is empty. The two studies are reported separately — different dataset, different scenes, partly different methods, a different Protocol A — and the analysis pipeline keeps them apart through `GS_STUDY`:
+Paper values: 4DGaussians arXiv 2310.08528 (`tab:dynerf_comparison`), 4DGS native-4D arXiv 2310.10642 (`tab:psnr_breakdown`). 4DGaussians' steps are fine steps. Spacetime Gaussians read at the snapshot its own configs evaluate gives a mean of 31.25 dB; the one published figure of its single-model configuration, `flame_salmon` at 10 000 steps, is 29.17 dB against 28.43 here.
 
-```bash
-cd results/analysis/scripts
-GS_ROOT="$(pwd)/../../n3dv" GS_STUDY=n3dv ./run_all.sh        # main study, 300 frames
-GS_ROOT="$(pwd)/../../n3dv" GS_STUDY=n3dv_f50 ./run_all.sh    # secondary study, 50 frames
-```
+| Mean, final sample | SSIM ↑ | LPIPS-AlexNet ↓ |
+|---|---|---|
+| 4DGaussians | 0.937 | 0.060 |
+| 4DGS native-4D | 0.942 | 0.051 |
+| Spacetime Gaussians | 0.943 | 0.053 |
 
-which write their own tables, figures and dashboard under `results/n3dv/analysis/` and `results/n3dv/analysis_f50/` without touching anything on this page.
+* **Against the papers**: 4DGaussians' final mean is 0.19 dB below its paper's (its best mean is above it); 4DGS native-4D's best mean is 0.31 dB below its paper's, with five scenes within 0.30 dB.
+* **No method wins on PSNR**: the three means are within 0.32 dB (final) and 0.17 dB (best), and the order changes from scene to scene. Spacetime Gaussians has a better SSIM and LPIPS than 4DGaussians on all six scenes.
+* **4DGaussians and 4DGS native-4D do not settle**: the gap between best and final reaches 1.56 dB and 2.90 dB, both on `flame_steak`, where both methods drift in colour on the held-out camera after an early peak while fitting the training cameras ever better ([CAVEATS.md](CAVEATS.md#flame_steak-drifts-on-the-held-out-camera)). On its batch-2 scenes 4DGaussians' PSNR also moves by 0.15–0.45 dB from one sample to the next. Spacetime Gaussians stays within 0.47 dB of its best.
+* Spacetime Gaussians' curves drop to about 13 dB at steps 3 000 and 6 000 and recover within one sample: these are its scheduled opacity resets.
+
+### Protocol A: cost
+
+| | 4DGaussians | 4DGS native-4D | Spacetime Gaussians |
+|---|---|---|---|
+| training time per scene | 49–50 min (batch 2), 106–111 min (batch 4); mean 69 | 404–483 min; mean 456 | 81–96 min; mean 86 |
+| peak VRAM | 4.2–4.5 GB (batch 2), 11.2–12.7 GB (batch 4) | 12.3–19.6 GB | 5.0–5.5 GB |
+| peak host RAM | 3.1–3.7 GB | 4.2–5.1 GB | 26–30 GB (it keeps the training images in RAM) |
+| Gaussians at the end | 112 000–123 000 | 2.65–2.71 M | 329 000–518 000 |
+| final model | 36–39 MB | 1 628–1 670 MB | 48–75 MB |
+
+**4DGS native-4D trains about 6.6 times longer than 4DGaussians and 5.3 times longer than Spacetime Gaussians**, with models 22–46 times larger, for a best PSNR within 0.2 dB of theirs. Its official config densifies without limit until step 15 000, after which a step takes about 0.9 s; on four scenes its best sample comes within the first half of the budget.
+
+### Protocol B: time to the same quality
+
+Minutes of training to the first confirmed crossing of the common target (steps in brackets, 4DGaussians including its 3 000 coarse steps).
+
+| Scene | 4DGaussians | 4DGS native-4D | Spacetime Gaussians | first |
+|---|---|---|---|---|
+| `coffee_martini` | 28.4 (5 973) | > 193.6 ¹ | **21.4** (7 204) | Spacetime |
+| `cook_spinach` | **13.3** (6 217) | 17.4 (2 649) | 32.0 (11 750) ² | 4DGaussians |
+| `cut_roasted_beef` | **9.5** (4 840) | 15.1 (2 372) | 9.7 (3 249) | 4DGaussians (by 0.2 min) |
+| `flame_salmon_1` | 26.2 (5 620) | 163.6 (11 496) | **24.2** (7 666) | Spacetime |
+| `flame_steak` | 7.2 (4 000) ³ | 14.5 (2 273) | **4.5** (1 364) | Spacetime |
+| `sear_steak` | 11.6 (5 306) | 33.0 (4 250) | **4.5** (1 354) | Spacetime |
+
+¹ Stopped at its credit ceiling without a confirmed crossing (three isolated hits): a lower bound. ² It touched the target at 12.0 min; its opacity resets broke that episode. ³ An upper bound: it was already below the target before the protocol's minimum of 1 000 fine steps.
+
+| At the crossing | 4DGaussians | 4DGS native-4D | Spacetime Gaussians |
+|---|---|---|---|
+| model on disk | 28–33 MB | 476–1 654 MB | 52–107 MB |
+| images seen | 8 000–23 892 | 9 092–45 984 | 2 708–23 500 |
+| peak VRAM of the run | 3.5–12.0 GB | 7.7–14.6 GB | 4.7–5.0 GB |
+
+* **Spacetime Gaussians reaches the target first on four scenes, 4DGaussians on two.**
+* **4DGS native-4D is never first**: 1.3 to over 9 times the fastest time, and slowest on five scenes. On `flame_salmon_1` and `coffee_martini` its error hovers around the target for hours. On `cook_spinach`, `flame_steak` and `sear_steak` it crosses during its early best phase, so its time there is the time to that phase, not a quality it keeps ([CAVEATS.md](CAVEATS.md#protocol-b-measures-reaching-the-target-not-keeping-it)).
+* **Protocol A curves do not predict Protocol B here**: the crossing read on the Protocol A curve of the same method and scene is off by a median 33% (7% in the monocular study). Near the target the curves are flat and noisy, so a second training crosses at a different time; the real runs were needed.
+
+### Final comparison
+
+![Final comparison, scene by scene](../results/n3dv/analysis/figures/45_final_scene_comparison.png)
+
+| Wins over the six scenes | 4DGaussians | 4DGS native-4D | Spacetime Gaussians |
+|---|---|---|---|
+| Protocol A, best PSNR | 2 | 2 | 2 |
+| Protocol A, final PSNR | 2 | 1 | 3 |
+| Protocol A, final LPIPS-AlexNet | 0 | 2 | 4 |
+| Protocol A, shortest training | 4 | 0 | 2 |
+| Protocol A, smallest model | 6 | 0 | 0 |
+| Protocol B, first to the target | 2 | 0 | 4 |
+| Protocol B, smallest model at the target | 6 | 0 | 0 |
+
+| Mean or median over the six scenes | 4DGaussians | 4DGS native-4D | Spacetime Gaussians |
+|---|---|---|---|
+| A: final / best PSNR (dB) | 30.96 / 31.64 | 30.90 / 31.70 | 31.22 / 31.53 |
+| A: training (min, mean) | 69 | 456 | 86 |
+| A: final model (MB, mean) | 38 | 1 648 | 56 |
+| B: time to the target (min, median) | 12.5 | 25.2 ¹ | 15.5 |
+| B: model at the target (MB, median) | 32 | 621 | 71 |
+
+¹ Counting `coffee_martini` at its lower bound.
+
+### What the multi-view study says
+
+1. **Quality does not separate the three methods**: mean PSNR within 0.32 dB, each method best on two scenes; Spacetime Gaussians and 4DGS native-4D have the better LPIPS on most scenes.
+2. **Cost separates them by an order of magnitude**: 4DGS native-4D trains 5–7 times longer and stores about 1.6 GB per scene, against 30–40 MB (4DGaussians) and 50–75 MB (Spacetime Gaussians).
+3. **At equal quality Spacetime Gaussians and 4DGaussians are the fastest**, Spacetime Gaussians first on four scenes.
+4. **4DGaussians has the smallest model on every scene in both protocols.**
+5. **Single numbers need their curve**: 4DGaussians and 4DGS native-4D do not settle at the end of their budgets, and Spacetime Gaussians' opacity resets can delay its confirmation of a target.
+
+## 3. What the two studies say together
+
+* **4DGaussians is the cheapest method in both settings**: least or near-least training time, smallest or near-smallest model, fastest or near-fastest to a common quality.
+* **4DGS native-4D is the most expensive in both**, in time and in model size, and in both it often peaks early: on D-NeRF it then loses 0.62 dB on average while its training error keeps falling; on N3DV its best sample comes within the first half of the budget on four scenes, followed by a strong colour drift on `flame_steak`.
+* **Which method is most accurate depends on the setting.** With one camera Deformable-3DGS is clearly first (≈3 dB); with many cameras the three methods tested are within a few tenths of a dB, and cost decides.
+* **The definition of "equal budget" matters**: equal steps, equal images and equal time can give different winners, so both studies report time and images seen next to steps.
+* **Memory matters only in the multi-view setting**: under 5.1 GB on D-NeRF, but 4DGS native-4D's official N3DV config does not fit a 24 GB GPU on one scene, and Spacetime Gaussians needs about 26–30 GB of host RAM.
+
+## 4. Figures and tables in the repository
+
+Kept in the repository (the full set of 46 figures per study is regenerated by `scripts/analysis/run_all.sh`):
+
+| Study | Figures (`results/<study>/analysis/figures/`) |
+|---|---|
+| D-NeRF (`dnerf`) | `08_psnr_vs_traintime`, `17_iso_loss_time_to_target`, `22_peak_vram_iters`, `27_peak_and_degradation`, `30_quality_vs_cost_scatter`, `31_aggregate_quality_dots`, `44_winner_by_budget_definition` |
+| N3DV (`n3dv`) | `08_psnr_vs_traintime`, `10_psnr_vs_imagesseen`, `22_peak_vram_iters`, `27_peak_and_degradation`, `30_quality_vs_cost_scatter`, `31_aggregate_quality_dots`, `45_final_scene_comparison` |
+
+Tables are in `results/<study>/analysis/tables/`: `runs_summary.csv` (one row per run; Protocol B first-crossing values in the `fc_*` columns), `curves_all.csv` (every sample), and the per-protocol tables; for N3DV also `table_official_readout.csv` (each run read at the step its authors read it) and `table_final_comparison.csv`. Each study also has an interactive dashboard, `results/<study>/analysis/benchmark_dashboard.html`.

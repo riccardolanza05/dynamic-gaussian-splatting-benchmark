@@ -2,8 +2,8 @@
 
 Reads the benchmark JSON of every 300-frame run directly (not the aggregated CSVs), because it needs values the
 summary tables do not carry: the model size of the *last* Protocol A sample (for 4DGS native-4D the run-level size is
-its best checkpoint, DISCLOSURES_MULTIVIEW 12) and the `first_crossing` record of each Protocol B run (the episode its
-stop confirmed, METHODOLOGY_MULTIVIEW 7). A Protocol B run folder ending in `_partial` was stopped before a confirmed
+its best checkpoint, docs/CAVEATS.md) and the `first_crossing` record of each Protocol B run (the episode its
+stop confirmed, docs/METHODOLOGY.md section 4.2). A Protocol B run folder ending in `_partial` was stopped before a confirmed
 crossing: its time is reported as a lower bound (its last training time).
 
 Writes tables/table_final_comparison.csv (one row per scene and method, with per-scene ranks),
@@ -25,7 +25,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = os.environ.get("GS_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from study import DEFAULT_ROOT
+ROOT = os.environ.get("GS_ROOT") or DEFAULT_ROOT
 OUT = os.path.join(ROOT, ANALYSIS_DIR)
 TAB, FIG = os.path.join(OUT, "tables"), os.path.join(OUT, "figures")
 for d in (TAB, FIG):

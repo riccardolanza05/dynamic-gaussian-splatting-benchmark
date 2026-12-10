@@ -4,23 +4,20 @@ The studies are reported separately (different datasets, different scenes, diffe
 methods), so every table that names methods or scenes, and every sentence a figure prints
 about the protocol, lives here and is selected by the GS_STUDY environment variable:
 
-    GS_STUDY=monocular   (default)  D-NeRF, three methods       -> results/
+    GS_STUDY=monocular   (default)  D-NeRF, three methods       -> results/dnerf/analysis/
     GS_STUDY=n3dv                   Neural 3D Video, all 300 frames (the main study),
                                     three methods               -> results/n3dv/analysis/
     GS_STUDY=n3dv_f50               Neural 3D Video, first 50 frames (the short-window
-                                    study, with Protocol B)     -> results/n3dv/analysis_f50/
+                                    study, never run)           -> results/n3dv/analysis_f50/
 
+Each study reads its runs from its own data root, results/dnerf/ or results/n3dv/
+(DEFAULT_ROOT below); GS_ROOT overrides it, e.g. to analyse a copy elsewhere.
 The two N3DV studies share one data root: their runs sit side by side in the same
 method folders, told apart by the frame window every benchmark JSON records
 (num_frames), and each study keeps only the runs of its own window (NUM_FRAMES).
 
-The data root is still GS_ROOT, exactly as before; the two variables are set
-together, e.g.
-
-    GS_ROOT=../../n3dv GS_STUDY=n3dv ./run_all.sh
-
-With GS_STUDY unset every value below is the one the scripts used before this
-module existed, so the monocular outputs are unchanged.
+    ./run_all.sh                    # monocular study
+    GS_STUDY=n3dv ./run_all.sh      # multi-view study
 
 Colours come from a colourblind-safe categorical palette. The two methods that
 appear in both studies keep their hue across them, so a reader moving between the
@@ -33,7 +30,11 @@ STUDY = os.environ.get("GS_STUDY", "monocular").lower()
 if STUDY not in ("monocular", "n3dv", "n3dv_f50"):
     raise SystemExit("GS_STUDY must be 'monocular', 'n3dv' or 'n3dv_f50', not %r" % STUDY)
 
-# Where under GS_ROOT the tables, figures and dashboard go, and which frame window the
+# The data root of each study: <repository>/results/dnerf or <repository>/results/n3dv.
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEFAULT_ROOT = os.path.join(_REPO, "results", "dnerf" if STUDY == "monocular" else "n3dv")
+
+# Where under the data root the tables, figures and dashboard go, and which frame window the
 # runs must have been trained on (None: no filter, as in the monocular study).
 ANALYSIS_DIR = "analysis"
 NUM_FRAMES = None
@@ -133,7 +134,7 @@ else:
     DATASET = "Neural 3D Video (multi-view)"
 
     # Dynamic 3D Gaussians was part of this study until 2026-10-02 and was then set aside
-    # (docs/METHODOLOGY_MULTIVIEW.md, section 1.1).
+    # (docs/DECISIONS.md, "Dynamic 3D Gaussians: set aside").
     METHOD_DIR = {
         "4dgaussian_n3dv_output": "4DGaussians (Wu et al.)",
         "4dgs_fudan_n3dv_output": "4DGS native-4D (fudan-zvg)",
@@ -218,7 +219,7 @@ else:
         NUM_FRAMES = 300
         CAVEAT = ("Multi-view study, main: Neural 3D Video, all 300 frames of each scene (300 test "
                   "views), " + _COMMON + "Spacetime Gaussians is one ours_full model trained on all "
-                  "300 frames (docs/OPEN_DECISIONS_MULTIVIEW.md, decision 2), not the six 50-frame "
+                  "300 frames (docs/DECISIONS.md, decision 2), not the six 50-frame "
                   "models of its paper. One run per method and scene.")
     else:
         # The short-window study: the first 50 frames, one Spacetime Gaussians block, and
@@ -227,4 +228,4 @@ else:
         NUM_FRAMES = 50
         CAVEAT = ("Multi-view study, short window: Neural 3D Video, first 50 frames of each scene "
                   "(50 test views), " + _COMMON + "No published N3DV number is comparable with "
-                  "these runs, which use a sixth of the sequence; see docs/METHODOLOGY_MULTIVIEW.md.")
+                  "these runs, which use a sixth of the sequence; see docs/METHODOLOGY.md.")
