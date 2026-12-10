@@ -1,0 +1,1379 @@
+{
+  "method": "4D Gaussian Splatting, native 4D primitives (fudan-zvg)",
+  "scene": "cut_roasted_beef",
+  "mode": "iterations",
+  "dataset": "n3dv",
+  "num_frames": 300,
+  "held_out_camera": "cam00",
+  "config": {
+    "method": "4D Gaussian Splatting, native 4D primitives (fudan-zvg)",
+    "scene": "cut_roasted_beef",
+    "mode": "iterations",
+    "json_path": "/teamspace/studios/this_studio/bench_out/dgs-benchmark-n3dv/4dgs_fudan_n3dv_output/cut_roasted_beef_f300_iters30000/benchmark/benchmark_iterations.json",
+    "eval_every_n_iters": 1000,
+    "eval_every_n_seconds": 30.0,
+    "max_iterations": 30000,
+    "safety_max_iterations": 60000,
+    "target_metric": "eval_loss",
+    "target_psnr": 30.0,
+    "target_eval_loss": 0.0,
+    "min_iterations_before_stop": 1000,
+    "target_consecutive_hits": 2,
+    "eval_loss_kind": "l1",
+    "lambda_dssim": 0.2,
+    "lpips_net": "vgg",
+    "lpips_backend": "lpipsPyTorch",
+    "lpips_extra_nets": [
+      "alex"
+    ],
+    "max_eval_views": 0,
+    "eval_at_first_iteration": true,
+    "source_path": "/teamspace/studios/this_studio/4d-gaussian-splatting/data/N3V/cut_roasted_beef",
+    "model_path": "/teamspace/studios/this_studio/bench_out/dgs-benchmark-n3dv/4dgs_fudan_n3dv_output/cut_roasted_beef_f300_iters30000",
+    "batch_size": 4,
+    "iteration_offset": 0,
+    "dataset": "n3dv",
+    "num_frames": 300,
+    "held_out_camera": "cam00",
+    "image_downscale": 2,
+    "snapshot_dir": "/teamspace/studios/this_studio/bench_out/dgs-benchmark-n3dv/4dgs_fudan_n3dv_output/cut_roasted_beef_f300_iters30000/snapshots",
+    "resume": {},
+    "init_point_cloud": "dense",
+    "init_num_points": 385647,
+    "official_config": "cut_roasted_beef",
+    "official_iterations": 30000,
+    "time_duration": [
+      0.0,
+      10.0
+    ],
+    "env_map_res": 0,
+    "num_pts": 300000,
+    "snapshot_optimizer": "latest",
+    "densify_until_num_points": 2660000,
+    "cuda_alloc_expandable": true
+  },
+  "status": "finished",
+  "target_reached": false,
+  "entries": [
+    {
+      "iteration": 2,
+      "total_iterations": 2,
+      "images_seen": 8,
+      "stage": "single_stage",
+      "training_time_s": 0.000110626220703125,
+      "wall_time_s": 0.000110626220703125,
+      "benchmark_overhead_s": 0.0,
+      "psnr": 9.412137521107992,
+      "ssim": 0.4384331178665161,
+      "lpips": 0.56713177104791,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.27387096802393596,
+      "eval_photometric_loss": 0.3314101508458455,
+      "eval_loss": 0.27387096802393596,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 300000,
+      "train_batch_loss": 0.08053324371576309,
+      "eval_duration_s": 84.0386745929718,
+      "unix_time": 1796545431.5932105,
+      "lpips_alex": 0.5689018126328786,
+      "snapshot": {
+        "dir": "iteration_2",
+        "files": {
+          "chkpnt2.pth": 198005436,
+          "resume_state.pth": 198005436,
+          "cfg_args": 434
+        },
+        "total_bytes": 396011306,
+        "seconds": 0.5719513893127441
+      },
+      "peak_vram_mb_so_far": 2894.0,
+      "peak_host_ram_mb_pss_so_far": 3746.7666015625,
+      "model_storage_mb": 184.2499
+    },
+    {
+      "iteration": 1000,
+      "total_iterations": 1000,
+      "images_seen": 4000,
+      "stage": "single_stage",
+      "training_time_s": 329.44054102897644,
+      "wall_time_s": 414.3475151062012,
+      "benchmark_overhead_s": 84.90697407722473,
+      "psnr": 30.580690892537437,
+      "ssim": 0.9305542343854905,
+      "lpips": 0.1974432085454464,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.018726624635358652,
+      "eval_photometric_loss": 0.02887045283118883,
+      "eval_loss": 0.018726624635358652,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 354367,
+      "train_batch_loss": 0.007148602046072483,
+      "eval_duration_s": 83.75343060493469,
+      "unix_time": 1796545845.940615,
+      "lpips_alex": 0.10653517285982768,
+      "snapshot": {
+        "dir": "iteration_1000",
+        "files": {
+          "resume_state.pth": 690319285,
+          "cfg_args": 434,
+          "chkpnt1000.pth": 233887605
+        },
+        "total_bytes": 924207324,
+        "seconds": 1.3647332191467285
+      },
+      "peak_vram_mb_so_far": 3564.0,
+      "peak_host_ram_mb_pss_so_far": 4132.2158203125,
+      "model_storage_mb": 217.6403
+    },
+    {
+      "iteration": 2000,
+      "total_iterations": 2000,
+      "images_seen": 8000,
+      "stage": "single_stage",
+      "training_time_s": 731.6968493461609,
+      "wall_time_s": 903.1744220256805,
+      "benchmark_overhead_s": 171.47757267951965,
+      "psnr": 31.67048760096232,
+      "ssim": 0.9403591384490331,
+      "lpips": 0.1770576148231824,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01688522278641661,
+      "eval_photometric_loss": 0.025436350539326677,
+      "eval_loss": 0.01688522278641661,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 701389,
+      "train_batch_loss": 0.00839757639914751,
+      "eval_duration_s": 85.49406433105469,
+      "unix_time": 1796546334.7675219,
+      "lpips_alex": 0.07822312953571478,
+      "snapshot": {
+        "dir": "iteration_2000",
+        "files": {
+          "resume_state.pth": 1366318581,
+          "cfg_args": 434,
+          "chkpnt2000.pth": 462922293
+        },
+        "total_bytes": 1829241308,
+        "seconds": 2.756289482116699
+      },
+      "peak_vram_mb_so_far": 4546.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 430.7695
+    },
+    {
+      "iteration": 3000,
+      "total_iterations": 3000,
+      "images_seen": 12000,
+      "stage": "single_stage",
+      "training_time_s": 1261.8235182762146,
+      "wall_time_s": 1524.7161917686462,
+      "benchmark_overhead_s": 262.89267349243164,
+      "psnr": 32.377914123535156,
+      "ssim": 0.9463693016767502,
+      "lpips": 0.16444369072715442,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01557389493410786,
+      "eval_photometric_loss": 0.02318525561193626,
+      "eval_loss": 0.01557389493410786,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 1204353,
+      "train_batch_loss": 0.01248583011329174,
+      "eval_duration_s": 86.68451046943665,
+      "unix_time": 1796546956.3092916,
+      "lpips_alex": 0.064692468183736,
+      "snapshot": {
+        "dir": "iteration_3000",
+        "files": {
+          "chkpnt3000.pth": 794878901,
+          "resume_state.pth": 2346093173,
+          "cfg_args": 434
+        },
+        "total_bytes": 3140972508,
+        "seconds": 4.760274648666382
+      },
+      "peak_vram_mb_so_far": 8182.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 739.673
+    },
+    {
+      "iteration": 4000,
+      "total_iterations": 4000,
+      "images_seen": 16000,
+      "stage": "single_stage",
+      "training_time_s": 1860.8637578487396,
+      "wall_time_s": 2221.9718425273895,
+      "benchmark_overhead_s": 361.1080846786499,
+      "psnr": 32.747095591227215,
+      "ssim": 0.9500622606277466,
+      "lpips": 0.1583921846250693,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015286959425235789,
+      "eval_photometric_loss": 0.02221711541463932,
+      "eval_loss": 0.015286959425235789,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 1448954,
+      "train_batch_loss": 0.005875431001186371,
+      "eval_duration_s": 86.88630867004395,
+      "unix_time": 1796547653.5649424,
+      "lpips_alex": 0.05771951782206694,
+      "snapshot": {
+        "dir": "iteration_4000",
+        "files": {
+          "resume_state.pth": 2822575093,
+          "cfg_args": 434,
+          "chkpnt4000.pth": 956315189
+        },
+        "total_bytes": 3778890716,
+        "seconds": 5.784428358078003
+      },
+      "peak_vram_mb_so_far": 10162.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 889.8987
+    },
+    {
+      "iteration": 5000,
+      "total_iterations": 5000,
+      "images_seen": 20000,
+      "stage": "single_stage",
+      "training_time_s": 2572.2790496349335,
+      "wall_time_s": 3035.0913054943085,
+      "benchmark_overhead_s": 462.812255859375,
+      "psnr": 32.96967922210693,
+      "ssim": 0.9514592383305231,
+      "lpips": 0.15581723203261694,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014824052480980754,
+      "eval_photometric_loss": 0.021567394318679975,
+      "eval_loss": 0.014824052480980754,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 1899867,
+      "train_batch_loss": 0.00718681002035737,
+      "eval_duration_s": 88.91012120246887,
+      "unix_time": 1796548466.6844053,
+      "lpips_alex": 0.05449134251723687,
+      "snapshot": {
+        "dir": "iteration_5000",
+        "files": {
+          "resume_state.pth": 3700953781,
+          "cfg_args": 434,
+          "chkpnt5000.pth": 1253917813
+        },
+        "total_bytes": 4954872028,
+        "seconds": 7.647647142410278
+      },
+      "peak_vram_mb_so_far": 13782.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1166.8342
+    },
+    {
+      "iteration": 6000,
+      "total_iterations": 6000,
+      "images_seen": 24000,
+      "stage": "single_stage",
+      "training_time_s": 3405.2633078098297,
+      "wall_time_s": 3977.6290316581726,
+      "benchmark_overhead_s": 572.3657238483429,
+      "psnr": 33.08073983510335,
+      "ssim": 0.9533607300122579,
+      "lpips": 0.1502097515761852,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014822663658608994,
+      "eval_photometric_loss": 0.021185984924435623,
+      "eval_loss": 0.014822663658608994,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2311838,
+      "train_batch_loss": 0.005380014888942242,
+      "eval_duration_s": 90.42535328865051,
+      "unix_time": 1796549409.2221315,
+      "lpips_alex": 0.05013706526408593,
+      "snapshot": {
+        "dir": "iteration_6000",
+        "files": {
+          "resume_state.pth": 4503473585,
+          "cfg_args": 434,
+          "chkpnt6000.pth": 1525818549
+        },
+        "total_bytes": 6029292568,
+        "seconds": 9.590521812438965
+      },
+      "peak_vram_mb_so_far": 15682.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1419.8529
+    },
+    {
+      "iteration": 7000,
+      "total_iterations": 7000,
+      "images_seen": 28000,
+      "stage": "single_stage",
+      "training_time_s": 4257.682059764862,
+      "wall_time_s": 4945.557541370392,
+      "benchmark_overhead_s": 687.8754816055298,
+      "psnr": 33.024994398752845,
+      "ssim": 0.953685421148936,
+      "lpips": 0.15241963908076286,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015194305010760824,
+      "eval_photometric_loss": 0.02141835977882147,
+      "eval_loss": 0.015194305010760824,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2227215,
+      "train_batch_loss": 0.0041939252987504005,
+      "eval_duration_s": 90.4572594165802,
+      "unix_time": 1796550377.1506412,
+      "lpips_alex": 0.051166440285742285,
+      "snapshot": {
+        "dir": "iteration_7000",
+        "files": {
+          "resume_state.pth": 4338627361,
+          "cfg_args": 434,
+          "chkpnt7000.pth": 1469967285
+        },
+        "total_bytes": 5808595080,
+        "seconds": 9.301073551177979
+      },
+      "peak_vram_mb_so_far": 16242.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1367.8803
+    },
+    {
+      "iteration": 8000,
+      "total_iterations": 8000,
+      "images_seen": 32000,
+      "stage": "single_stage",
+      "training_time_s": 5179.546586513519,
+      "wall_time_s": 5967.181401014328,
+      "benchmark_overhead_s": 787.6348145008087,
+      "psnr": 33.10387319564819,
+      "ssim": 0.9545515282948812,
+      "lpips": 0.1496710827946663,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014851487167179584,
+      "eval_photometric_loss": 0.020970884074767427,
+      "eval_loss": 0.014851487167179584,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2546592,
+      "train_batch_loss": 0.004859158303588629,
+      "eval_duration_s": 91.27288770675659,
+      "unix_time": 1796551398.7745008,
+      "lpips_alex": 0.049163494035601614,
+      "snapshot": {
+        "dir": "iteration_8000",
+        "files": {
+          "chkpnt8000.pth": 1680756789,
+          "resume_state.pth": 4960775441,
+          "cfg_args": 434
+        },
+        "total_bytes": 6641532664,
+        "seconds": 10.789491176605225
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1564.0309
+    },
+    {
+      "iteration": 9000,
+      "total_iterations": 9000,
+      "images_seen": 36000,
+      "stage": "single_stage",
+      "training_time_s": 6164.807085990906,
+      "wall_time_s": 7075.761255979538,
+      "benchmark_overhead_s": 910.9541699886322,
+      "psnr": 32.99802220662435,
+      "ssim": 0.9548702985048294,
+      "lpips": 0.14766779472430547,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01538199681478242,
+      "eval_photometric_loss": 0.021331537750860056,
+      "eval_loss": 0.01538199681478242,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0037388396449387074,
+      "eval_duration_s": 91.25147747993469,
+      "unix_time": 1796552507.3543558,
+      "lpips_alex": 0.04718909134467443,
+      "snapshot": {
+        "dir": "iteration_9000",
+        "files": {
+          "resume_state.pth": 5195021329,
+          "cfg_args": 434,
+          "chkpnt9000.pth": 1760121269
+        },
+        "total_bytes": 6955143032,
+        "seconds": 11.17451786994934
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 10000,
+      "total_iterations": 10000,
+      "images_seen": 40000,
+      "stage": "single_stage",
+      "training_time_s": 7157.00602722168,
+      "wall_time_s": 8170.387506723404,
+      "benchmark_overhead_s": 1013.3814795017242,
+      "psnr": 33.39729204813639,
+      "ssim": 0.9564404751857122,
+      "lpips": 0.14493287235498428,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014392433060954014,
+      "eval_photometric_loss": 0.020225851411620775,
+      "eval_loss": 0.014392433060954014,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.004517157096415758,
+      "eval_duration_s": 91.66388273239136,
+      "unix_time": 1796553601.9806066,
+      "lpips_alex": 0.044740452182789645,
+      "snapshot": {
+        "dir": "iteration_10000",
+        "files": {
+          "chkpnt10000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.335717916488647
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 11000,
+      "total_iterations": 11000,
+      "images_seen": 44000,
+      "stage": "single_stage",
+      "training_time_s": 8152.845515012741,
+      "wall_time_s": 9290.123683691025,
+      "benchmark_overhead_s": 1137.2781686782837,
+      "psnr": 33.480257733662924,
+      "ssim": 0.9567946743965149,
+      "lpips": 0.14396947681903838,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01420253382374843,
+      "eval_photometric_loss": 0.02000309217969577,
+      "eval_loss": 0.01420253382374843,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.003592416178435087,
+      "eval_duration_s": 91.63599514961243,
+      "unix_time": 1796554721.7167835,
+      "lpips_alex": 0.043759356612960494,
+      "snapshot": {
+        "dir": "iteration_11000",
+        "files": {
+          "chkpnt11000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.273497819900513
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 12000,
+      "total_iterations": 12000,
+      "images_seen": 48000,
+      "stage": "single_stage",
+      "training_time_s": 9154.013103485107,
+      "wall_time_s": 10414.6499376297,
+      "benchmark_overhead_s": 1260.6368341445923,
+      "psnr": 33.67446918487549,
+      "ssim": 0.9577590658267339,
+      "lpips": 0.14175346141060194,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.013884482532739639,
+      "eval_photometric_loss": 0.019555772860844936,
+      "eval_loss": 0.013884482532739639,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.003571669105440378,
+      "eval_duration_s": 91.98366928100586,
+      "unix_time": 1796555846.2430375,
+      "lpips_alex": 0.04214675546934207,
+      "snapshot": {
+        "dir": "iteration_12000",
+        "files": {
+          "chkpnt12000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.082966089248657
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 13000,
+      "total_iterations": 13000,
+      "images_seen": 52000,
+      "stage": "single_stage",
+      "training_time_s": 10158.374871969223,
+      "wall_time_s": 11542.5412607193,
+      "benchmark_overhead_s": 1384.1663887500763,
+      "psnr": 33.39983834584554,
+      "ssim": 0.95726191620032,
+      "lpips": 0.14216630587975185,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014658094278226296,
+      "eval_photometric_loss": 0.020274092182517044,
+      "eval_loss": 0.014658094278226296,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.004094856325536966,
+      "eval_duration_s": 92.24695467948914,
+      "unix_time": 1796556974.1343606,
+      "lpips_alex": 0.04236636021484931,
+      "snapshot": {
+        "dir": "iteration_13000",
+        "files": {
+          "chkpnt13000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.189822912216187
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 14000,
+      "total_iterations": 14000,
+      "images_seen": 56000,
+      "stage": "single_stage",
+      "training_time_s": 11159.33836221695,
+      "wall_time_s": 12646.943157434464,
+      "benchmark_overhead_s": 1487.604795217514,
+      "psnr": 33.67193678538005,
+      "ssim": 0.9577600246667862,
+      "lpips": 0.1407304162780444,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.013941203442712624,
+      "eval_photometric_loss": 0.019600957820812857,
+      "eval_loss": 0.013941203442712624,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.004008387215435505,
+      "eval_duration_s": 91.71053981781006,
+      "unix_time": 1796558078.5362573,
+      "lpips_alex": 0.041437025827666125,
+      "snapshot": {
+        "dir": "iteration_14000",
+        "files": {
+          "chkpnt14000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.090956926345825
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 15000,
+      "total_iterations": 15000,
+      "images_seen": 60000,
+      "stage": "single_stage",
+      "training_time_s": 12166.434516191483,
+      "wall_time_s": 13756.842289209366,
+      "benchmark_overhead_s": 1590.4077730178833,
+      "psnr": 33.760980682373045,
+      "ssim": 0.9583132010698319,
+      "lpips": 0.14032112419605255,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.013807883647580942,
+      "eval_photometric_loss": 0.019383666704098385,
+      "eval_loss": 0.013807883647580942,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0033672577701509,
+      "eval_duration_s": 90.62517523765564,
+      "unix_time": 1796559188.435389,
+      "lpips_alex": 0.04073297178993623,
+      "snapshot": {
+        "dir": "iteration_15000",
+        "files": {
+          "chkpnt15000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.145648002624512
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 16000,
+      "total_iterations": 16000,
+      "images_seen": 64000,
+      "stage": "single_stage",
+      "training_time_s": 13171.696840524673,
+      "wall_time_s": 14885.568804264069,
+      "benchmark_overhead_s": 1713.8719637393951,
+      "psnr": 33.56603093465169,
+      "ssim": 0.9574874424934388,
+      "lpips": 0.14037387137611707,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014133711426208416,
+      "eval_photometric_loss": 0.019809480642278984,
+      "eval_loss": 0.014133711426208416,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0042162928730249405,
+      "eval_duration_s": 91.54635214805603,
+      "unix_time": 1796560317.161904,
+      "lpips_alex": 0.04104239319761594,
+      "snapshot": {
+        "dir": "iteration_16000",
+        "files": {
+          "chkpnt16000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.097043991088867
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 17000,
+      "total_iterations": 17000,
+      "images_seen": 68000,
+      "stage": "single_stage",
+      "training_time_s": 14174.429779052734,
+      "wall_time_s": 15990.94673037529,
+      "benchmark_overhead_s": 1816.5169513225555,
+      "psnr": 33.62926588694255,
+      "ssim": 0.9577326917648316,
+      "lpips": 0.13993853623668354,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014045615289360285,
+      "eval_photometric_loss": 0.019689953878521918,
+      "eval_loss": 0.014045615289360285,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.004154673777520657,
+      "eval_duration_s": 92.03940868377686,
+      "unix_time": 1796561422.5398302,
+      "lpips_alex": 0.04046436781684558,
+      "snapshot": {
+        "dir": "iteration_17000",
+        "files": {
+          "chkpnt17000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.560114860534668
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 18000,
+      "total_iterations": 18000,
+      "images_seen": 72000,
+      "stage": "single_stage",
+      "training_time_s": 15184.859134197235,
+      "wall_time_s": 17104.978580474854,
+      "benchmark_overhead_s": 1920.1194462776184,
+      "psnr": 33.56360773722331,
+      "ssim": 0.9576630326112111,
+      "lpips": 0.1396061456700166,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01422618839268883,
+      "eval_photometric_loss": 0.019848344191908847,
+      "eval_loss": 0.01422618839268883,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0034108415711671114,
+      "eval_duration_s": 92.57548379898071,
+      "unix_time": 1796562536.5716803,
+      "lpips_alex": 0.04068238685528437,
+      "snapshot": {
+        "dir": "iteration_18000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt18000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.199853420257568
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 19000,
+      "total_iterations": 19000,
+      "images_seen": 76000,
+      "stage": "single_stage",
+      "training_time_s": 16194.594379425049,
+      "wall_time_s": 18218.49082326889,
+      "benchmark_overhead_s": 2023.8964438438416,
+      "psnr": 33.56851890563965,
+      "ssim": 0.957976974050204,
+      "lpips": 0.1395574068526427,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014451327351853251,
+      "eval_photometric_loss": 0.019965667071441803,
+      "eval_loss": 0.014451327351853251,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0034788816701620817,
+      "eval_duration_s": 92.0722963809967,
+      "unix_time": 1796563650.083923,
+      "lpips_alex": 0.040146460806330046,
+      "snapshot": {
+        "dir": "iteration_19000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt19000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.1929030418396
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 20000,
+      "total_iterations": 20000,
+      "images_seen": 80000,
+      "stage": "single_stage",
+      "training_time_s": 17208.722885370255,
+      "wall_time_s": 19335.886278390884,
+      "benchmark_overhead_s": 2127.16339302063,
+      "psnr": 33.51142534891764,
+      "ssim": 0.9580952839056651,
+      "lpips": 0.1392003803451856,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014481821926310659,
+      "eval_photometric_loss": 0.019966400759915504,
+      "eval_loss": 0.014481821926310659,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.004446454346179962,
+      "eval_duration_s": 91.50568318367004,
+      "unix_time": 1796564767.4793782,
+      "lpips_alex": 0.03993019796907902,
+      "snapshot": {
+        "dir": "iteration_20000",
+        "files": {
+          "chkpnt20000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.16523027420044
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 21000,
+      "total_iterations": 21000,
+      "images_seen": 84000,
+      "stage": "single_stage",
+      "training_time_s": 18217.799069404602,
+      "wall_time_s": 20447.635238409042,
+      "benchmark_overhead_s": 2229.8361690044403,
+      "psnr": 33.7085727818807,
+      "ssim": 0.9582430120309194,
+      "lpips": 0.138345105946064,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.013986957147717477,
+      "eval_photometric_loss": 0.019540963311990095,
+      "eval_loss": 0.013986957147717477,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0034521021880209446,
+      "eval_duration_s": 92.32139945030212,
+      "unix_time": 1796565879.2283382,
+      "lpips_alex": 0.03965589062621196,
+      "snapshot": {
+        "dir": "iteration_21000",
+        "files": {
+          "chkpnt21000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.148438453674316
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 22000,
+      "total_iterations": 22000,
+      "images_seen": 88000,
+      "stage": "single_stage",
+      "training_time_s": 19233.21618247032,
+      "wall_time_s": 21566.523767471313,
+      "benchmark_overhead_s": 2333.307585000992,
+      "psnr": 33.474124908447266,
+      "ssim": 0.9576685464382172,
+      "lpips": 0.13881368135412533,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014626766278718908,
+      "eval_photometric_loss": 0.02016770373533169,
+      "eval_loss": 0.014626766278718908,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0032578050158917904,
+      "eval_duration_s": 92.00385642051697,
+      "unix_time": 1796566998.1168673,
+      "lpips_alex": 0.0396715501944224,
+      "snapshot": {
+        "dir": "iteration_22000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt22000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.124480962753296
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 23000,
+      "total_iterations": 23000,
+      "images_seen": 92000,
+      "stage": "single_stage",
+      "training_time_s": 20246.768091917038,
+      "wall_time_s": 22683.205775022507,
+      "benchmark_overhead_s": 2436.4376831054688,
+      "psnr": 33.549298210144045,
+      "ssim": 0.9581420723597208,
+      "lpips": 0.13776401112476985,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01452844489676257,
+      "eval_photometric_loss": 0.019994341445465892,
+      "eval_loss": 0.01452844489676257,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0033767831046134233,
+      "eval_duration_s": 92.33342266082764,
+      "unix_time": 1796568114.7988749,
+      "lpips_alex": 0.03921432312577963,
+      "snapshot": {
+        "dir": "iteration_23000",
+        "files": {
+          "chkpnt23000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.2090322971344
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 24000,
+      "total_iterations": 24000,
+      "images_seen": 96000,
+      "stage": "single_stage",
+      "training_time_s": 21259.07987189293,
+      "wall_time_s": 23799.061812877655,
+      "benchmark_overhead_s": 2539.981940984726,
+      "psnr": 33.47384474436442,
+      "ssim": 0.9568978452682495,
+      "lpips": 0.13852376913030942,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014713288179288308,
+      "eval_photometric_loss": 0.020391061489780746,
+      "eval_loss": 0.014713288179288308,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.003826297353953123,
+      "eval_duration_s": 92.55225872993469,
+      "unix_time": 1796569230.6549127,
+      "lpips_alex": 0.03970977702488502,
+      "snapshot": {
+        "dir": "iteration_24000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt24000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.11787462234497
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 25000,
+      "total_iterations": 25000,
+      "images_seen": 100000,
+      "stage": "single_stage",
+      "training_time_s": 22276.286656856537,
+      "wall_time_s": 24919.940488815308,
+      "benchmark_overhead_s": 2643.6538319587708,
+      "psnr": 33.623832092285156,
+      "ssim": 0.9578065939744314,
+      "lpips": 0.13783901423215866,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01411747748653094,
+      "eval_photometric_loss": 0.01973266319433848,
+      "eval_loss": 0.01411747748653094,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0037812627851963043,
+      "eval_duration_s": 92.47315239906311,
+      "unix_time": 1796570351.5335886,
+      "lpips_alex": 0.0392618553340435,
+      "snapshot": {
+        "dir": "iteration_25000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt25000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.480332612991333
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 26000,
+      "total_iterations": 26000,
+      "images_seen": 104000,
+      "stage": "single_stage",
+      "training_time_s": 23294.63737988472,
+      "wall_time_s": 26042.246565580368,
+      "benchmark_overhead_s": 2747.609185695648,
+      "psnr": 33.66838703155518,
+      "ssim": 0.958383679986,
+      "lpips": 0.13760918309291204,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014184055908893545,
+      "eval_photometric_loss": 0.019670508729914826,
+      "eval_loss": 0.014184055908893545,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0031986089888960123,
+      "eval_duration_s": 92.6285400390625,
+      "unix_time": 1796571473.8396654,
+      "lpips_alex": 0.03914928738027811,
+      "snapshot": {
+        "dir": "iteration_26000",
+        "files": {
+          "chkpnt26000.pth": 1760121288,
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.057852745056152
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 27000,
+      "total_iterations": 27000,
+      "images_seen": 108000,
+      "stage": "single_stage",
+      "training_time_s": 24311.91228413582,
+      "wall_time_s": 27163.21027159691,
+      "benchmark_overhead_s": 2851.29798746109,
+      "psnr": 33.48115585327148,
+      "ssim": 0.9577874974409739,
+      "lpips": 0.1377731988330682,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014548931987956166,
+      "eval_photometric_loss": 0.020081646102170152,
+      "eval_loss": 0.014548931987956166,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.003224337939172983,
+      "eval_duration_s": 92.45988845825195,
+      "unix_time": 1796572594.8033714,
+      "lpips_alex": 0.03954716458916664,
+      "snapshot": {
+        "dir": "iteration_27000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt27000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.139973878860474
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 28000,
+      "total_iterations": 28000,
+      "images_seen": 112000,
+      "stage": "single_stage",
+      "training_time_s": 25331.866378307343,
+      "wall_time_s": 28286.766132116318,
+      "benchmark_overhead_s": 2954.899753808975,
+      "psnr": 33.653016840616864,
+      "ssim": 0.9585596986611684,
+      "lpips": 0.13703176160653432,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014251633534828822,
+      "eval_photometric_loss": 0.019689367095629375,
+      "eval_loss": 0.014251633534828822,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.003410613164305687,
+      "eval_duration_s": 92.46922516822815,
+      "unix_time": 1796573718.359232,
+      "lpips_alex": 0.039088588220377765,
+      "snapshot": {
+        "dir": "iteration_28000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt28000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.192182064056396
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 29000,
+      "total_iterations": 29000,
+      "images_seen": 116000,
+      "stage": "single_stage",
+      "training_time_s": 26349.895959854126,
+      "wall_time_s": 29408.459246873856,
+      "benchmark_overhead_s": 3058.5632870197296,
+      "psnr": 33.562644488016765,
+      "ssim": 0.9584426567951838,
+      "lpips": 0.13724953596790632,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01445443017097811,
+      "eval_photometric_loss": 0.019875012777745726,
+      "eval_loss": 0.01445443017097811,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0032376490999013186,
+      "eval_duration_s": 92.07334589958191,
+      "unix_time": 1796574840.0523467,
+      "lpips_alex": 0.03888174631943305,
+      "snapshot": {
+        "dir": "iteration_29000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt29000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.242324590682983
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    },
+    {
+      "iteration": 30000,
+      "total_iterations": 30000,
+      "images_seen": 120000,
+      "stage": "single_stage",
+      "training_time_s": 27367.54370689392,
+      "wall_time_s": 30529.425372362137,
+      "benchmark_overhead_s": 3161.881665468216,
+      "psnr": 33.67815659840902,
+      "ssim": 0.9585832067330678,
+      "lpips": 0.1369281100233396,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014121868448952834,
+      "eval_photometric_loss": 0.0195808534125487,
+      "eval_loss": 0.014121868448952834,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 2666842,
+      "train_batch_loss": 0.0034109626431018114,
+      "eval_duration_s": 92.88494777679443,
+      "unix_time": 1796575961.0184722,
+      "lpips_alex": 0.03887991723914941,
+      "snapshot": {
+        "dir": "iteration_30000",
+        "files": {
+          "resume_state.pth": 5195021887,
+          "cfg_args": 434,
+          "chkpnt30000.pth": 1760121288
+        },
+        "total_bytes": 6955143609,
+        "seconds": 11.136147499084473
+      },
+      "peak_vram_mb_so_far": 20022.0,
+      "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+      "model_storage_mb": 1637.8844
+    }
+  ],
+  "final": {
+    "iteration": 30000,
+    "total_iterations": 30000,
+    "images_seen": 120000,
+    "stage": "single_stage",
+    "training_time_s": 27367.54370689392,
+    "wall_time_s": 30529.425372362137,
+    "benchmark_overhead_s": 3161.881665468216,
+    "psnr": 33.67815659840902,
+    "ssim": 0.9585832067330678,
+    "lpips": 0.1369281100233396,
+    "lpips_net": "vgg",
+    "eval_l1_loss": 0.014121868448952834,
+    "eval_photometric_loss": 0.0195808534125487,
+    "eval_loss": 0.014121868448952834,
+    "eval_loss_kind": "l1",
+    "num_eval_views": 300,
+    "eval_resolution": [
+      1014,
+      1352
+    ],
+    "num_gaussians": 2666842,
+    "train_batch_loss": 0.0034109626431018114,
+    "eval_duration_s": 92.88494777679443,
+    "unix_time": 1796575961.0184722,
+    "lpips_alex": 0.03887991723914941,
+    "snapshot": {
+      "dir": "iteration_30000",
+      "files": {
+        "resume_state.pth": 5195021887,
+        "cfg_args": 434,
+        "chkpnt30000.pth": 1760121288
+      },
+      "total_bytes": 6955143609,
+      "seconds": 11.136147499084473
+    },
+    "peak_vram_mb_so_far": 20022.0,
+    "peak_host_ram_mb_pss_so_far": 4241.6455078125,
+    "model_storage_mb": 1637.8844
+  },
+  "lpips_backend": "lpipsPyTorch",
+  "best_psnr": 33.760980682373045,
+  "best_psnr_iteration": 15000,
+  "process_wall_time_s": 30653.084260702133,
+  "peak_vram_mb_nvidia_smi": 20022.0,
+  "peak_host_ram_mb_pss": 4241.6455078125,
+  "attempt": 1,
+  "preparation_time_s": 0.7538459300994873,
+  "scene_data_mb": 8812.5,
+  "storage": {
+    "required_files": [
+      "cfg_args",
+      "chkpnt_best.pth"
+    ],
+    "checkpoint_mb": 4954.3594,
+    "full_folder_mb": 9967.9703,
+    "model_storage_mb": 1637.8844,
+    "optimizer_and_accum_mb": 3316.475
+  },
+  "snapshot_storage_check": {
+    "final_model_iteration": 15000,
+    "final_model_storage_mb": 1637.8844,
+    "snapshot_model_storage_mb": 1637.8844,
+    "equal": true,
+    "snapshots": 31
+  },
+  "video_render_time_s": 97.16769528388977,
+  "videos": [
+    "bullet_time.mp4",
+    "heldout_vs_gt.mp4",
+    "novel_fixed_view.mp4",
+    "rig_sweep.mp4"
+  ],
+  "evolution_render_time_s": 108.88976883888245,
+  "evolution_frames": [
+    0,
+    150,
+    299
+  ],
+  "evolution_snapshots": 31
+}

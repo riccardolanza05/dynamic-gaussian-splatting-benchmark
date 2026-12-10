@@ -1,0 +1,1376 @@
+{
+  "method": "Spacetime Gaussian Feature Splatting (Li et al.)",
+  "scene": "cook_spinach",
+  "mode": "iterations",
+  "dataset": "n3dv",
+  "num_frames": 300,
+  "held_out_camera": "cam00",
+  "config": {
+    "method": "Spacetime Gaussian Feature Splatting (Li et al.)",
+    "scene": "cook_spinach",
+    "mode": "iterations",
+    "json_path": "/teamspace/studios/this_studio/bench_out/dgs-benchmark-n3dv/spacetime_gaussians_output/cook_spinach_f300_iters30000_full_block300/benchmark/benchmark_iterations.json",
+    "eval_every_n_iters": 1000,
+    "eval_every_n_seconds": 30.0,
+    "max_iterations": 30000,
+    "safety_max_iterations": 60000,
+    "target_metric": "eval_loss",
+    "target_psnr": 30.0,
+    "target_eval_loss": 0.0,
+    "min_iterations_before_stop": 1000,
+    "target_consecutive_hits": 2,
+    "eval_loss_kind": "l1",
+    "lambda_dssim": 0.2,
+    "lpips_net": "vgg",
+    "lpips_backend": "lpipsPyTorch",
+    "lpips_extra_nets": [
+      "alex"
+    ],
+    "max_eval_views": 0,
+    "eval_at_first_iteration": true,
+    "source_path": "/teamspace/studios/this_studio/SpacetimeGaussians/data/n3dv/cook_spinach/colmap_0",
+    "model_path": "/teamspace/studios/this_studio/bench_out/dgs-benchmark-n3dv/spacetime_gaussians_output/cook_spinach_f300_iters30000_full_block300",
+    "batch_size": 2,
+    "iteration_offset": 0,
+    "dataset": "n3dv",
+    "num_frames": 300,
+    "held_out_camera": "cam00",
+    "image_downscale": 2,
+    "snapshot_dir": "/teamspace/studios/this_studio/bench_out/dgs-benchmark-n3dv/spacetime_gaussians_output/cook_spinach_f300_iters30000_full_block300/snapshots",
+    "init_point_cloud": "sparse_per_frame",
+    "stg_model": "ours_full",
+    "stg_block_frames": 300,
+    "stg_num_blocks": 1,
+    "stg_long_model": true,
+    "stg_memory_args": "--data_device cpu --gtisint8 1",
+    "paper_long_model_iteration": 10000,
+    "official_config": "configs/n3d_full/cook_spinach.json",
+    "official_duration": 50,
+    "official_test_iteration": 25000,
+    "densify": null
+  },
+  "status": "finished",
+  "target_reached": false,
+  "entries": [
+    {
+      "iteration": 1,
+      "total_iterations": 1,
+      "images_seen": 2,
+      "stage": "single_stage",
+      "training_time_s": 5.245208740234375e-06,
+      "wall_time_s": 5.245208740234375e-06,
+      "benchmark_overhead_s": 0.0,
+      "psnr": 10.802248805363973,
+      "ssim": 0.637526911298434,
+      "lpips": 0.528607592980067,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.23237615942955017,
+      "eval_photometric_loss": 0.25839554528395337,
+      "eval_loss": 0.23237615942955017,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 1239813,
+      "train_batch_loss": 0.24468301236629486,
+      "eval_duration_s": 62.17547631263733,
+      "unix_time": 1796343707.4757657,
+      "lpips_alex": 0.5649989734093348,
+      "snapshot": {
+        "dir": "iteration_1",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_1/point_cloud.ply": 188452483,
+          "point_cloud/iteration_1/point_cloud.pt": 2373
+        },
+        "total_bytes": 188456602,
+        "seconds": 6.199261426925659
+      },
+      "peak_vram_mb_so_far": 4532.0,
+      "peak_host_ram_mb_pss_so_far": 27996.30859375,
+      "model_storage_mb": 179.7262
+    },
+    {
+      "iteration": 1000,
+      "total_iterations": 1000,
+      "images_seen": 2000,
+      "stage": "single_stage",
+      "training_time_s": 211.82066941261292,
+      "wall_time_s": 280.19594407081604,
+      "benchmark_overhead_s": 68.37527465820312,
+      "psnr": 26.530542691548664,
+      "ssim": 0.8835197901725769,
+      "lpips": 0.26954954147338867,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.028198561388999222,
+      "eval_photometric_loss": 0.045854891076684,
+      "eval_loss": 0.028198561388999222,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 1276617,
+      "train_batch_loss": 0.03944513574242592,
+      "eval_duration_s": 61.10933041572571,
+      "unix_time": 1796343987.6717045,
+      "lpips_alex": 0.1549557228386402,
+      "snapshot": {
+        "dir": "iteration_1000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_1000/point_cloud.ply": 194046691,
+          "point_cloud/iteration_1000/point_cloud.pt": 2373
+        },
+        "total_bytes": 194050810,
+        "seconds": 6.92790150642395
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 29903.9453125,
+      "model_storage_mb": 185.0613
+    },
+    {
+      "iteration": 2000,
+      "total_iterations": 2000,
+      "images_seen": 4000,
+      "stage": "single_stage",
+      "training_time_s": 383.07180643081665,
+      "wall_time_s": 519.485075712204,
+      "benchmark_overhead_s": 136.41326928138733,
+      "psnr": 30.810178629557292,
+      "ssim": 0.9381059374411901,
+      "lpips": 0.16844284335772197,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01654475840119024,
+      "eval_photometric_loss": 0.025614619232714176,
+      "eval_loss": 0.01654475840119024,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 721904,
+      "train_batch_loss": 0.024516304954886436,
+      "eval_duration_s": 59.12340188026428,
+      "unix_time": 1796344226.9608362,
+      "lpips_alex": 0.07139333449304104,
+      "snapshot": {
+        "dir": "iteration_2000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_2000/point_cloud.ply": 109730314,
+          "point_cloud/iteration_2000/point_cloud.pt": 2373
+        },
+        "total_bytes": 109734433,
+        "seconds": 3.9549057483673096
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 104.6509
+    },
+    {
+      "iteration": 3000,
+      "total_iterations": 3000,
+      "images_seen": 6000,
+      "stage": "single_stage",
+      "training_time_s": 546.7493426799774,
+      "wall_time_s": 746.2416582107544,
+      "benchmark_overhead_s": 199.49231553077698,
+      "psnr": 12.945884787241617,
+      "ssim": 0.666063662370046,
+      "lpips": 0.4813801402846972,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.18450815886259078,
+      "eval_photometric_loss": 0.21439379461606345,
+      "eval_loss": 0.18450815886259078,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 688806,
+      "train_batch_loss": 0.021843329071998596,
+      "eval_duration_s": 58.921818256378174,
+      "unix_time": 1796344453.7174187,
+      "lpips_alex": 0.5218384053309758,
+      "snapshot": {
+        "dir": "iteration_3000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_3000/point_cloud.ply": 104699418,
+          "point_cloud/iteration_3000/point_cloud.pt": 2373
+        },
+        "total_bytes": 104703537,
+        "seconds": 3.3351593017578125
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 99.8531
+    },
+    {
+      "iteration": 4000,
+      "total_iterations": 4000,
+      "images_seen": 8000,
+      "stage": "single_stage",
+      "training_time_s": 703.7838625907898,
+      "wall_time_s": 965.5338509082794,
+      "benchmark_overhead_s": 261.7499883174896,
+      "psnr": 31.507809734344484,
+      "ssim": 0.9440470093488693,
+      "lpips": 0.16039339919884998,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015834905197843908,
+      "eval_photometric_loss": 0.023858522288501265,
+      "eval_loss": 0.015834905197843908,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 465275,
+      "train_batch_loss": 0.030846748501062393,
+      "eval_duration_s": 58.53193688392639,
+      "unix_time": 1796344673.0096114,
+      "lpips_alex": 0.061785307886699836,
+      "snapshot": {
+        "dir": "iteration_4000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_4000/point_cloud.ply": 70722706,
+          "point_cloud/iteration_4000/point_cloud.pt": 2373
+        },
+        "total_bytes": 70726825,
+        "seconds": 2.395517349243164
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 67.4504
+    },
+    {
+      "iteration": 5000,
+      "total_iterations": 5000,
+      "images_seen": 10000,
+      "stage": "single_stage",
+      "training_time_s": 859.0396430492401,
+      "wall_time_s": 1181.7178547382355,
+      "benchmark_overhead_s": 322.67821168899536,
+      "psnr": 31.892912953694662,
+      "ssim": 0.9456612120072047,
+      "lpips": 0.15763384178280831,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015222276182224354,
+      "eval_photometric_loss": 0.02304557854433855,
+      "eval_loss": 0.015222276182224354,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 457890,
+      "train_batch_loss": 0.02824867144227028,
+      "eval_duration_s": 58.71563100814819,
+      "unix_time": 1796344889.1936152,
+      "lpips_alex": 0.05901044382403294,
+      "snapshot": {
+        "dir": "iteration_5000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_5000/point_cloud.ply": 69600186,
+          "point_cloud/iteration_5000/point_cloud.pt": 2373
+        },
+        "total_bytes": 69604305,
+        "seconds": 2.370217800140381
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 66.3798
+    },
+    {
+      "iteration": 6000,
+      "total_iterations": 6000,
+      "images_seen": 12000,
+      "stage": "single_stage",
+      "training_time_s": 1014.0670168399811,
+      "wall_time_s": 1397.8319075107574,
+      "benchmark_overhead_s": 383.76489067077637,
+      "psnr": 13.102962735493978,
+      "ssim": 0.6683762786785762,
+      "lpips": 0.4708409610390663,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.18137276992201806,
+      "eval_photometric_loss": 0.2114229602018992,
+      "eval_loss": 0.18137276992201806,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 451266,
+      "train_batch_loss": 0.021370315924286842,
+      "eval_duration_s": 58.662468671798706,
+      "unix_time": 1796345105.307668,
+      "lpips_alex": 0.5182739446560541,
+      "snapshot": {
+        "dir": "iteration_6000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_6000/point_cloud.ply": 68593338,
+          "point_cloud/iteration_6000/point_cloud.pt": 2373
+        },
+        "total_bytes": 68597457,
+        "seconds": 2.325394868850708
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 65.4196
+    },
+    {
+      "iteration": 7000,
+      "total_iterations": 7000,
+      "images_seen": 14000,
+      "stage": "single_stage",
+      "training_time_s": 1169.651908159256,
+      "wall_time_s": 1614.4055082798004,
+      "benchmark_overhead_s": 444.75360012054443,
+      "psnr": 31.845016276041665,
+      "ssim": 0.9472281062602996,
+      "lpips": 0.15744697789351145,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.016072581413512428,
+      "eval_photometric_loss": 0.023412443878750015,
+      "eval_loss": 0.016072581413512428,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355462,
+      "train_batch_loss": 0.02167763188481331,
+      "eval_duration_s": 57.99456739425659,
+      "unix_time": 1796345321.8812687,
+      "lpips_alex": 0.05713067489365737,
+      "snapshot": {
+        "dir": "iteration_7000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_7000/point_cloud.ply": 54031130,
+          "point_cloud/iteration_7000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54035249,
+        "seconds": 1.519437313079834
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.532
+    },
+    {
+      "iteration": 8000,
+      "total_iterations": 8000,
+      "images_seen": 16000,
+      "stage": "single_stage",
+      "training_time_s": 1323.8852441310883,
+      "wall_time_s": 1828.1537237167358,
+      "benchmark_overhead_s": 504.2684795856476,
+      "psnr": 32.113830382029214,
+      "ssim": 0.9480705132087072,
+      "lpips": 0.15506588250398637,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01517631637553374,
+      "eval_photometric_loss": 0.02252695045868556,
+      "eval_loss": 0.01517631637553374,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355462,
+      "train_batch_loss": 0.023528289049863815,
+      "eval_duration_s": 58.124759674072266,
+      "unix_time": 1796345535.6294842,
+      "lpips_alex": 0.055334868878126144,
+      "snapshot": {
+        "dir": "iteration_8000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_8000/point_cloud.ply": 54031130,
+          "point_cloud/iteration_8000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54035249,
+        "seconds": 1.5050437450408936
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.532
+    },
+    {
+      "iteration": 9000,
+      "total_iterations": 9000,
+      "images_seen": 18000,
+      "stage": "single_stage",
+      "training_time_s": 1479.6935703754425,
+      "wall_time_s": 2043.5927982330322,
+      "benchmark_overhead_s": 563.8992278575897,
+      "psnr": 32.11598702748616,
+      "ssim": 0.9489048729340236,
+      "lpips": 0.15385431811213493,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015490049524232745,
+      "eval_photometric_loss": 0.02261106503258148,
+      "eval_loss": 0.015490049524232745,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355462,
+      "train_batch_loss": 0.019120823591947556,
+      "eval_duration_s": 58.451470375061035,
+      "unix_time": 1796345751.0685587,
+      "lpips_alex": 0.05447671037167311,
+      "snapshot": {
+        "dir": "iteration_9000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_9000/point_cloud.ply": 54031130,
+          "point_cloud/iteration_9000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54035249,
+        "seconds": 1.917006492614746
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.532
+    },
+    {
+      "iteration": 10000,
+      "total_iterations": 10000,
+      "images_seen": 20000,
+      "stage": "single_stage",
+      "training_time_s": 1634.6183867454529,
+      "wall_time_s": 2258.887048959732,
+      "benchmark_overhead_s": 624.2686622142792,
+      "psnr": 32.129685866038,
+      "ssim": 0.9507107289632162,
+      "lpips": 0.15317910090088843,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015934864996622007,
+      "eval_photometric_loss": 0.022605746204654373,
+      "eval_loss": 0.015934864996622007,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355376,
+      "train_batch_loss": 0.02097463607788086,
+      "eval_duration_s": 58.87310862541199,
+      "unix_time": 1796345966.3628094,
+      "lpips_alex": 0.05330573213597139,
+      "snapshot": {
+        "dir": "iteration_10000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_10000/point_cloud.ply": 54018058,
+          "point_cloud/iteration_10000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54022177,
+        "seconds": 1.5885727405548096
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5196
+    },
+    {
+      "iteration": 11000,
+      "total_iterations": 11000,
+      "images_seen": 22000,
+      "stage": "single_stage",
+      "training_time_s": 1788.8030831813812,
+      "wall_time_s": 2473.5344383716583,
+      "benchmark_overhead_s": 684.7313551902771,
+      "psnr": 32.16556121826172,
+      "ssim": 0.9499620666106542,
+      "lpips": 0.15246855482459068,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015612941763053338,
+      "eval_photometric_loss": 0.02249794008831183,
+      "eval_loss": 0.015612941763053338,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355375,
+      "train_batch_loss": 0.01792428269982338,
+      "eval_duration_s": 58.40815806388855,
+      "unix_time": 1796346181.0101988,
+      "lpips_alex": 0.052574718706309795,
+      "snapshot": {
+        "dir": "iteration_11000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_11000/point_cloud.ply": 54017906,
+          "point_cloud/iteration_11000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54022025,
+        "seconds": 1.897001028060913
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5194
+    },
+    {
+      "iteration": 12000,
+      "total_iterations": 12000,
+      "images_seen": 24000,
+      "stage": "single_stage",
+      "training_time_s": 1943.2932558059692,
+      "wall_time_s": 2688.330799818039,
+      "benchmark_overhead_s": 745.0375440120697,
+      "psnr": 32.34475360234578,
+      "ssim": 0.9504066753387451,
+      "lpips": 0.1523154890537262,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015093676677594581,
+      "eval_photometric_loss": 0.021993606274326644,
+      "eval_loss": 0.015093676677594581,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355375,
+      "train_batch_loss": 0.018895048648118973,
+      "eval_duration_s": 58.75075936317444,
+      "unix_time": 1796346395.8065603,
+      "lpips_alex": 0.052031489635507265,
+      "snapshot": {
+        "dir": "iteration_12000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_12000/point_cloud.ply": 54017906,
+          "point_cloud/iteration_12000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54022025,
+        "seconds": 1.9102396965026855
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5194
+    },
+    {
+      "iteration": 13000,
+      "total_iterations": 13000,
+      "images_seen": 26000,
+      "stage": "single_stage",
+      "training_time_s": 2096.7268509864807,
+      "wall_time_s": 2902.426484823227,
+      "benchmark_overhead_s": 805.6996338367462,
+      "psnr": 32.19454953511556,
+      "ssim": 0.9508030041058858,
+      "lpips": 0.15187862917780875,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015917946491390465,
+      "eval_photometric_loss": 0.022573756371935212,
+      "eval_loss": 0.015917946491390465,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355374,
+      "train_batch_loss": 0.01705927401781082,
+      "eval_duration_s": 58.72006154060364,
+      "unix_time": 1796346609.9022453,
+      "lpips_alex": 0.05153064915289481,
+      "snapshot": {
+        "dir": "iteration_13000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_13000/point_cloud.ply": 54017754,
+          "point_cloud/iteration_13000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021873,
+        "seconds": 1.8480992317199707
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5193
+    },
+    {
+      "iteration": 14000,
+      "total_iterations": 14000,
+      "images_seen": 28000,
+      "stage": "single_stage",
+      "training_time_s": 2253.8883414268494,
+      "wall_time_s": 3120.1572811603546,
+      "benchmark_overhead_s": 866.2689397335052,
+      "psnr": 32.38990959803263,
+      "ssim": 0.9512956112623214,
+      "lpips": 0.15144404754042626,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015366412630925575,
+      "eval_photometric_loss": 0.022034007852276175,
+      "eval_loss": 0.015366412630925575,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355373,
+      "train_batch_loss": 0.021000690758228302,
+      "eval_duration_s": 58.42850160598755,
+      "unix_time": 1796346827.6330416,
+      "lpips_alex": 0.05103042528033257,
+      "snapshot": {
+        "dir": "iteration_14000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_14000/point_cloud.ply": 54017602,
+          "point_cloud/iteration_14000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021721,
+        "seconds": 1.8353946208953857
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5191
+    },
+    {
+      "iteration": 15000,
+      "total_iterations": 15000,
+      "images_seen": 30000,
+      "stage": "single_stage",
+      "training_time_s": 2411.6508910655975,
+      "wall_time_s": 3338.184919118881,
+      "benchmark_overhead_s": 926.5340280532837,
+      "psnr": 32.385348313649494,
+      "ssim": 0.9494528458515803,
+      "lpips": 0.1527895483871301,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014981542391081652,
+      "eval_photometric_loss": 0.022094664742549265,
+      "eval_loss": 0.014981542391081652,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355373,
+      "train_batch_loss": 0.01707429811358452,
+      "eval_duration_s": 58.71161651611328,
+      "unix_time": 1796347045.6606796,
+      "lpips_alex": 0.052093565377096335,
+      "snapshot": {
+        "dir": "iteration_15000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_15000/point_cloud.ply": 54017602,
+          "point_cloud/iteration_15000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021721,
+        "seconds": 1.9073002338409424
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5191
+    },
+    {
+      "iteration": 16000,
+      "total_iterations": 16000,
+      "images_seen": 32000,
+      "stage": "single_stage",
+      "training_time_s": 2569.233545780182,
+      "wall_time_s": 3556.387661218643,
+      "benchmark_overhead_s": 987.1541154384613,
+      "psnr": 32.37293809890747,
+      "ssim": 0.9501734550793965,
+      "lpips": 0.15270751535892488,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01515085080328087,
+      "eval_photometric_loss": 0.02208598962674539,
+      "eval_loss": 0.01515085080328087,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355372,
+      "train_batch_loss": 0.024195196107029915,
+      "eval_duration_s": 59.16141724586487,
+      "unix_time": 1796347263.8634217,
+      "lpips_alex": 0.05125711462150018,
+      "snapshot": {
+        "dir": "iteration_16000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_16000/point_cloud.ply": 54017450,
+          "point_cloud/iteration_16000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021569,
+        "seconds": 1.4995582103729248
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.519
+    },
+    {
+      "iteration": 17000,
+      "total_iterations": 17000,
+      "images_seen": 34000,
+      "stage": "single_stage",
+      "training_time_s": 2729.6097741127014,
+      "wall_time_s": 3777.426092147827,
+      "benchmark_overhead_s": 1047.8163180351257,
+      "psnr": 32.19232524236043,
+      "ssim": 0.9506937164068222,
+      "lpips": 0.15268637701869012,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01606800502166152,
+      "eval_photometric_loss": 0.022715660735964774,
+      "eval_loss": 0.01606800502166152,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355371,
+      "train_batch_loss": 0.021009493619203568,
+      "eval_duration_s": 59.11868405342102,
+      "unix_time": 1796347484.9018526,
+      "lpips_alex": 0.05141351630290349,
+      "snapshot": {
+        "dir": "iteration_17000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_17000/point_cloud.ply": 54017298,
+          "point_cloud/iteration_17000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021417,
+        "seconds": 1.9008479118347168
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5188
+    },
+    {
+      "iteration": 18000,
+      "total_iterations": 18000,
+      "images_seen": 36000,
+      "stage": "single_stage",
+      "training_time_s": 2891.592040538788,
+      "wall_time_s": 4000.4291501045227,
+      "benchmark_overhead_s": 1108.8371095657349,
+      "psnr": 32.43716697692871,
+      "ssim": 0.9519736661513647,
+      "lpips": 0.1514709001282851,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015430915663018822,
+      "eval_photometric_loss": 0.021949999300142117,
+      "eval_loss": 0.015430915663018822,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.018121955916285515,
+      "eval_duration_s": 58.86921048164368,
+      "unix_time": 1796347707.9049106,
+      "lpips_alex": 0.050290298201143745,
+      "snapshot": {
+        "dir": "iteration_18000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_18000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_18000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.9420382976531982
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 19000,
+      "total_iterations": 19000,
+      "images_seen": 38000,
+      "stage": "single_stage",
+      "training_time_s": 3054.109842777252,
+      "wall_time_s": 4223.759557723999,
+      "benchmark_overhead_s": 1169.6497149467468,
+      "psnr": 32.24449338277181,
+      "ssim": 0.951161603530248,
+      "lpips": 0.15142881785829862,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01579109597330292,
+      "eval_photometric_loss": 0.02240055607259273,
+      "eval_loss": 0.01579109597330292,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.023523448035120964,
+      "eval_duration_s": 59.46484613418579,
+      "unix_time": 1796347931.2353182,
+      "lpips_alex": 0.0502133563781778,
+      "snapshot": {
+        "dir": "iteration_19000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_19000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_19000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.9201014041900635
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 20000,
+      "total_iterations": 20000,
+      "images_seen": 40000,
+      "stage": "single_stage",
+      "training_time_s": 3217.8116106987,
+      "wall_time_s": 4448.847690343857,
+      "benchmark_overhead_s": 1231.0360796451569,
+      "psnr": 32.531344134012855,
+      "ssim": 0.9514750262101491,
+      "lpips": 0.15092628945906958,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014881951672335466,
+      "eval_photometric_loss": 0.02161055609583855,
+      "eval_loss": 0.014881951672335466,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.01653948798775673,
+      "eval_duration_s": 58.75273418426514,
+      "unix_time": 1796348156.3234508,
+      "lpips_alex": 0.04965603573868672,
+      "snapshot": {
+        "dir": "iteration_20000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_20000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_20000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.4875309467315674
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 21000,
+      "total_iterations": 21000,
+      "images_seen": 42000,
+      "stage": "single_stage",
+      "training_time_s": 3382.895430326462,
+      "wall_time_s": 4674.173172712326,
+      "benchmark_overhead_s": 1291.2777423858643,
+      "psnr": 32.39456609725952,
+      "ssim": 0.9510210267702739,
+      "lpips": 0.15103618681430817,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015217823572456837,
+      "eval_photometric_loss": 0.021970053503910694,
+      "eval_loss": 0.015217823572456837,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.01961345039308071,
+      "eval_duration_s": 59.46773719787598,
+      "unix_time": 1796348381.6489332,
+      "lpips_alex": 0.049644074502090615,
+      "snapshot": {
+        "dir": "iteration_21000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_21000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_21000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.8885178565979004
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 22000,
+      "total_iterations": 22000,
+      "images_seen": 44000,
+      "stage": "single_stage",
+      "training_time_s": 3549.65016412735,
+      "wall_time_s": 4902.285576343536,
+      "benchmark_overhead_s": 1352.6354122161865,
+      "psnr": 32.626583868662514,
+      "ssim": 0.951957532564799,
+      "lpips": 0.1507919315000375,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01468734852038324,
+      "eval_photometric_loss": 0.021358372303346796,
+      "eval_loss": 0.01468734852038324,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.021510954946279526,
+      "eval_duration_s": 59.38343381881714,
+      "unix_time": 1796348609.7613368,
+      "lpips_alex": 0.049365795391301315,
+      "snapshot": {
+        "dir": "iteration_22000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_22000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_22000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.8776531219482422
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 23000,
+      "total_iterations": 23000,
+      "images_seen": 46000,
+      "stage": "single_stage",
+      "training_time_s": 3714.7468225955963,
+      "wall_time_s": 5128.644826173782,
+      "benchmark_overhead_s": 1413.898003578186,
+      "psnr": 32.53126262664795,
+      "ssim": 0.9526546776294709,
+      "lpips": 0.15049606531858445,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015215974788491925,
+      "eval_photometric_loss": 0.021641844304899367,
+      "eval_loss": 0.015215974788491925,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.016315076500177383,
+      "eval_duration_s": 59.76919722557068,
+      "unix_time": 1796348836.1205866,
+      "lpips_alex": 0.04907554765542348,
+      "snapshot": {
+        "dir": "iteration_23000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_23000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_23000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.908501386642456
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 24000,
+      "total_iterations": 24000,
+      "images_seen": 48000,
+      "stage": "single_stage",
+      "training_time_s": 3881.9902670383453,
+      "wall_time_s": 5357.567512989044,
+      "benchmark_overhead_s": 1475.5772459506989,
+      "psnr": 32.54794183731079,
+      "ssim": 0.950947975118955,
+      "lpips": 0.15146200815836589,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.014837478147819638,
+      "eval_photometric_loss": 0.021680387494464708,
+      "eval_loss": 0.014837478147819638,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.015829281881451607,
+      "eval_duration_s": 58.75486183166504,
+      "unix_time": 1796349065.0432734,
+      "lpips_alex": 0.049672826205690704,
+      "snapshot": {
+        "dir": "iteration_24000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_24000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_24000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.8985648155212402
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 25000,
+      "total_iterations": 25000,
+      "images_seen": 50000,
+      "stage": "single_stage",
+      "training_time_s": 4051.085965871811,
+      "wall_time_s": 5587.318163156509,
+      "benchmark_overhead_s": 1536.2321972846985,
+      "psnr": 32.4881910832723,
+      "ssim": 0.9514755825201671,
+      "lpips": 0.15035701011617977,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015145375539238254,
+      "eval_photometric_loss": 0.021821183927357192,
+      "eval_loss": 0.015145375539238254,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.015708371996879578,
+      "eval_duration_s": 59.957964181900024,
+      "unix_time": 1796349294.7939236,
+      "lpips_alex": 0.0493928249925375,
+      "snapshot": {
+        "dir": "iteration_25000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_25000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_25000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.9242489337921143
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 26000,
+      "total_iterations": 26000,
+      "images_seen": 52000,
+      "stage": "single_stage",
+      "training_time_s": 4221.456653356552,
+      "wall_time_s": 5819.572628259659,
+      "benchmark_overhead_s": 1598.1159749031067,
+      "psnr": 32.484529463450116,
+      "ssim": 0.9515945927302043,
+      "lpips": 0.15082033663988115,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015149010758226117,
+      "eval_photometric_loss": 0.021800290060540035,
+      "eval_loss": 0.015149010758226117,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.023078665137290955,
+      "eval_duration_s": 59.970157623291016,
+      "unix_time": 1796349527.0483887,
+      "lpips_alex": 0.049254024314383665,
+      "snapshot": {
+        "dir": "iteration_26000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_26000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_26000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.9546821117401123
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 27000,
+      "total_iterations": 27000,
+      "images_seen": 54000,
+      "stage": "single_stage",
+      "training_time_s": 4391.7807149887085,
+      "wall_time_s": 6051.823180437088,
+      "benchmark_overhead_s": 1660.0424654483795,
+      "psnr": 32.47250824610392,
+      "ssim": 0.9514697541793188,
+      "lpips": 0.15085378482937814,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015161720744023721,
+      "eval_photometric_loss": 0.021835425759355223,
+      "eval_loss": 0.015161720744023721,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.01689211092889309,
+      "eval_duration_s": 59.74431896209717,
+      "unix_time": 1796349759.298941,
+      "lpips_alex": 0.04926202242573102,
+      "snapshot": {
+        "dir": "iteration_27000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_27000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_27000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.4899036884307861
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 28000,
+      "total_iterations": 28000,
+      "images_seen": 56000,
+      "stage": "single_stage",
+      "training_time_s": 4564.825758695602,
+      "wall_time_s": 6286.104408740997,
+      "benchmark_overhead_s": 1721.278650045395,
+      "psnr": 32.44501869837443,
+      "ssim": 0.9507623064517975,
+      "lpips": 0.15109179402391115,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01528370968066156,
+      "eval_photometric_loss": 0.02207450645416975,
+      "eval_loss": 0.01528370968066156,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.02253692038357258,
+      "eval_duration_s": 59.947426319122314,
+      "unix_time": 1796349993.5801692,
+      "lpips_alex": 0.04958712812513113,
+      "snapshot": {
+        "dir": "iteration_28000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_28000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_28000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.5433318614959717
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 29000,
+      "total_iterations": 29000,
+      "images_seen": 58000,
+      "stage": "single_stage",
+      "training_time_s": 4738.163183689117,
+      "wall_time_s": 6520.934287548065,
+      "benchmark_overhead_s": 1782.7711038589478,
+      "psnr": 32.49630740483602,
+      "ssim": 0.9517198425531387,
+      "lpips": 0.15025681147972741,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.01526187604914109,
+      "eval_photometric_loss": 0.021865532328685135,
+      "eval_loss": 0.01526187604914109,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.017565781250596046,
+      "eval_duration_s": 59.7161021232605,
+      "unix_time": 1796350228.410048,
+      "lpips_alex": 0.04845401849597693,
+      "snapshot": {
+        "dir": "iteration_29000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_29000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_29000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.5899810791015625
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    },
+    {
+      "iteration": 30000,
+      "total_iterations": 30000,
+      "images_seen": 60000,
+      "stage": "single_stage",
+      "training_time_s": 4914.735112667084,
+      "wall_time_s": 6758.814073085785,
+      "benchmark_overhead_s": 1844.0789604187012,
+      "psnr": 32.41296957651774,
+      "ssim": 0.9517070283492406,
+      "lpips": 0.14994859014948209,
+      "lpips_net": "vgg",
+      "eval_l1_loss": 0.015522899103040496,
+      "eval_photometric_loss": 0.02207691361258428,
+      "eval_loss": 0.015522899103040496,
+      "eval_loss_kind": "l1",
+      "num_eval_views": 300,
+      "eval_resolution": [
+        1014,
+        1352
+      ],
+      "num_gaussians": 355370,
+      "train_batch_loss": 0.02082154154777527,
+      "eval_duration_s": 58.71375012397766,
+      "unix_time": 1796350466.2898335,
+      "lpips_alex": 0.04831283525874217,
+      "snapshot": {
+        "dir": "iteration_30000",
+        "files": {
+          "cfg_args": 1746,
+          "point_cloud/iteration_30000/point_cloud.ply": 54017146,
+          "point_cloud/iteration_30000/point_cloud.pt": 2373
+        },
+        "total_bytes": 54021265,
+        "seconds": 1.5421290397644043
+      },
+      "peak_vram_mb_so_far": 5264.0,
+      "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+      "model_storage_mb": 51.5187
+    }
+  ],
+  "final": {
+    "iteration": 30000,
+    "total_iterations": 30000,
+    "images_seen": 60000,
+    "stage": "single_stage",
+    "training_time_s": 4914.735112667084,
+    "wall_time_s": 6758.814073085785,
+    "benchmark_overhead_s": 1844.0789604187012,
+    "psnr": 32.41296957651774,
+    "ssim": 0.9517070283492406,
+    "lpips": 0.14994859014948209,
+    "lpips_net": "vgg",
+    "eval_l1_loss": 0.015522899103040496,
+    "eval_photometric_loss": 0.02207691361258428,
+    "eval_loss": 0.015522899103040496,
+    "eval_loss_kind": "l1",
+    "num_eval_views": 300,
+    "eval_resolution": [
+      1014,
+      1352
+    ],
+    "num_gaussians": 355370,
+    "train_batch_loss": 0.02082154154777527,
+    "eval_duration_s": 58.71375012397766,
+    "unix_time": 1796350466.2898335,
+    "lpips_alex": 0.04831283525874217,
+    "snapshot": {
+      "dir": "iteration_30000",
+      "files": {
+        "cfg_args": 1746,
+        "point_cloud/iteration_30000/point_cloud.ply": 54017146,
+        "point_cloud/iteration_30000/point_cloud.pt": 2373
+      },
+      "total_bytes": 54021265,
+      "seconds": 1.5421290397644043
+    },
+    "peak_vram_mb_so_far": 5264.0,
+    "peak_host_ram_mb_pss_so_far": 30197.3837890625,
+    "model_storage_mb": 51.5187
+  },
+  "lpips_backend": "lpipsPyTorch",
+  "best_psnr": 32.626583868662514,
+  "best_psnr_iteration": 22000,
+  "process_wall_time_s": 7016.338141679764,
+  "peak_vram_mb_nvidia_smi": 5264.0,
+  "peak_host_ram_mb_pss": 30197.3837890625,
+  "attempt": 1,
+  "preparation_time_s": 0.13730502128601074,
+  "scene_data_mb": 22365.7,
+  "storage": {
+    "required_files": [
+      "cfg_args",
+      "point_cloud/iteration_30000/point_cloud.ply",
+      "point_cloud/iteration_30000/point_cloud.pt"
+    ],
+    "model_storage_mb": 51.5187,
+    "full_folder_mb": 91.9573,
+    "stg_model": "ours_full"
+  },
+  "snapshot_storage_check": {
+    "final_model_iteration": 30000,
+    "final_model_storage_mb": 51.5187,
+    "snapshot_model_storage_mb": 51.5187,
+    "equal": true,
+    "snapshots": 31
+  },
+  "video_render_time_s": 59.067721366882324,
+  "videos": [
+    "bullet_time.mp4",
+    "heldout_vs_gt.mp4",
+    "novel_fixed_view.mp4",
+    "rig_sweep.mp4"
+  ],
+  "evolution_render_time_s": 55.039145946502686,
+  "evolution_frames": [
+    0,
+    150,
+    299
+  ],
+  "evolution_snapshots": 31
+}
