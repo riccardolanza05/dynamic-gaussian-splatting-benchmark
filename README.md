@@ -92,7 +92,7 @@ Every number, with its caveats: [docs/RESULTS.md](docs/RESULTS.md). One run per 
 └── media/       the clips shown above
 ```
 
-**Reproduce**: open a notebook in Colab or run it on a cloud GPU with `scripts/run_benchmark.py`; rebuild every table and figure with `scripts/analysis/run_all.sh`. See [docs/REPRODUCING.md](docs/REPRODUCING.md). The trained multi-view models, with their videos, are being published as the GitHub release `n3dv-models-v1` ([what it contains](docs/REPRODUCING.md#5-trained-models-and-videos-multi-view-study)).
+**Reproduce**: open a notebook in Colab or run it on a cloud GPU with `scripts/run_benchmark.py`; rebuild every table and figure with `scripts/analysis/run_all.sh`. See [docs/REPRODUCING.md](docs/REPRODUCING.md). The trained multi-view models, with their videos, are in the GitHub release [`n3dv-models-v1`](https://github.com/riccardolanza05/dynamic-gaussian-splatting-benchmark/releases/tag/n3dv-models-v1) ([what it contains](docs/REPRODUCING.md#5-trained-models-and-videos-multi-view-study)).
 
 ## Acknowledgements
 
