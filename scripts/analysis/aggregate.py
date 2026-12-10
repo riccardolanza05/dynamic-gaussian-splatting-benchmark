@@ -1,9 +1,8 @@
 import json, os, glob, re
 import pandas as pd, numpy as np
 
-ROOT = os.environ.get("GS_ROOT") or os.path.dirname(os.path.dirname(
-           os.path.dirname(os.path.abspath(__file__))))
-from study import METHOD_DIR, SHORT, STUDY, ANALYSIS_DIR, NUM_FRAMES, VARIANTS
+from study import METHOD_DIR, SHORT, STUDY, ANALYSIS_DIR, NUM_FRAMES, VARIANTS, DEFAULT_ROOT
+ROOT = os.environ.get("GS_ROOT") or DEFAULT_ROOT
 
 OUT  = os.path.join(ROOT, ANALYSIS_DIR)
 os.makedirs(os.path.join(OUT,"tables"), exist_ok=True)

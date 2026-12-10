@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this benchmark, please cite it as below, together with the original papers of the benchmarked methods."
-title: "Dynamic Gaussian Splatting Benchmark on monocular D-NeRF"
+title: "Dynamic Gaussian Splatting Benchmark: monocular D-NeRF and multi-view Neural 3D Video"
 authors:
   - family-names: Lanza
     given-names: Riccardo
@@ -13,3 +13,5 @@ keywords:
   - 4D gaussian splatting
   - benchmark
   - D-NeRF
+  - Neural 3D Video
+  - N3DV

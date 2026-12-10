@@ -1,34 +1,43 @@
-# Methodology (monocular study, D-NeRF)
+# Methodology
 
-The multi-view study on Neural 3D Video has its own page, [METHODOLOGY_MULTIVIEW.md](METHODOLOGY_MULTIVIEW.md); the instrumentation, the metric definitions and the two protocols described below are shared by both.
+How the benchmark measures dynamic Gaussian Splatting methods, in both of its settings: a single moving camera (D-NeRF) and a rig of fixed cameras (Neural 3D Video, N3DV). Everything in sections 1–4 is shared by the two; section 5 lists what had to be aligned in each setting. Results are in [RESULTS.md](RESULTS.md), the caveats that go with them in [CAVEATS.md](CAVEATS.md), and the choices made along the way in [DECISIONS.md](DECISIONS.md).
 
-This document describes how the benchmark was built: which methods were compared, how the measurements were taken without altering the official training loops, which conventions had to be aligned across the three repositories, and why. Results are in [RESULTS.md](RESULTS.md); the Protocol B targets are derived in [PROTOCOL_B_CALIBRATION.md](PROTOCOL_B_CALIBRATION.md).
+## 1. What is compared
 
-## 1. Scope
+Five dynamic methods were studied ([REFERENCES.md](REFERENCES.md), [papers_comparison_table.pdf](papers_comparison_table.pdf)); four were benchmarked, each in the setting its code supports.
 
-**Goal.** A controlled comparison of dynamic 3D Gaussian Splatting methods on dynamic scenes, with a uniform measurement protocol checked against the published numbers.
+| Method | Official code | How it represents motion | D-NeRF | N3DV |
+|---|---|---|---|---|
+| **Deformable-3DGS** (Yang et al., CVPR 2024) | [ingra14m/Deformable-3D-Gaussians](https://github.com/ingra14m/Deformable-3D-Gaussians) | one set of 3D Gaussians plus a small network (MLP) that moves them over time | notebook 01 | — (single-camera only) |
+| **4DGaussians** (Wu et al., CVPR 2024) | [hustvl/4DGaussians](https://github.com/hustvl/4DGaussians) | one set of 3D Gaussians plus a factorised space-time grid (HexPlane) and a light decoder | notebook 02 | notebook 05 |
+| **4DGS native-4D** (Yang et al., ICLR 2024) | [fudan-zvg/4d-gaussian-splatting](https://github.com/fudan-zvg/4d-gaussian-splatting) | Gaussians that are four-dimensional: each one also has an extent in time | notebook 03 | notebook 06 |
+| **Spacetime Gaussians** (Li et al., CVPR 2024) | [oppo-us-research/SpacetimeGaussians](https://github.com/oppo-us-research/SpacetimeGaussians) | Gaussians whose opacity rises and fades over time and that move along a polynomial path; a small network turns features into colour (`ours_full`) | — (needs many cameras) | notebook 07 |
 
-**Methods benchmarked** (the three that accept monocular input):
+The fifth, **Dynamic 3D Gaussians** (Luiten et al., 3DV 2024), was part of the multi-view study and was set aside before any run ([DECISIONS.md](DECISIONS.md#dynamic-3d-gaussians-set-aside)).
 
-| Method | Repository | Representation |
+**The rule for every method: its official training code.** Each notebook clones the method's repository at run time. The only changes are a monitor hook appended to `train.py` (§3), configuration overrides needed to align the protocol (§5) and environment fixes for current machines. The few places where the multi-view notebooks go further are listed in [CAVEATS.md](CAVEATS.md#changes-to-upstream-code).
+
+## 2. The two settings
+
+| | D-NeRF (monocular) | Neural 3D Video (multi-view) |
 |---|---|---|
-| Deformable-3DGS (Yang et al., CVPR 2024) | [`ingra14m/Deformable-3D-Gaussians`](https://github.com/ingra14m/Deformable-3D-Gaussians) | canonical space + per-Gaussian MLP deformation field |
-| 4DGaussians / HexPlane (Wu et al., CVPR 2024) | [`hustvl/4DGaussians`](https://github.com/hustvl/4DGaussians) | canonical space + factorised HexPlane grid + light decoder |
-| 4DGS with native 4D primitives (Yang et al., ICLR 2024) | [`fudan-zvg/4d-gaussian-splatting`](https://github.com/fudan-zvg/4d-gaussian-splatting) | native 4D Gaussians with finite temporal extent |
+| What is filmed | synthetic objects, one moving camera | a real kitchen, 18–21 fixed synchronised cameras |
+| Scenes | 8: `bouncingballs`, `hellwarrior`, `hook`, `jumpingjacks`, `lego`, `mutant`, `standup`, `trex` | 6: `coffee_martini`, `cook_spinach`, `cut_roasted_beef`, `flame_salmon_1`, `flame_steak`, `sear_steak` |
+| Images per instant | one (a single camera moving around the object) | one per camera; 300 frames (10 s at 30 fps) |
+| Resolution | 800×800 | 1352×1014 (half of the native 2704×2028, as every method's official config) |
+| Test views | the 20 test images of each scene | camera `cam00`, held out by the dataset itself: 300 test images |
+| Background | black (§5.1) | real background |
+| GPU | NVIDIA Tesla T4, 16 GB (Google Colab) | NVIDIA L4, 24 GB (lightning.ai Studio) |
+| Software | the Colab image of the time of the runs | Python 3.12.11, PyTorch 2.8.0 + CUDA 12.8 |
+| Runs | 46 (3 methods × 8 scenes × 2 protocols, minus `lego` for 4DGS native-4D) | 36 (3 methods × 6 scenes × 2 protocols) |
 
-Not benchmarked **here**: Dynamic 3D Gaussians (Luiten et al.) and Spacetime Gaussian Feature Splatting (Li et al.), which both require multi-view input by construction. Spacetime Gaussians is benchmarked in the multi-view study, on Neural 3D Video (notebook `07`); Dynamic 3D Gaussians was part of that study and was set aside before any run, for the reasons given in [METHODOLOGY_MULTIVIEW.md](METHODOLOGY_MULTIVIEW.md) §1.1. Both were also studied as part of the literature review ([REFERENCES.md](REFERENCES.md), [papers_comparison_table.pdf](papers_comparison_table.pdf)).
+Training time and peak memory are properties of the pair (method, GPU), so **every run of a study used the same GPU type, one run at a time**. Times are not comparable across the two studies.
 
-**Dataset.** D-NeRF synthetic, monocular, 8 scenes (`bouncingballs`, `hellwarrior`, `hook`, `jumpingjacks`, `lego`, `mutant`, `standup`, `trex`), native 800×800 RGBA images, 20 test views per scene.
+## 3. How the measurements are taken
 
-**Hardware.** Google Colab free tier, NVIDIA Tesla T4 (16 GB).
+### 3.1 The monitor
 
-The three representations differ in a way that explains most of the results. In the two canonical-space methods every primitive exists at every instant, so every training image constrains all primitives. In the native-4D method a primitive is constrained only by the views that fall inside its temporal support; in the monocular setting, where each instant has a single view, the problem is much less constrained.
-
-## 2. Instrumentation
-
-### 2.1 The injected monitor
-
-The central problem was measuring metrics *during* training without changing upstream behaviour. Each repository calls its own `training_report(...)` at every iteration of the training loop. The notebooks append a few lines to `train.py`, just before `if __name__ == "__main__":`, that wrap that function with a monitor:
+Each repository calls a function of its own at every training step. The notebooks append a few lines to `train.py`, just before `if __name__ == "__main__":`, that wrap that function with a monitor:
 
 ```python
 import os as _bench_os
@@ -37,175 +46,171 @@ if _bench_os.environ.get('BENCH_CONFIG'):
     training_report = _bench.make_hook(training_report)
 ```
 
-This works because Python resolves global names at run time: `training()`, defined earlier, calls the wrapped version. A pristine copy is kept as `train.py.orig`, and without the `BENCH_CONFIG` environment variable the file behaves exactly as upstream. The wrapper recovers the loop state (iteration, scene, render function, deformation module, stage) through `inspect.signature().bind()`, so it is robust to signature differences between repositories.
+Python resolves global names at call time, so the training loop calls the wrapped version. Without the `BENCH_CONFIG` variable the file behaves exactly as upstream, and a pristine copy is kept as `train.py.orig`. The monitor reads the loop state (step, scene, render function, stage) from the function's arguments. Spacetime Gaussians has no `training_report`: the monitor wraps `controlgaussians`, which its loop calls once per step, and reads what that narrower function does not receive (render function, background) from the calling frame, without writing to it.
 
-### 2.2 Metrics recorded at every sample
+In notebooks 05–07 the monitor core is **byte-identical** in the three files (between `# === BENCHMARK MONITOR CORE ===` markers); everything specific to one repository sits in a short glue block after it.
 
-Computed with **each repository's own modules**: `utils.image_utils.psnr`, `utils.loss_utils.ssim`, `utils.loss_utils.l1_loss`, and the bundled `lpipsPyTorch` (VGG backbone), with the pip `lpips` package as fallback. `l1_loss` and `ssim` are identical in the three repositories; `psnr` is the same formula (4DGaussians adds an optional mask argument, unused here); the bundled `lpipsPyTorch` package is identical up to blank lines.
+### 3.2 What is recorded at every sample
 
-Fields of every JSON entry: `iteration`, `total_iterations`, `images_seen`, `stage`, `training_time_s`, `wall_time_s`, `benchmark_overhead_s`, `psnr`, `ssim`, `lpips`, `eval_l1_loss`, `eval_photometric_loss`, `eval_loss`, `eval_loss_kind`, `num_eval_views`, `eval_resolution`, `num_gaussians`, `train_batch_loss`, `eval_duration_s`.
+* **Quality on the test views**: PSNR, SSIM, LPIPS and the evaluation L1 (§3.3), computed with each repository's own `psnr`, `ssim` and `l1_loss` (the same formulas in all of them) and with the `lpipsPyTorch` module that every repository bundles (identical files, called on images in [0, 1] as the repositories call it). LPIPS uses the VGG backbone; the multi-view runs also record the AlexNet backbone (`lpips_alex`), because two of the N3DV papers report that one.
+* **Cost**: training time **net of the benchmark's own work** (evaluation, writing results, saving checkpoints), steps, images seen (steps × views per step), number of Gaussians, peak GPU memory (polling `nvidia-smi` every 2 s, for the whole device) and, in the multi-view study, peak host memory of the training processes.
+* **Model size** (§3.4): at the end of each run, and in the multi-view study at every sample as well.
 
-Summary fields: `status`, `target_reached`, `best_psnr`, `best_psnr_iteration`, `process_wall_time_s`, `peak_vram_mb_nvidia_smi`, `storage`.
+Every run writes one JSON file per protocol, `<run>/benchmark/benchmark_<protocol>.json`, with its configuration and all its samples. These files are in [`results/`](../results/README.md).
 
-### 2.3 Time measurement
+### 3.3 The evaluation loss: L1
 
-`training_time_s` is wall-clock time **net of the benchmark overhead**: evaluation, JSON writing and saving the best checkpoint. An early version saved fudan-zvg's `chkpnt_best.pth` *after* the timed window, so the write was charged to training time (an estimated 5–10% inflation); the overhead window now covers it.
+The common loss is the **mean L1 error on the test views**. It is the part of the training loss that all methods share (Deformable-3DGS and 4DGS native-4D add a D-SSIM term, 4DGaussians does not), and what the repositories themselves log as `l1_test`. The other terms of the training losses (grid smoothness, motion, sparsity) depend only on the model parameters, never on an image, so they have no test counterpart. PSNR is a logarithm of the L2 error and is the number papers publish; both are recorded.
 
-Peak VRAM is measured by polling `nvidia-smi` from a separate thread every 2 s, because training runs in a subprocess and `torch.cuda.max_memory_allocated()` in the notebook kernel would measure the kernel itself.
+### 3.4 Model size
 
-## 3. Aligned conventions and how they were reached
+The size of a model is the size of **the files the method's official renderer needs**, nothing else. Which files those are was checked by removing files from a copy of a finished run and rendering again (monocular), and by tracing the files the official rendering opens and rendering a copy reduced to them, which must give byte-identical images (multi-view).
 
-### 3.1 Resolution: 800×800
-
-The fudan-zvg YAML sets `resolution: 2`, which halves the images: fudan-zvg was evaluated at 400×400 while the other two ran at 800×800 (default `_resolution = -1`, native). The clue was the evaluation overhead, 1.35 s against 4.7 s, a ~3.5× ratio consistent with a quarter of the pixels. `resolution` is forced to 1 in fudan-zvg, and `eval_resolution` is recorded in every JSON entry as a permanent guarantee. A footnote of the fudan-zvg paper confirms 800×800 rendering for its published table ("otherwise downsampled 2× by default").
-
-### 3.2 Background: black, imposed by fudan-zvg
-
-In `fudan-zvg/scene/cameras.py` the ground truth is **premultiplied by the alpha channel**:
-
-```python
-if gt_alpha_mask is not None:
-    self.image *= gt_alpha_mask.to(self.image.device)
-```
-
-D-NeRF images are RGBA with a transparent background, so fudan-zvg's ground truth is **always black**, whatever `white_background` says. That flag, however, also sets the rasterizer background: setting it to `True` makes the model render on white against a black ground truth, and **training collapses** (PSNR from 23 to 11.8, SSIM from 0.94 to 0.79). The other two methods are unaffected because their `dataset_readers.py` produce 3-channel `"RGB"` images, so `loaded_mask` stays `None` and the premultiplication never happens.
-
-Black is therefore used for all three: Deformable-3DGS at its repository default, Wu et al. with `ModelParams = dict(white_background = False)` in the derived config, fudan-zvg at its default.
-
-Measured effect of the background on Deformable-3DGS / bouncingballs: 43.16 dB on white against 40.64 dB on black, **+2.52 dB on white**. Background pixels are trivial to reconstruct and inflate PSNR; LPIPS is almost insensitive. The Deformable-3DGS paper explicitly reports D-NeRF experiments on a black background at full 800×800 resolution, matching this convention.
-
-### 3.3 Iteration budget: 30 000 steps in total
-
-Original D-NeRF defaults: Wu et al. 20 000 fine + 3 000 coarse; fudan-zvg 20 000 (in the scene YAML; the class default is 30 000); Deformable-3DGS 40 000.
-
-Deformable-3DGS has `warm_up = 3000` **inside** `--iterations` (deformation forced to zero); Wu et al. have `coarse_iterations = 3000` **on top**. The two phases are conceptually equivalent: both optimise static Gaussians. The budget is therefore `MAX_ITERATIONS = 30000` for Deformable-3DGS and fudan-zvg and **27000 for Wu et al.**, which aligns the methods on both axes:
-
-| | static warm-up | dynamic optimisation | total |
-|---|---|---|---|
-| Deformable-3DGS | 3 000 | 27 000 | 30 000 |
-| 4DGaussians (Wu et al.) | 3 000 (coarse) | 27 000 (fine) | 30 000 |
-| 4DGS native-4D (fudan-zvg) | none | 30 000 | 30 000 |
-
-fudan-zvg has no warm-up on the D-NeRF path: the paper mentions one in the section on urban scenes, and it is not implemented here.
-
-**Schedules are not rescaled.** Learning rates and densification stay at the upstream values, tuned for different budgets. At 30 000 steps Deformable-3DGS is *below* its optimum (default 40 000) and still improving; Wu et al. and fudan-zvg are *beyond* theirs (default 20 000). This is a deliberate choice and is declared as a limitation.
-
-### 3.4 Official per-scene configuration for Wu et al.
-
-`train.py` loads the config with `mmcv.Config.fromfile`, but recent `mmcv` moved `Config` into `mmengine`. Without `--configs`, the method ran with generic hyper-parameters its authors never proposed for D-NeRF. The notebook writes a `mmcv.py` shim in the repository root (it wins on `sys.path` because the script directory comes first) that implements `Config.fromfile` with recursive `_base_` resolution and deep merge.
-
-`merge_hparams` applies the config **over** the parsed arguments, so file values override the command line, `iterations` included. Budget and background are therefore written into a derived `<scene>_run.py`.
-
-Differences from the generic defaults: `multires [1,2]` instead of `[1,2,4,8]`, `defor_depth 0` instead of 1, `deformation_lr_final` and `grid_lr_final` ten times lower, `pruning_interval 8000` instead of 100, `weight_decay_iteration 0` instead of 5000, plus a per-scene `kplanes_config`. Across scenes only the fourth (temporal) component of the k-planes resolution changes:
-
-| temporal resolution | scenes |
+| Method | Files that count |
 |---|---|
-| 25 | lego |
-| 50 | hellwarrior, hook |
-| 75 | bouncingballs, mutant, standup |
-| 100 | jumpingjacks, trex |
+| Deformable-3DGS | `cfg_args`, `point_cloud.ply`, `deform.pth` |
+| 4DGaussians | `cfg_args`, `point_cloud.ply`, `deformation.pth` (not `deformation_table.pth` / `deformation_accum.pth`, used only by densification) |
+| 4DGS native-4D | the model tensors inside `chkpnt_best.pth` (about one third of the file; the optimizer state and densification statistics are left out), plus its environment map when the config enables one |
+| Spacetime Gaussians | `point_cloud.ply`, plus `point_cloud.pt` (the colour decoder) for `ours_full` |
 
-Everything else is inherited unchanged from `dnerf_default.py`.
+For 4DGS native-4D the figure is bytes of tensors, for the others bytes on disk: a negligible difference, but a difference of definition. In the multi-view study the monitor also saves a **snapshot** of the model at every Protocol A sample, with the method's own save routine, so the size is known at every point of the curve (and the evolution of the reconstruction can be rendered afterwards). Snapshot writing is excluded from the training time.
 
-### 3.5 The fudan-zvg batch size
+## 4. The two protocols
 
-The fudan-zvg YAML configs vary strongly by scene:
+Every method is scored on **quality** and on **cost**, in two ways.
 
-| scene | batch_size | num_pts |
+### 4.1 Protocol A: train to a budget
+
+* **D-NeRF: the same 30 000 steps for every method**, sampled every 1 000 steps. 4DGaussians counts its 3 000 coarse steps in that total, which matches the 3 000-step warm-up of Deformable-3DGS (§5.1). Question: *at equal steps, which method reconstructs best?*
+* **N3DV: each method at its official budget**, sampled about 30 times per run:
+
+  | Method | Steps | Views per step | Images seen | Samples |
+  |---|---|---|---|---|
+  | 4DGaussians | 3 000 coarse + 14 000 fine | 2 (4 on `coffee_martini`, `flame_salmon_1`) | 34 000 or 68 000 | every 500 fine steps |
+  | 4DGS native-4D | 30 000 | 4 | 120 000 | every 1 000 steps |
+  | Spacetime Gaussians `ours_full` | 30 000, one model for the 300 frames | 2 | 60 000 | every 1 000 steps |
+
+  Question: *run as its authors run it, how well does each method reconstruct, and at what cost?* The monocular study had shown that a step is not a common unit of work (the views per step differ), and a common 30 000 would have run 4DGaussians at nearly twice its official budget ([DECISIONS.md](DECISIONS.md#6-protocol-a-budget)). Methods are compared on time and images seen, not on steps.
+
+Schedules (learning rates, densification) are left at the upstream values in both studies.
+
+### 4.2 Protocol B: train to a quality target
+
+Each run trains until its evaluation L1 reaches a target common to all methods on that scene; what it cost to get there is the result. Question: *what does the same quality cost?*
+
+**The target** is calibrated on the Protocol A curves:
+
+    target(scene) = 1.05 × max over methods ( minimum evaluation L1 on that method's Protocol A curve )
+
+that is, 5% above the worst of the methods' best values. The minimum of the curve is used, not the last sample, because 4DGS native-4D degrades after an early peak. The 5% margin keeps the slowest method from meeting the target only where its curve is flat and noisy.
+
+**The reported cost is that of the first crossing**, not of the moment the run stops: confirming the crossing takes a few more checks, and that delay differs by method. No hit counts before 1 000 steps of the main stage.
+
+| | D-NeRF | N3DV |
 |---|---|---|
-| hellwarrior | 1 | 100 000 |
-| bouncingballs, lego | 2 | 100 000 |
-| hook, mutant, standup | 8 | 300 000 |
-| jumpingjacks | 16 | 300 000 |
-| trex | 24 | 300 000 |
+| Checks | every 30 s of training, on all test views | all 300 views; sparse far from the crossing predicted by the method's own Protocol A curve, every 2 min of training near it |
+| Stop | 2 consecutive checks at or below the target | 2 of the last 3 checks at or below the target |
+| First crossing | the first of those hits | found to 30 s: between checks the model is copied to host memory every 30 s; at the stop the copies are evaluated in order and the first one at or below the target is the crossing |
+| Safety cap | 60 000 steps | 2.5 × the predicted time + 30 min |
 
-The code implements **gradient accumulation**: an inner loop renders `batch_size` views, divides each loss by `batch_size` and calls `backward()` without zeroing the gradients, then performs a single `optimizer.step()`. The views have different timestamps, so each step sees N instants of the sequence.
+The N3DV rules are different because one check there renders 300 views (about a minute on the L4), and because the evaluation L1 of some runs moves by more than 5% from one check to the next, so "two in a row" could never confirm ([DECISIONS.md](DECISIONS.md#12-protocol-b-sampling-and-stopping)). A restored copy must render exactly as it did when it was kept, and every multi-view run passed that check (`first_crossing.restore_verified`).
 
-The uniform budget fixes **optimiser steps**, not images seen: on `trex` fudan-zvg sees 720 000 images against 30 000 for the other two. This is recorded in the `images_seen` column and analysed in [RESULTS.md](RESULTS.md) §4. The fudan-zvg paper states a default batch size of 4, which matches none of the released configs. All eight scenes use `gaussian_dim: 4`, `rot_4d: True`, `force_sh_3d: False`.
+### 4.3 The targets
 
-### 3.6 Other alignments
+Identical in the three notebooks of each study.
 
-* `--test_iterations 0` disables the native periodic evaluation, which would otherwise double the overhead. For fudan-zvg, `exhaust_test: False` (upstream `True`, which evaluates the whole test split every 500 iterations); the monitor maintains `chkpnt_best.pth` with the same rule on its own schedule.
-* `MAX_EVAL_VIEWS = 0` (all 20 views), required for the L1 values to be comparable.
-* LPIPS with the VGG backbone. Deformable-3DGS and fudan-zvg state it explicitly in their papers. Wu et al. do not specify it, but their `metrics.py` computes both; the VGG value (0.0158 measured) is very close to the published one (0.0155), whereas AlexNet gives 0.0071.
+**D-NeRF** (Protocol A of 30 000 steps; minimum L1 and its step):
 
-## 4. Definition of the evaluation loss
+| Scene | Deformable-3DGS | 4DGaussians | 4DGS native-4D | Set by | Target |
+|---|---|---|---|---|---|
+| bouncingballs | 0.002063 @29k | 0.002843 @13k | 0.004841 @18k | native-4D | **0.005083** |
+| hellwarrior | 0.001894 @29k | 0.002581 @27k | 0.005103 @10k | native-4D | **0.005358** |
+| hook | 0.003120 @28k | 0.004303 @27k | 0.005956 @4k | native-4D | **0.006253** |
+| jumpingjacks | 0.002152 @30k | 0.002414 @25k | 0.004391 @4k ¹ | native-4D | **0.004610** |
+| lego | 0.012148 @15k | 0.012825 @10k | not evaluable | 4DGaussians | **0.013466** |
+| mutant | 0.001653 @29k | 0.002410 @26k | 0.002958 @11k | native-4D | **0.003106** |
+| standup | 0.001234 @30k | 0.001633 @27k | 0.002065 @10k | native-4D | **0.002168** |
+| trex | 0.002157 @30k | 0.003803 @24k | 0.005517 @4k ¹ | native-4D | **0.005793** |
 
-**Choice.** Mean L1 on the test split, used both as the Protocol B stopping criterion and as the main loss column.
+¹ From a partial run (stopped at 15 000 and 6 000 steps on the T4), long after its peak.
 
-**Rationale, checked against the papers and the code.** L1 is the common denominator of all methods. 3DGS and Deformable-3DGS optimise `(1-0.2)·L1 + 0.2·D-SSIM`; Wu et al. optimise `‖Î − I‖ + L_tv` with `lambda_dssim = 0` (no SSIM term); fudan-zvg uses `λ_l1·L1 + λ_dssim·L_dssim`. It is also exactly what the three repositories accumulate as `l1_test` in their own logs.
+**N3DV** (300 frames, official budgets; step of the minimum in brackets, fine steps for 4DGaussians):
 
-**What is excluded and why.** The extra terms (grid TV, time smoothness, rigidity, motion, sparsity) are functions of the model parameters alone. They never look at the ground truth, take the same value on train and test, and have **no evaluation counterpart**.
+| Scene | 4DGaussians | 4DGS native-4D | Spacetime Gaussians | Set by | Target |
+|---|---|---|---|---|---|
+| coffee_martini | 0.01984 (12 000) | 0.02122 (21 000) | 0.02079 (16 000) | native-4D | **0.022278** |
+| cook_spinach | 0.01475 (4 000) | 0.01416 (9 000) | 0.01469 (22 000) | 4DGaussians | **0.015487** |
+| cut_roasted_beef | 0.01516 (11 500) | 0.01381 (15 000) | 0.01573 (29 000) | Spacetime | **0.016517** |
+| flame_salmon_1 | 0.01794 (7 000) | 0.01928 (19 000) | 0.01978 (18 000) | Spacetime | **0.020770** |
+| flame_steak | 0.01588 (1 500) | 0.01465 (3 000) | 0.01439 (5 000) | 4DGaussians | **0.016678** |
+| sear_steak | 0.01473 (7 000) | 0.01526 (3 000) | 0.01420 (2 000) | native-4D | **0.016021** |
 
-**PSNR as an alternative.** In the repositories PSNR is `20·log10(1/√MSE)`, a monotonic transform of the L2 error: a pixel-wise error criterion like L1, only L2-based and logarithmic. Its advantage is external comparability, since papers publish PSNR and none publishes test L1. `eval_photometric_loss` with λ = 0.2 is recorded in parallel as a diagnostic.
+## 5. Aligning the methods
 
-## 5. Model storage
+A difference between methods is **removed** when it can be equalised without changing what a method is, and **declared** when equalising it would measure a configuration nobody runs.
 
-### 5.1 Method
+### 5.1 D-NeRF
 
-Determined **empirically** by leave-one-out: removing one file at a time from a copy of the run and re-running `render.py` and `metrics.py`.
+* **Resolution 800×800 for all.** The 4DGS native-4D config halves the images (`resolution: 2`); it is forced to 1, as its paper does for its published table. Every sample records `eval_resolution`.
+* **Black background for all.** 4DGS native-4D multiplies the ground truth by its alpha channel, so its ground truth is always black; telling it to render on white makes training collapse (PSNR from 23 to 11.8 dB). The other two methods are run on black as well. The choice matters: Deformable-3DGS on `bouncingballs` gains 2.52 dB on white, because a plain background is easy to reconstruct.
+* **30 000 steps, split the same way:**
 
-| method | required files | confirmed optional |
-|---|---|---|
-| Deformable-3DGS | `cfg_args`, `point_cloud/iteration_*/point_cloud.ply`, `deform/iteration_*/deform.pth` | `cameras.json`, `input.ply`, TensorBoard events |
-| 4DGaussians | `cfg_args`, `point_cloud.ply`, `deformation.pth` | `deformation_table.pth`, `deformation_accum.pth`, events |
-| 4DGS native-4D | `cfg_args`, `chkpnt_best.pth` | `chkpnt<N>.pth`, `cameras.json`, `input.ply`, events |
+  | | static warm-up | dynamic optimisation | total |
+  |---|---|---|---|
+  | Deformable-3DGS | 3 000 | 27 000 | 30 000 |
+  | 4DGaussians | 3 000 (coarse) | 27 000 (fine) | 30 000 |
+  | 4DGS native-4D | none | 30 000 | 30 000 |
 
-For Wu et al., removing `deformation_table.pth` leaves the metrics **bit-identical** (PSNR 37.06026077270508 in both cases).
+  The upstream defaults were 40 000 (Deformable-3DGS) and 20 000 (the other two), so at 30 000 Deformable-3DGS is still improving and the other two are past their usual budget.
+* **4DGaussians with its official per-scene configs.** Recent `mmcv` no longer provides the config loader the repository imports, so without help it silently ran with generic settings. The notebook writes a small `mmcv.py` shim that loads the official per-scene file; budget and background are written into a derived config, because the file overrides the command line.
+* **4DGS native-4D keeps its per-scene views per step** (declared): 1 on `hellwarrior`, 2 on `bouncingballs` and `lego`, 8 on `hook`, `mutant`, `standup`, 16 on `jumpingjacks`, 24 on `trex`, by gradient accumulation. At equal steps it therefore sees up to 24 times more images; the `images_seen` column and the equal-budget analysis in [RESULTS.md](RESULTS.md#equal-budget-three-definitions) account for it.
+* **Other settings.** The methods' own periodic evaluation is disabled (the monitor evaluates), all 20 test views are used, LPIPS uses VGG (what Deformable-3DGS and 4DGS native-4D state; for 4DGaussians the VGG value, 0.0158, matches its published 0.0155, AlexNet gives 0.0071).
 
-### 5.2 Splitting the fudan-zvg checkpoint
+### 5.2 N3DV
 
-`capture()` for `gaussian_dim == 4` returns 19 elements:
+**Removed:**
 
-```
-0 active_sh_degree   1 _xyz          2 _features_dc   3 _features_rest
-4 _scaling           5 _rotation     6 _opacity       7 max_radii2D
-8 xyz_gradient_accum 9 t_gradient_accum  10 denom     11 optimizer
-12 spatial_lr_scale  13 _t           14 _scaling_t    15 _rotation_r
-16 rot_4d            17 env_map      18 active_sh_degree_t
-```
+| Difference | How |
+|---|---|
+| Evaluation resolution | frames extracted once at 1352×1014; every method told not to halve them again |
+| Test split | `cam00`, which all three repositories' own rules select, over the whole window |
+| Temporal window | all 300 frames for every method, as the three papers report |
+| Initial point cloud | 4DGaussians and 4DGS native-4D start from **one shared** dense COLMAP reconstruction of the first frame (poses from the dataset), each then applying its own downsampling cap (≤ 40 000 and ≤ 300 000 points) |
+| LPIPS code | the module the three repositories bundle, called the same way |
+| Metric code | each repository's own (identical) `psnr`, `ssim`, `l1_loss` |
+| Sampling density | about 30 samples per run |
 
-Model elements: **1, 2, 3, 4, 5, 6, 13, 14, 15**. The Adam state (element 11) and the densification accumulators (7, 8, 9, 10), about two thirds of the file, are excluded. Validated end to end on a `hellwarrior` development run: 185.79 MB on disk, 61.42 MB of model tensors, 27 bytes of rounding difference from the JSON. In every fudan-zvg run in `results/` the model tensors are about one third of the checkpoint. Element 3 (`_features_rest`, 47 harmonic coefficients per channel) alone is 90% of the model.
+**Declared:**
 
-### 5.3 Residual asymmetry
+| Difference | Why it is kept |
+|---|---|
+| Steps and views per step (§4.1) | each method's official N3DV settings; compare on time and images seen |
+| Spacetime Gaussians: `ours_full` only, **one model for the 300 frames** | its paper uses six 50-frame models; one model is a configuration the method supports and makes Protocol B defined for it ([DECISIONS.md](DECISIONS.md#2-temporal-window-and-one-spacetime-gaussians-model)) |
+| Spacetime Gaussians: a COLMAP point cloud per frame | part of the method; it gives its primitives their spread in time |
+| 4DGS native-4D: learned environment map on `coffee_martini` and `flame_salmon_1` | official per-scene config; counted in its model size |
+| 4DGS native-4D: at most 2 660 000 primitives | the official config does not fit 24 GB on `cook_spinach` ([DECISIONS.md](DECISIONS.md#13-a-primitive-cap-for-4dgs-native-4d)) |
+| Model-size definitions (§3.4) | each is what that method needs to render |
+| Densification settings, hence the number of Gaussians | a hyper-parameter choice, not a property of the representation |
+| LPIPS backbone used by the papers | both backbones are recorded |
 
-For Deformable-3DGS and Wu et al. the figure is **bytes on disk**; for fudan-zvg it is **bytes of in-memory tensors**. The difference is negligible but it is a difference of definition.
+**What each notebook adds** beyond configuration:
 
-## 6. Protocols
+* **05, 4DGaussians**: makes two hard-coded frame counts (300) readable from the configuration; at 300 frames they keep the upstream value. The repository's values are followed where its paper disagrees (views per step 2 or 4, not 1; point cloud ≤ 40 000, not 100 000).
+* **06, 4DGS native-4D**: writes the dataset in the layout its converter would produce, with the converter's pose arithmetic reimplemented line by line, and `time_duration: [0, 10]` as in the official configs.
+* **07, Spacetime Gaussians**: runs the repository's own preparation functions on the shared frames, keeps the training images in host memory as 8-bit integers (upstream options `--data_device cpu --gtisint8 1`) and releases a duplicate decoded copy of each frame that would not fit in 62 GB of RAM.
 
-**Protocol A, fixed budget.** `MAX_ITERATIONS` (30 000, or 27 000 fine iterations for Wu et al.), metrics sampled every `EVAL_EVERY_N_ITERS = 1000`.
+## 6. Checks against the papers
 
-**Protocol B, fixed quality target.** Training stops when the evaluation L1 reaches `TARGET_EVAL_LOSS_PER_SCENE[scene]`; metrics sampled every `EVAL_EVERY_N_MINUTES = 0.5`. Parameters: `MIN_ITERATIONS_BEFORE_STOP = 1000`, `TARGET_CONSECUTIVE_HITS = 2`, `SAFETY_MAX_ITERATIONS = 60000`, `TARGET_METRIC = "eval_loss"`. The targets are identical in the three notebooks; their calibration is described in [PROTOCOL_B_CALIBRATION.md](PROTOCOL_B_CALIBRATION.md).
+* **D-NeRF.** Deformable-3DGS on `bouncingballs`: 40.64 dB against 41.01 published (SSIM 0.9957 against 0.9953, LPIPS 0.0090 against 0.0093), at 30 000 instead of 40 000 steps. 4DGaussians: 37.08 dB against 40.62, but LPIPS within 3% (0.0160 against 0.0155); the PSNR gap is the background (its paper uses white, worth about +2.5 dB). 4DGS native-4D publishes only an eight-scene mean (34.09 dB). The ranking matches the papers' own averages.
+* **N3DV.** Per-scene comparisons with the published tables are in [RESULTS.md](RESULTS.md#2-multi-view-study-n3dv). This check found a real error before the study ran: the shared COLMAP stage first built reflected cameras, and 4DGaussians reached 25.3 dB instead of about 32 ([DECISIONS.md](DECISIONS.md#corrections-made-before-the-runs)).
 
-**Hysteresis** is necessary. On fudan-zvg / bouncingballs the sequence around the threshold was 0.005186 (below), 0.005206, 0.005208 (above), 0.005192, 0.005127 (below), then stop. Without hysteresis the run would have stopped on a fluctuation.
+## 7. Limitations
 
-**The time to report is the first crossing**, not the termination. The hysteresis delay differs by method: on an early bouncingballs run it added 70% for Wu et al., 17% for Deformable-3DGS and 27% for fudan-zvg. Cell 4.4 of each notebook extracts the first crossing automatically, and the analysis uses the `fc_*` columns of `runs_summary.csv`.
-
-`MIN_ITERATIONS_BEFORE_STOP` is compared with `iteration`, which for Wu et al. is the fine-stage iteration: the guard therefore triggers at 1 000 absolute steps for two methods and at 4 000 for Wu et al. No scene crosses its target before that point, so the guard never binds.
-
-## 7. Validation against the literature
-
-* **Deformable-3DGS, bouncingballs:** 40.64 dB measured against 41.01 published; SSIM 0.9957 against 0.9953; LPIPS 0.0090 against 0.0093. 0.37 dB lower PSNR with slightly better SSIM and LPIPS, at 30 000 instead of 40 000 iterations, under identical conditions (800×800, black background, LPIPS-VGG).
-* **4DGaussians, bouncingballs:** 37.08 dB against 40.62 published, but **LPIPS agrees within 3%** (0.0160 against 0.0155). The PSNR gap is explained by the background convention: Wu et al. default to white, and the measured effect of white is +2.52 dB.
-* **4DGS native-4D:** the paper reports only the eight-scene mean (34.09 PSNR, 0.98 SSIM, 0.02 LPIPS) with no per-scene table, so it cannot be checked scene by scene.
-
-The ranking Deformable-3DGS > 4DGaussians > 4DGS native-4D matches the papers' own averages (39.51, 34.05, 34.09).
-
-## 8. Other findings from the implementation work
-
-* **Temporal overfitting of fudan-zvg correlates with batch size.** On high-batch scenes the test curve peaks early and then declines monotonically while the training loss keeps falling and the number of Gaussians multiplies (e.g. jumpingjacks, batch 16: PSNR peak 32.25 dB at iteration 5 000 with 3.2·10⁵ Gaussians, then 30.11 dB and 9.8·10⁵ Gaussians at iteration 15 000). A gradient averaged over many views has lower variance, which lets densification proceed unchecked; native 4D primitives have finite temporal support, so in the monocular case the new primitives are constrained by very few views and memorise instead of generalising. The authors state that they introduce no architectural prior specific to the monocular case.
-* **Wu et al. storage has a fixed component.** `deformation.pth` is 11.07 MB on hellwarrior (7 259 Gaussians) and 10.83 MB on hook (28 927 Gaussians), both with temporal resolution 50, against 12.91 MB on bouncingballs (resolution 75). The HexPlane grid costs the same regardless of the number of primitives, so on hellwarrior Wu et al. occupy twice the disk of Deformable-3DGS with less than half the primitives.
-* **Gaussian counts are driven by hyper-parameters.** Wu et al. go from 31 269 to 120 372 Gaussians on bouncingballs just by changing `pruning_interval` from 100 to 8000 (generic defaults against official config), with unchanged LPIPS. The count measures a hyper-parameter choice, not a property of the representation.
-* **Deformable-3DGS instability.** On bouncingballs in Protocol B, at iteration 6 034 the L1 jumps from 0.0056 to 0.0104 and PSNR drops from 29.9 to 26.1 before recovering: this is `opacity_reset_interval = 3000`. The best method in final quality is also the least stable during optimisation.
-* **Differences between sources.** Wu et al.'s `metrics.py` gives 37.060 dB against 37.079 from the monitor, because it computes on 8-bit PNGs instead of float tensors. Deformable-3DGS's `metrics.py` passes `[0,1]` images to the pip `lpips` package, which expects `[-1,1]` with `normalize=False`; the monitor uses `lpipsPyTorch` and rescales correctly in the pip fallback, so its values do not match that script exactly. `train_batch_loss` is the loss of the **last view of the batch**, not the mean, so for fudan-zvg it is noisier and not comparable across methods; the fudan-zvg progress bar shows training PSNR (up to 48 dB on jumpingjacks), not test PSNR.
-
-## 9. Declared limitations
-
-* The uniform budget misaligns each method's schedules, tuned for different original budgets (20 000, 20 000 and 40 000 steps).
-* fudan-zvg uses its per-scene `batch_size` (1 to 24), so a step is not the same unit of work across methods (see [RESULTS.md](RESULTS.md) §4).
-* The number of Gaussians depends strongly on the densification hyper-parameters and is not an intrinsic property of the representation.
-* Training times also reflect the implementation quality of each CUDA rasterizer, not only the algorithmic cost.
-* One run per configuration, without repeated seeds; observed fluctuations are of the order of 0.1 dB.
-* The set of files needed for storage was verified on one scene only; the storage definition is asymmetric for fudan-zvg (§5.3).
-* `lego` is the scene for which the Deformable-3DGS authors report a mismatch between training and test splits and use the validation set as test; the notebooks do not do this.
-* `lego` cannot be evaluated for fudan-zvg (its run terminates without any evaluation entry; not investigated further), and the fudan-zvg Protocol A runs on `trex` and `jumpingjacks` are partial (see [RESULTS.md](RESULTS.md) §1).
+* **One run per method, scene and protocol**, one seed. Run-to-run differences of a few tenths of a dB are expected.
+* **Schedules are not rescaled** to the budget; in D-NeRF this penalises Deformable-3DGS slightly (below its usual 40 000 steps).
+* **A step is not the same work** for every method (views per step differ); compare on time or images seen.
+* **The number of Gaussians** reflects densification settings, not the representation.
+* **Training times also measure the quality of each CUDA implementation**, and they belong to one GPU type per study.
+* **Rendering speed (FPS) is not measured.**
+* **Not evaluable or incomplete runs**: `lego` for 4DGS native-4D (its run ends without any evaluation; not investigated); its D-NeRF Protocol A runs on `trex` and `jumpingjacks` are partial; its N3DV Protocol B run on `coffee_martini` stopped before a confirmed crossing.
+* **`lego`** has a known mismatch between its training and test splits (reported by the Deformable-3DGS authors); the standard split is used.
