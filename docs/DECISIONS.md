@@ -24,7 +24,7 @@ It was accepted after a pilot run on `flame_salmon_1` (2026-10-13): 28.82 dB at 
 
 ### 4. Which GPU
 
-*Decided 2026-10-14.* **One NVIDIA L4 (24 GB) machine for every run** (lightning.ai `g6.4xlarge`, 16 vCPUs, 62 GB of host memory), on the Studio whose software the notebooks were tested on (Python 3.12.11, PyTorch 2.8.0 + CUDA 12.8). A T4 machine would hold the models on the GPU but not Spacetime Gaussians' 24 GB of images in its 16–31 GB of host memory, and the T4 has about a quarter of the L4's arithmetic throughput; a cheaper L4 machine on another cluster came with different software, which would have added a second difference to the timings. Interruptible machines were allowed (same machine and software); an interrupted run restarts from step 0 and records its attempt number.
+*Decided 2026-10-14.* **One NVIDIA L4 (24 GB) machine for every run** (lightning.ai `g6.4xlarge`, 16 vCPUs, 62 GB of host memory), on the Studio whose software the notebooks were tested on (Python 3.12.11, PyTorch 2.8.0 + CUDA 12.8). A T4 machine would hold the models on the GPU but not Spacetime Gaussians' 24 GB of images in its 16–31 GB of host memory, and the T4 has about a quarter of the L4's arithmetic throughput; a cheaper L4 machine on another cluster came with different software, which would have added a second difference to the timings. Interruptible machines were allowed (same machine and software); an interrupted run restarts from step 0 and records its attempt number, unless it is resumed from its own checkpoint (two 4DGS native-4D runs, see [CAVEATS.md](CAVEATS.md#4dgs-native-4d-a-primitive-cap-and-two-resumed-runs)).
 
 ### 6. Protocol A budget
 

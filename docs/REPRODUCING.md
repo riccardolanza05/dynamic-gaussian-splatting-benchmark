@@ -80,7 +80,7 @@ Each run rewrites every table, the 46 figures (PNG and PDF), `dashboard_data.jso
 
 ## 5. Trained models and videos (multi-view study)
 
-The models and renderings of the multi-view study are too large for the repository (about 560 GB). They are attached to the GitHub release **`n3dv-models-v1`** ([releases page](https://github.com/riccardolanza05/dynamic-gaussian-splatting-benchmark/releases/tag/n3dv-models-v1)), one set of files per Protocol A run. Asset names are `<prefix>__<run folder>.<part>`, where the run folder is the one in `results/n3dv/` (e.g. `sear_steak_f300_iters14000`).
+The models and renderings of the multi-view study are too large for the repository (about 560 GB). They are being published as the GitHub release **`n3dv-models-v1`** (on the repository's [releases page](https://github.com/riccardolanza05/dynamic-gaussian-splatting-benchmark/releases) once public), one set of files per Protocol A run. Asset names are `<prefix>__<run folder>.<part>`, where the run folder is the one in `results/n3dv/` (e.g. `sear_steak_f300_iters14000`).
 
 | Assets | What they contain |
 |---|---|
@@ -93,7 +93,7 @@ The models and renderings of the multi-view study are too large for the reposito
 | `partial_…`, `resume_src__…` | the 4DGS native-4D `sear_steak` snapshots before its resume, and the `cook_spinach` checkpoint it was resumed from |
 | `old_…`, `old_bench_out__…`, `studio_outputs__…`, `SHA256SUMS.old-test-folders.txt` | working archives: pilot and mini runs, storage-verification copies, leftover output folders; not needed to use the results |
 
-Every group comes with a `.SHA256SUMS` file. Files larger than GitHub's 2 GiB limit are split into `.partNN` pieces. To restore one:
+The files of each run, the prepared data and the 4DGS native-4D archives come with `.SHA256SUMS` files. Files larger than GitHub's 2 GiB limit are split into `.partNN` pieces. To restore one:
 
 ```bash
 sha256sum -c <name>.SHA256SUMS            # check what was downloaded

@@ -33,7 +33,7 @@ The details are in [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 Means over the five scenes all methods completed:
 
-| Method | PSNR (A) | training time (A) | peak GPU memory (A) | time to the target (B) | model size at the target (B) |
+| Method | PSNR (A, best) | training time (A) | peak GPU memory (A) | time to the target (B) | model size at the target (B) |
 |---|---|---|---|---|---|
 | Deformable-3DGS | **40.76 dB** | 36.7 min | 3.3 GB | 6.7 min | **12.2 MB** |
 | 4DGaussians | 37.81 dB | **18.8 min** | **1.6 GB** | **3.5 min** | 17.9 MB |
@@ -92,7 +92,7 @@ Every number, with its caveats: [docs/RESULTS.md](docs/RESULTS.md). One run per 
 └── media/       the clips shown above
 ```
 
-**Reproduce**: open a notebook in Colab or run it on a cloud GPU with `scripts/run_benchmark.py`; rebuild every table and figure with `scripts/analysis/run_all.sh`. See [docs/REPRODUCING.md](docs/REPRODUCING.md). The trained multi-view models, with their videos, are attached to the GitHub release `n3dv-models-v1` ([what it contains](docs/REPRODUCING.md#5-trained-models-and-videos-multi-view-study)).
+**Reproduce**: open a notebook in Colab or run it on a cloud GPU with `scripts/run_benchmark.py`; rebuild every table and figure with `scripts/analysis/run_all.sh`. See [docs/REPRODUCING.md](docs/REPRODUCING.md). The trained multi-view models, with their videos, are being published as the GitHub release `n3dv-models-v1` ([what it contains](docs/REPRODUCING.md#5-trained-models-and-videos-multi-view-study)).
 
 ## Acknowledgements
 
