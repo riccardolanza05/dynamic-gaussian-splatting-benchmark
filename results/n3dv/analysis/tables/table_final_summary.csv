@@ -1,0 +1,4 @@
+method,mean_A_final_psnr,mean_A_best_psnr,mean_A_final_ssim,mean_A_final_lpips_alex,mean_A_training_min,mean_A_model_mb,median_B_time_to_target_min,B_lower_bounds,median_B_model_mb,wins_A_best_psnr,wins_A_final_psnr,wins_A_final_lpips_alex,wins_A_training_min,wins_A_model_mb,wins_B_time_to_target_min,wins_B_model_mb
+4DGaussians,30.961811,31.63825,0.937065,0.059541,68.942475,37.536317,12.453987,0,32.0444,2,2,0,4,6,2,6
+4DGS native-4D,30.896378,31.701102,0.941868,0.051467,455.680362,1648.361717,25.195982,1,620.9503,2,1,2,0,0,0,0
+Spacetime Gaussians full,31.224915,31.53311,0.94313,0.052722,85.995973,55.85415,15.549512,0,71.29545,2,3,4,2,0,4,0

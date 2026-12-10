@@ -185,10 +185,10 @@ Unchanged in mechanism: stop when the evaluation L1 reaches a per-scene target c
 
 Everything in [METHODOLOGY.md](METHODOLOGY.md) §9 that is not dataset-specific still applies. In addition:
 
-* **Protocol A results are in, Protocol B is not.** The 18 Protocol A runs of the 300-frame study are in `results/n3dv/` and analysed in [RESULTS_MULTIVIEW.md](RESULTS_MULTIVIEW.md). The 50-frame study has not run.
+* **Both protocols have run on the 300-frame window.** The 18 Protocol A runs and 18 Protocol B runs (17 with a confirmed crossing, one stopped at its credit ceiling) are in `results/n3dv/` and analysed in [RESULTS_MULTIVIEW.md](RESULTS_MULTIVIEW.md). The 50-frame study has not run.
 * **Protocol A is not an equal-budget comparison.** Steps and images seen differ between the methods by design (§6). A method may be ahead because its authors chose a larger budget.
 * **Dynamic 3D Gaussians was set aside without being run** (§1.1). The study says nothing about it.
-* **Protocol B has not run yet**; its targets, sampling and stopping rule are set (§7, [OPEN_DECISIONS_MULTIVIEW.md](OPEN_DECISIONS_MULTIVIEW.md) §10, §12).
+* **Protocol B is one run per method and scene**, like Protocol A; its times carry the run-to-run spread of a single training (§7, DISCLOSURES_MULTIVIEW §13–14).
 * **The 50-frame study is not comparable with the literature**, and its window is the first 1.67 seconds of each scene, which may not be representative of the whole.
 * **Spacetime Gaussians is not run in its paper's layout.** One model covers the 300 frames, where the paper uses six; its numbers are compared with the paper's only on `flame_salmon_1`, the one scene where the paper reports this configuration (DISCLOSURES §2).
 * **One reader constant is patched** in notebook `05` (§5.1); in the main study it has the upstream value.

@@ -3,7 +3,7 @@
 A controlled, reproducible comparison of dynamic 3D Gaussian Splatting methods under one measurement protocol, on a single cloud GPU. Two studies share the same monitor and the same metrics:
 
 * **Monocular study** — three methods on the eight scenes of the D-NeRF synthetic dataset, on a free-tier Google Colab **Tesla T4**. **Complete**: 46 evaluable runs, 1 177 evaluation points, results below.
-* **Multi-view study** — three methods on the six scenes of *Neural 3D Video Synthesis from Multi-View Video* (N3DV). **Protocol A complete**: 18 runs (three methods × six scenes, 300 frames) on an NVIDIA L4; Protocol B in preparation ([jump](#multi-view-study-neural-3d-video)).
+* **Multi-view study** — three methods on the six scenes of *Neural 3D Video Synthesis from Multi-View Video* (N3DV). **Complete**: Protocol A and Protocol B, 36 runs (three methods × six scenes × two protocols, 300 frames) on an NVIDIA L4 ([jump](#multi-view-study-neural-3d-video)).
 
 ## Monocular study (D-NeRF)
 
@@ -93,7 +93,7 @@ Full discussion: [docs/RESULTS.md](docs/RESULTS.md).
 │   ├── DISCLOSURES_MULTIVIEW.md    what to be careful about when reading the multi-view results
 │   ├── PROTOCOL_B_CALIBRATION.md   derivation of the per-scene L1 targets (both studies)
 │   ├── RESULTS.md                  monocular: results of both protocols and conclusions
-│   ├── RESULTS_MULTIVIEW.md        multi-view: Protocol A results
+│   ├── RESULTS_MULTIVIEW.md        multi-view: results of both protocols and conclusions
 │   ├── REFERENCES.md               papers and BibTeX
 │   └── papers_comparison_table.pdf comparison of the five dynamic methods studied
 ├── scripts/
@@ -159,7 +159,7 @@ The monocular study covers only methods that accept single-camera input. The ben
 
 **Homogeneity.** Eight differences between the methods were removed (evaluation resolution, test split, temporal window, initial point cloud, LPIPS code, background convention, metric definitions, sampling density) and nine could only be declared (iteration budget, batch size, model variant, models per scene, environment map, per-frame initialisation, storage definitions, densification hyper-parameters, and the LPIPS backbone the papers report, which is why every run records LPIPS with both VGG and AlexNet). The full table, with the reason for each, is in [docs/METHODOLOGY_MULTIVIEW.md](docs/METHODOLOGY_MULTIVIEW.md) §4.
 
-### Protocol A results
+### Results
 
 Means over the six scenes, 300 test views of `cam00` (full tables, per-scene numbers and caveats in [docs/RESULTS_MULTIVIEW.md](docs/RESULTS_MULTIVIEW.md)):
 
@@ -173,7 +173,22 @@ Means over the six scenes, 300 test views of `cam00` (full tables, per-scene num
 
 With one run per method and scene, **PSNR does not separate the three methods**: their means are within 0.32 dB and the ranking changes from scene to scene. **Cost does**: 4DGS native-4D trains about 6.6 times longer than 4DGaussians and 5.3 times longer than Spacetime Gaussians, with models 22–46 times larger, and its best sample comes before half of its budget on four scenes. Spacetime Gaussians has a higher SSIM and a lower LPIPS-AlexNet than 4DGaussians on every scene, at about 8 times its host memory.
 
-![Best PSNR, SSIM, LPIPS and L1 per scene and their means](results/n3dv/analysis/figures/31_aggregate_quality_dots.png)
+**Protocol B, time to the same quality.** Each method trains until its evaluation L1 reaches a common per-scene target (1.05 x the worst of the three methods' best L1), confirmed by 2 of 3 checks; the time is that of the first crossing. Minutes of training:
+
+| Scene | 4DGaussians | 4DGS native-4D | Spacetime Gaussians full |
+|---|---|---|---|
+| `coffee_martini` | 28.4 | > 193.6 ⁴ | **21.4** |
+| `cook_spinach` | **13.3** | 17.4 | 32.0 |
+| `cut_roasted_beef` | **9.5** | 15.1 | 9.7 |
+| `flame_salmon_1` | 26.2 | 163.6 | **24.2** |
+| `flame_steak` | 7.2 | 14.5 | **4.5** |
+| `sear_steak` | 11.6 | 33.0 | **4.5** |
+
+⁴ Stopped at its credit ceiling before a confirmed crossing: a lower bound.
+
+**In short:** quality does not separate the three methods (one run each); cost does. Spacetime Gaussians reaches the common target first on four scenes and 4DGaussians on two, with the smallest models everywhere; 4DGS native-4D is never first, trains 5–7 times longer at its official budget and keeps models of about 1.6 GB. Details, caveats and the scene-by-scene comparison: [docs/RESULTS_MULTIVIEW.md](docs/RESULTS_MULTIVIEW.md) §5–6.
+
+![Final comparison, scene by scene](results/n3dv/analysis/figures/45_final_scene_comparison.png)
 
 ### Running on a cloud GPU over SSH
 

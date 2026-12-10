@@ -130,3 +130,45 @@ Per-run values: `results/n3dv/analysis/tables/runs_summary.csv` (`fc_*` columns)
 * **4DGS native-4D is the slowest on five scenes of six** (on `cook_spinach` Spacetime Gaussians is slower, because of its resets), at 1.3 to more than 9 times the fastest method's time (`coffee_martini`: over 193.6 minutes against 21.4); the gap is largest on `sear_steak`, `flame_salmon_1` and `coffee_martini`, where its curve hovers around the target for a long time (`flame_salmon_1`: first touch at 116 minutes, five unconfirmed hits, confirmed crossing at 164). Its model at the crossing is 15–58 times 4DGaussians' and 4.5–30 times Spacetime Gaussians'.
 * **On `flame_steak`, `sear_steak` and `cook_spinach` native-4D crosses during its best phase**, before the drift of Protocol A (DISCLOSURES §13): its Protocol B time is the time to that phase.
 * **The Protocol A curves do not predict the Protocol B crossing well here**: the crossing interpolated on the A curve of the same method and scene differs from the real one by a median 33% (7 of 17 within 25%), against 7% in the monocular study (OPEN_DECISIONS §12). Near the target the curves are flat and noisy, so a second training run crosses at a different time; reading Protocol B on the Protocol A curves alone would not have been reliable.
+
+## 6. Final comparison, scene by scene
+
+`results/analysis/scripts/n3dv_final.py` (run by `run_all.sh` for the multi-view study only) puts the two protocols side by side: `results/n3dv/analysis/tables/table_final_comparison.csv` has one row per scene and method with the per-scene rank on each criterion, `table_final_summary.csv` one row per method, and `figures/45_final_scene_comparison.png` draws them.
+
+![Final comparison, scene by scene](../results/n3dv/analysis/figures/45_final_scene_comparison.png)
+
+### Wins over the six scenes
+
+| Criterion | 4DGaussians | 4DGS native-4D | Spacetime Gaussians full |
+|---|---|---|---|
+| Protocol A, best PSNR | 2 | 2 | 2 |
+| Protocol A, final PSNR | 2 | 1 | 3 |
+| Protocol A, final LPIPS-AlexNet | 0 | 2 | 4 |
+| Protocol A, shortest training at the official budget | 4 | 0 | 2 |
+| Protocol A, smallest model | 6 | 0 | 0 |
+| Protocol B, first to the target | 2 | 0 | 4 |
+| Protocol B, smallest model at the target | 6 | 0 | 0 |
+
+### Means and medians over the six scenes
+
+| | 4DGaussians | 4DGS native-4D | Spacetime Gaussians full |
+|---|---|---|---|
+| Protocol A, final / best PSNR (dB) | 30.96 / 31.64 | 30.90 / 31.70 | 31.22 / 31.53 |
+| Protocol A, final SSIM / LPIPS-AlexNet | 0.937 / 0.060 | 0.942 / 0.051 | 0.943 / 0.053 |
+| Protocol A, training (min, mean) | 69 | 456 | 86 |
+| Protocol A, final model (MB, mean) | 38 | 1 648 | 56 |
+| Protocol B, time to the target (min, median) | 12.5 | 25.2 ¹ | 15.5 |
+| Protocol B, model at the target (MB, median) | 32 | 621 | 71 |
+
+¹ Including `coffee_martini` at its lower bound (193.6 minutes).
+
+### What the benchmark says
+
+1. **Reconstruction quality does not separate the three methods.** With one run per configuration their mean PSNR is within 0.32 dB at the end of the official budgets and within 0.17 dB at the best samples, each method wins the best PSNR on two scenes, and the ranking changes from scene to scene. Spacetime Gaussians and 4DGS native-4D have the lower LPIPS (better perceptual similarity) on most scenes.
+2. **Cost does separate them, by an order of magnitude.** At their official budgets 4DGS native-4D trains 5–7 times longer than the other two and stores models of about 1.6 GB, against 30–40 MB for 4DGaussians and 50–75 MB for Spacetime Gaussians.
+3. **At equal quality, Spacetime Gaussians and 4DGaussians are the fastest.** Spacetime Gaussians reaches the common target first on four scenes, 4DGaussians on two; 4DGS native-4D is never first and is 6 to more than 9 times slower on the two hardest scenes (`flame_salmon_1`, `coffee_martini`), where its evaluation L1 hovers around the target for hours.
+4. **4DGaussians has the smallest models on every scene, at both protocols**, 15–58 times smaller than 4DGS native-4D's and 30–60% smaller than Spacetime Gaussians'.
+5. **Two behaviours shape the reading of single numbers:** 4DGaussians and 4DGS native-4D do not settle at the end of their budgets (best and final PSNR differ by up to 1.6 and 2.9 dB), and Spacetime Gaussians' scheduled opacity resets can delay its confirmation of a target (`cook_spinach`).
+6. **The Protocol A curves do not predict Protocol B in this setting** (median error 33%): the Protocol B times come from real runs.
+
+**Limits.** One run per method and scene (one seed), one GPU type (NVIDIA L4), the six N3DV scenes at full length; Spacetime Gaussians as one 300-frame model rather than its paper's six; 4DGS native-4D with a primitive cap on the scenes that would not fit 24 GB (DISCLOSURES_MULTIVIEW §10).

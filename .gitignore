@@ -39,3 +39,4 @@ results/n3dv/analysis/figures/*.pdf
 !results/n3dv/analysis/figures/27_peak_and_degradation.png
 !results/n3dv/analysis/figures/30_quality_vs_cost_scatter.png
 !results/n3dv/analysis/figures/31_aggregate_quality_dots.png
+!results/n3dv/analysis/figures/45_final_scene_comparison.png

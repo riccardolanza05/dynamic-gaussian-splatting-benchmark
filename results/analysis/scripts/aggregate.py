@@ -119,6 +119,8 @@ for mdir, mname in METHOD_DIR.items():
             # Multi-view runs with adaptive sampling record their first crossing: that of the episode their stop
             # confirmed (2 of the last 3 checks), found by the ordered scan; an earlier isolated hit is not it.
             _fc_it = (d.get("first_crossing") or {}).get("iteration")
+            if _fc_it is None and partial:
+                hit = None          # stopped before a confirmed crossing: a first touch is not a crossing
             if _fc_it is not None:
                 hit = next((e for e in ents if e.get("iteration") == _fc_it and e.get("eval_l1_loss") is not None
                             and e["eval_l1_loss"] <= tgt), hit)
