@@ -103,4 +103,4 @@ The models are trained on the Neural 3D Video dataset (CC BY-NC 4.0) and are sha
 
 ## 6. The comparison clips in the README
 
-`scripts/make_n3dv_comparison.sh` builds the multi-view clip of the README (ground truth and the three methods on the held-out camera, as a 2×2 grid) from the three `videos/heldout_vs_gt.mp4` of a scene; it needs `ffmpeg`. The monocular clips in `media/dnerf/` were exported from Part 2 of notebooks 01–03.
+`scripts/make_n3dv_comparison.sh` builds the multi-view clip of the README (ground truth and the three methods on the held-out camera, as a 2×2 grid) from the three `videos/heldout_vs_gt.mp4` of a scene, and `scripts/make_n3dv_sweeps.sh` the camera sweeps of each scene (three methods side by side) from their `videos/rig_sweep.mp4` and `videos/bullet_time.mp4`; both need `ffmpeg`. The monocular clips in `media/dnerf/` were exported from Part 2 of notebooks 01–03.
