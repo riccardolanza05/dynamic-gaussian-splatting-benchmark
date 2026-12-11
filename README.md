@@ -51,6 +51,12 @@ Means over the five scenes all methods completed:
 
 [![sear_steak: ground truth and the three methods on the held-out camera](media/n3dv/sear_steak_gt_vs_methods.gif)](media/n3dv/sear_steak_gt_vs_methods.mp4)
 
+The middle of the same scene, time frozen, seen from viewpoints between the cameras: the camera sweeps across the rig, the same path for the three methods. N3DV's cameras all face the kitchen, so the sweep stays within their arc.
+
+[![sear_steak: camera sweep with time frozen, three methods side by side](media/n3dv/sear_steak_orbit.gif)](media/n3dv/sweeps/sear_steak_sweeps.mp4)
+
+Camera sweeps for every scene (15 s: scene playing, then time frozen): [coffee_martini](media/n3dv/sweeps/coffee_martini_sweeps.mp4) · [cook_spinach](media/n3dv/sweeps/cook_spinach_sweeps.mp4) · [cut_roasted_beef](media/n3dv/sweeps/cut_roasted_beef_sweeps.mp4) · [flame_salmon_1](media/n3dv/sweeps/flame_salmon_1_sweeps.mp4) · [flame_steak](media/n3dv/sweeps/flame_steak_sweeps.mp4) · [sear_steak](media/n3dv/sweeps/sear_steak_sweeps.mp4)
+
 Means over the six scenes (all 300 frames, 300 test images per scene):
 
 | Method | PSNR (A, end) | training time (A) | model size (A) | time to the target (B, median) | first to the target (B) |
