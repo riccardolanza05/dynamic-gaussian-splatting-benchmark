@@ -15,8 +15,10 @@ Three methods, eight scenes, Tesla T4, 800×800, black background, 20 test views
 | Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | step of best PSNR | PSNR lost best→end | training time | s per 1 000 steps | peak VRAM | Gaussians at the end |
 |---|---|---|---|---|---|---|---|---|---|
 | Deformable-3DGS | **40.76** | **0.991** | **0.014** | 28 800 | 0.01 | 36.7 min | 73 | 3 331 MB | 49 553 |
-| 4DGaussians | 37.81 | 0.983 | 0.027 | 28 400 | 0.01 | **18.8 min** | **38** | **1 639 MB** | **40 184** |
+| 4DGaussians | 37.81 | 0.983 | 0.027 | 28 400 ¹ | 0.01 | **18.8 min** | **38** | **1 639 MB** | **40 184** |
 | 4DGS native-4D | 34.92 | 0.974 | 0.035 | **10 400** | 0.62 | 113 min | 226 | 2 268 MB | 259 236 |
+
+¹ Total steps, the 3 000 coarse steps included (25 400 in the fine stage alone, the value in `runs_summary.csv` and the dashboard).
 
 * **Deformable-3DGS is the most accurate on all eight scenes** and on every metric, about 3 dB ahead of 4DGaussians, which is second everywhere (4DGS native-4D has a slightly lower LPIPS on `mutant` and `standup`).
 * **4DGS native-4D peaks early and then degrades** (−0.62 dB on average, up to −2.14 dB on `jumpingjacks`) while its training loss keeps falling and its Gaussians multiply: it overfits in time. Each of its 4D primitives exists only for a stretch of time, and with a single camera that stretch is seen by very few images.
