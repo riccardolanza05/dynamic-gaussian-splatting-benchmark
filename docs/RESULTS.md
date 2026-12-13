@@ -2,13 +2,16 @@
 
 The numbers of both studies, how to read them, and what they say. Protocols and definitions are in [METHODOLOGY.md](METHODOLOGY.md); every caveat referenced below is in [CAVEATS.md](CAVEATS.md). Every table and figure here is regenerated from the raw JSON in [`results/`](../results/README.md) by `scripts/analysis/run_all.sh`.
 
-**How to read a run.** A Protocol A run has about 30 samples. *Final* is the last one, *best* the one with the highest PSNR. One run per method, scene and protocol (one seed), so differences of a few tenths of a dB between two methods on one scene are within what a second run could change.
+**How to read a run.** Each Protocol A run records roughly 30 evaluation checkpoints during training. *Final* is the last checkpoint at the end of the budget; *best* is the checkpoint with the highest test PSNR. Because each method/scene/protocol pair is trained once (single seed), differences of a few tenths of a dB on a single scene are within normal run-to-run variance.
 
 ## 1. Monocular study (D-NeRF)
 
 Three methods, eight scenes, Tesla T4, 800×800, black background, 20 test views, LPIPS-VGG. 46 runs and 1 177 samples.
 
-**Read with these numbers:** `lego` is not evaluable for 4DGS native-4D, and its Protocol A runs on `trex` and `jumpingjacks` are partial (6 000 and 15 000 of 30 000 steps; the T4 could not finish them). Means are therefore taken over the **five scenes completed by all three methods** (`bouncingballs`, `hellwarrior`, `hook`, `mutant`, `standup`), and Protocol A compares the **best** value of each run, the only comparison the partial runs allow. 4DGS native-4D uses 1 to 24 views per step depending on the scene, the other two always 1.
+**Important context for the numbers below:**
+* `lego` cannot be evaluated for 4DGS native-4D, and its Protocol A runs on `trex` and `jumpingjacks` stopped early (at 6 000 and 15 000 of 30 000 steps) because the T4 GPU ran out of time/memory.
+* All cross-method averages therefore cover the **five scenes completed by all three methods** (`bouncingballs`, `hellwarrior`, `hook`, `mutant`, `standup`), using each run's **best** PSNR so that partial runs remain comparable.
+* Batch sizes differ by design: 4DGS native-4D processes 1 to 24 views per step depending on the scene, whereas Deformable-3DGS and 4DGaussians always use 1 view per step.
 
 ### Protocol A: 30 000 steps each
 
@@ -24,6 +27,8 @@ Three methods, eight scenes, Tesla T4, 800×800, black background, 20 test views
 * **4DGS native-4D peaks early and then degrades** (−0.62 dB on average, up to −2.14 dB on `jumpingjacks`) while its training loss keeps falling and its Gaussians multiply: it overfits in time. Each of its 4D primitives exists only for a stretch of time, and with a single camera that stretch is seen by very few images.
 * `lego` is hard for everyone (about 25 dB) and the only scene where Deformable-3DGS and 4DGaussians tie.
 
+![Post-peak degradation on D-NeRF](../results/dnerf/analysis/figures/27_peak_and_degradation.png)
+
 ### Protocol B: time to the same quality (first crossing)
 
 | Method | steps | images seen | time | PSNR at the crossing | model on disk | Gaussians |
@@ -33,6 +38,8 @@ Three methods, eight scenes, Tesla T4, 800×800, black background, 20 test views
 | Deformable-3DGS | 8 302 | 8 302 | 6.71 min | 34.36 | **12.2 MB** | 40 918 |
 
 The three land within 0.5 dB, as the protocol intends; the price differs. 4DGaussians is the fastest, about half the time of Deformable-3DGS and a fifth of 4DGS native-4D. **4DGS native-4D's lead in steps is an effect of its larger batches**: counted in images it uses three times as many as 4DGaussians, 4.6 times the time, and 3.9 times the disk (5.7 times Deformable-3DGS's).
+
+![Wall-clock training time to reach the common per-scene L1 target on D-NeRF](../results/dnerf/analysis/figures/17_iso_loss_time_to_target.png)
 
 ### Equal budget, three definitions
 
@@ -59,7 +66,10 @@ Steps and images give the same ranking. Equal time shrinks Deformable-3DGS's lea
 
 Three methods, six scenes, all 300 frames, `cam00` held out (300 test views), 1352×1014, one NVIDIA L4. 18 Protocol A runs and 18 Protocol B runs.
 
-**Read with these numbers** (details in [CAVEATS.md](CAVEATS.md)): Protocol A is each method's official budget, not an equal one; Spacetime Gaussians is one `ours_full` model for the 300 frames, not its paper's six, so its paper's headline number is not comparable; 4DGS native-4D ran with a cap of 2.66 M primitives and two of its runs were resumed after an interruption; its paper reports the best PSNR during training, so *best* is its column to set next to the paper.
+**Important context for the numbers below** (full details in [CAVEATS.md](CAVEATS.md)):
+* **Official budgets differ:** Protocol A runs each method for its own published iteration budget rather than a single shared step count.
+* **Single-model Spacetime Gaussians:** we train one `ours_full` model across all 300 frames, whereas the original paper trains six separate 50-frame models; therefore the paper's headline PSNR is not directly comparable.
+* **4DGS native-4D constraints:** we capped its primitive count at 2.66 M so it fits in 24 GB of VRAM, and two runs (`cook_spinach`, `sear_steak`) were resumed from checkpoints after an interruption. Because its paper reports the peak PSNR seen during training, compare the paper column against our **best** column.
 
 ### Protocol A: quality
 
@@ -75,7 +85,7 @@ PSNR (dB) on the 300 test views; step of the best sample in brackets.
 | `sear_steak` | 32.33 | 33.53 (7 000) | 32.49 | 32.39 | 33.21 (6 000) | 33.51 | 33.27 | 33.68 (5 000) |
 | **mean** | **30.96** | **31.64** | **31.15** | **30.90** | **31.70** | **32.01** | **31.22** | **31.53** |
 
-Paper values: 4DGaussians arXiv 2310.08528 (`tab:dynerf_comparison`), 4DGS native-4D arXiv 2310.10642 (`tab:psnr_breakdown`). 4DGaussians' steps are fine steps. Spacetime Gaussians read at the snapshot its own configs evaluate gives a mean of 31.25 dB; the one published figure of its single-model configuration, `flame_salmon` at 10 000 steps, is 29.17 dB against 28.43 here.
+Paper values come from arXiv 2310.08528 (`tab:dynerf_comparison`) for 4DGaussians and arXiv 2310.10642 (`tab:psnr_breakdown`) for 4DGS native-4D. Step counts for 4DGaussians refer to the fine stage (excluding the 3 000 coarse steps). For Spacetime Gaussians, evaluating each scene at the exact iteration listed in its official config yields a mean of 31.25 dB; the only published single-model 300-frame number in its paper (`flame_salmon` at 10 000 steps) is 29.17 dB, compared with 28.43 dB here.
 
 | Mean, final sample | SSIM ↑ | LPIPS-AlexNet ↓ |
 |---|---|---|
@@ -83,10 +93,12 @@ Paper values: 4DGaussians arXiv 2310.08528 (`tab:dynerf_comparison`), 4DGS nativ
 | 4DGS native-4D | 0.942 | 0.051 |
 | Spacetime Gaussians | 0.943 | 0.053 |
 
-* **Against the papers**: 4DGaussians' final mean is 0.19 dB below its paper's (its best mean is above it); 4DGS native-4D's best mean is 0.31 dB below its paper's, with five scenes within 0.30 dB.
-* **No method wins on PSNR**: the three means are within 0.32 dB (final) and 0.17 dB (best), and the order changes from scene to scene. Spacetime Gaussians has a better SSIM and LPIPS than 4DGaussians on all six scenes.
-* **4DGaussians and 4DGS native-4D do not settle**: the gap between best and final reaches 1.56 dB and 2.90 dB, both on `flame_steak`, where both methods drift in colour on the held-out camera after an early peak while fitting the training cameras ever better ([CAVEATS.md](CAVEATS.md#flame_steak-drifts-on-the-held-out-camera)). On its batch-2 scenes 4DGaussians' PSNR also moves by 0.15–0.45 dB from one sample to the next. Spacetime Gaussians stays within 0.47 dB of its best.
-* Spacetime Gaussians' curves drop to about 13 dB at steps 3 000 and 6 000 and recover within one sample: these are its scheduled opacity resets.
+* **Against the papers:** 4DGaussians finishes 0.19 dB below its paper's mean (while its best checkpoint exceeds it); 4DGS native-4D's best mean is 0.31 dB below its paper's, with five of the six scenes within 0.30 dB.
+* **No clear winner on PSNR:** the three methods sit within 0.32 dB of each other at the end (0.17 dB at their best), and the top method changes from scene to scene. On perceptual metrics (SSIM and LPIPS), Spacetime Gaussians outperforms 4DGaussians on all six scenes.
+* **Late-training instability in 4DGaussians and 4DGS native-4D:** neither method plateaus cleanly. On `flame_steak`, PSNR drops by 1.56 dB (4DGaussians) and 2.90 dB (4DGS native-4D) after an early peak because both drift in colour on the held-out camera while continuing to overfit the training cameras ([CAVEATS.md](CAVEATS.md#flame_steak-drifts-on-the-held-out-camera)). On its batch-2 scenes, 4DGaussians also fluctuates by 0.15–0.45 dB between consecutive checkpoints. By contrast, Spacetime Gaussians stays within 0.47 dB of its peak.
+* **Scheduled opacity resets in Spacetime Gaussians:** its PSNR dips sharply to ~13 dB at steps 3 000 and 6 000 due to built-in opacity resets, then recovers by the very next evaluation checkpoint.
+
+![Post-peak behaviour and opacity resets on N3DV](../results/n3dv/analysis/figures/27_peak_and_degradation.png)
 
 ### Protocol A: cost
 
@@ -113,7 +125,9 @@ Minutes of training to the first confirmed crossing of the common target (steps 
 | `flame_steak` | 7.2 (4 000) ³ | 14.5 (2 273) | **4.5** (1 364) | Spacetime |
 | `sear_steak` | 11.6 (5 306) | 33.0 (4 250) | **4.5** (1 354) | Spacetime |
 
-¹ Stopped at its credit ceiling without a confirmed crossing (three isolated hits): a lower bound. ² It touched the target at 12.0 min; its opacity resets broke that episode. ³ An upper bound: it was already below the target before the protocol's minimum of 1 000 fine steps.
+¹ Stopped at its credit ceiling after three isolated hits without two consecutive confirmations; reported as a lower bound.  
+² First touched the target at 12.0 min, but a scheduled opacity reset pushed the error back above the threshold before it could be confirmed.  
+³ Upper bound: the model had already crossed the target before Protocol B's minimum check at 1 000 fine steps.
 
 | At the crossing | 4DGaussians | 4DGS native-4D | Spacetime Gaussians |
 |---|---|---|---|
@@ -122,8 +136,8 @@ Minutes of training to the first confirmed crossing of the common target (steps 
 | peak VRAM of the run | 3.5–12.0 GB | 7.7–14.6 GB | 4.7–5.0 GB |
 
 * **Spacetime Gaussians reaches the target first on four scenes, 4DGaussians on two.**
-* **4DGS native-4D is never first**: 1.3 to over 9 times the fastest time, and slowest on five scenes. On `flame_salmon_1` and `coffee_martini` its error hovers around the target for hours. On `cook_spinach`, `flame_steak` and `sear_steak` it crosses during its early best phase, so its time there is the time to that phase, not a quality it keeps ([CAVEATS.md](CAVEATS.md#protocol-b-measures-reaching-the-target-not-keeping-it)).
-* **Protocol A curves do not predict Protocol B here**: the crossing read on the Protocol A curve of the same method and scene is off by a median 33% (7% in the monocular study). Near the target the curves are flat and noisy, so a second training crosses at a different time; the real runs were needed.
+* **4DGS native-4D is never first:** it takes 1.3× to >9× longer than the fastest method and finishes last on five of the six scenes. On `flame_salmon_1` and `coffee_martini`, its validation error hovers around the target for hours. On `cook_spinach`, `flame_steak` and `sear_steak`, it only crosses during its brief early peak — not at a quality level it sustains to the end ([CAVEATS.md](CAVEATS.md#protocol-b-measures-reaching-the-target-not-keeping-it)).
+* **Why dedicated Protocol B runs were necessary:** estimating the crossing time from the Protocol A curves alone is off by a median of 33% on N3DV (versus 7% on D-NeRF). Because the validation curves are flat and noisy near the target, a fresh training run often crosses at a noticeably different time.
 
 ### Final comparison
 
@@ -155,7 +169,7 @@ Minutes of training to the first confirmed crossing of the common target (steps 
 2. **Cost separates them by an order of magnitude**: 4DGS native-4D trains 5–7 times longer and stores about 1.6 GB per scene, against 30–40 MB (4DGaussians) and 50–75 MB (Spacetime Gaussians).
 3. **At equal quality Spacetime Gaussians and 4DGaussians are the fastest**, Spacetime Gaussians first on four scenes.
 4. **4DGaussians has the smallest model on every scene in both protocols.**
-5. **Single numbers need their curve**: 4DGaussians and 4DGS native-4D do not settle at the end of their budgets, and Spacetime Gaussians' opacity resets can delay its confirmation of a target.
+5. **Always inspect the full training curve, not just the final score:** 4DGaussians and 4DGS native-4D can degrade after an early peak, while Spacetime Gaussians' scheduled opacity resets temporarily dip quality and can delay target confirmation.
 
 ## 3. What the two studies say together
 

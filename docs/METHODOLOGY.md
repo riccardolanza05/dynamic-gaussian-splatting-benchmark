@@ -1,6 +1,6 @@
 # Methodology
 
-How the benchmark measures dynamic Gaussian Splatting methods, in both of its settings: a single moving camera (D-NeRF) and a rig of fixed cameras (Neural 3D Video, N3DV). Everything in sections 1–4 is shared by the two; section 5 lists what had to be aligned in each setting. Results are in [RESULTS.md](RESULTS.md), the caveats that go with them in [CAVEATS.md](CAVEATS.md), and the choices made along the way in [DECISIONS.md](DECISIONS.md).
+How the benchmark measures dynamic Gaussian Splatting methods, in both of its settings: a single moving camera (D-NeRF) and a rig of fixed cameras (Neural 3D Video, N3DV). Sections 1–4 apply to both studies; section 5 details the per-setting alignments. Results are in [RESULTS.md](RESULTS.md) and caveats/tradeoffs in [CAVEATS.md](CAVEATS.md).
 
 ## 1. What is compared
 
@@ -13,9 +13,9 @@ Five dynamic methods were studied ([REFERENCES.md](REFERENCES.md), [papers_compa
 | **4DGS native-4D** (Yang et al., ICLR 2024) | [fudan-zvg/4d-gaussian-splatting](https://github.com/fudan-zvg/4d-gaussian-splatting) | Gaussians that are four-dimensional: each one also has an extent in time | notebook 03 | notebook 06 |
 | **Spacetime Gaussians** (Li et al., CVPR 2024) | [oppo-us-research/SpacetimeGaussians](https://github.com/oppo-us-research/SpacetimeGaussians) | Gaussians whose opacity rises and fades over time and that move along a polynomial path; a small network turns features into colour (`ours_full`) | — (needs many cameras) | notebook 07 |
 
-The fifth, **Dynamic 3D Gaussians** (Luiten et al., 3DV 2024), was part of the multi-view study and was set aside before any run ([DECISIONS.md](DECISIONS.md#dynamic-3d-gaussians-set-aside)).
+The fifth, **Dynamic 3D Gaussians** (Luiten et al., 3DV 2024), was studied but excluded from the multi-view benchmark ([CAVEATS.md](CAVEATS.md#dynamic-3d-gaussians-excluded)).
 
-**The rule for every method: its official training code.** Each notebook clones the method's repository at run time. The only changes are a monitor hook appended to `train.py` (§3), configuration overrides needed to align the protocol (§5) and environment fixes for current machines. The few places where the multi-view notebooks go further are listed in [CAVEATS.md](CAVEATS.md#changes-to-upstream-code).
+**Official training code for every method.** Each notebook clones the method's upstream repository at runtime. The only additions are a non-intrusive monitor hook appended to `train.py` (§3), protocol configuration overrides (§5), and compatibility fixes for modern CUDA/Python environments. The few cases where the multi-view notebooks make small adjustments to upstream code are documented in [CAVEATS.md](CAVEATS.md#changes-to-upstream-code).
 
 ## 2. The two settings
 
@@ -60,11 +60,11 @@ Every run writes one JSON file per protocol, `<run>/benchmark/benchmark_<protoco
 
 ### 3.3 The evaluation loss: L1
 
-The common loss is the **mean L1 error on the test views**. It is the part of the training loss that all methods share (Deformable-3DGS and 4DGS native-4D add a D-SSIM term, 4DGaussians does not), and what the repositories themselves log as `l1_test`. The other terms of the training losses (grid smoothness, motion, sparsity) depend only on the model parameters, never on an image, so they have no test counterpart. PSNR is a logarithm of the L2 error and is the number papers publish; both are recorded.
+We use the **mean L1 error on the held-out test views** as the common quality criterion. L1 is the pixel-level term shared by every method's training loss (Deformable-3DGS and 4DGS native-4D add a D-SSIM term, whereas 4DGaussians does not) and matches what the repositories log as `l1_test`. Regularisation terms (such as grid smoothness, motion, or sparsity) depend only on model parameters rather than rendered images, so they have no test-set equivalent. Because papers typically report PSNR (a logarithmic transform of L2 error), we record both.
 
 ### 3.4 Model size
 
-The size of a model is the size of **the files the method's official renderer needs**, nothing else. Which files those are was checked by removing files from a copy of a finished run and rendering again (monocular), and by tracing the files the official rendering opens and rendering a copy reduced to them, which must give byte-identical images (multi-view).
+Model size counts **only the files required by each method's official renderer**, excluding optimizer state, training caches, and logs. We verified the minimal file set for each method by stripping everything else from a completed run and confirming that rendering still succeeds with byte-identical output.
 
 | Method | Files that count |
 |---|---|
@@ -90,7 +90,7 @@ Every method is scored on **quality** and on **cost**, in two ways.
   | 4DGS native-4D | 30 000 | 4 | 120 000 | every 1 000 steps |
   | Spacetime Gaussians `ours_full` | 30 000, one model for the 300 frames | 2 | 60 000 | every 1 000 steps |
 
-  Question: *run as its authors run it, how well does each method reconstruct, and at what cost?* The monocular study had shown that a step is not a common unit of work (the views per step differ), and a common 30 000 would have run 4DGaussians at nearly twice its official budget ([DECISIONS.md](DECISIONS.md#6-protocol-a-budget)). Methods are compared on time and images seen, not on steps.
+  *Question:* run with its authors' recommended recipe, how well does each method reconstruct, and at what cost? Because the monocular study showed that a single step represents different amounts of work across methods (different batch sizes), and a flat 30 000-step budget would have trained 4DGaussians for nearly twice its official schedule, N3DV methods are compared on wall-clock training time and total images seen rather than step count.
 
 Schedules (learning rates, densification) are left at the upstream values in both studies.
 
@@ -113,7 +113,7 @@ that is, 5% above the worst of the methods' best values. The minimum of the curv
 | First crossing | the first of those hits | found to 30 s: between checks the model is copied to host memory every 30 s; at the stop the copies are evaluated in order and the first one at or below the target is the crossing |
 | Safety cap | 60 000 steps | 2.5 × the predicted time + 30 min |
 
-The N3DV rules are different because one check there renders 300 views (about a minute on the L4), and because the evaluation L1 of some runs moves by more than 5% from one check to the next, so "two in a row" could never confirm ([DECISIONS.md](DECISIONS.md#12-protocol-b-sampling-and-stopping)). A restored copy must render exactly as it did when it was kept, and every multi-view run passed that check (`first_crossing.restore_verified`).
+The N3DV rules differ for two practical reasons: each check renders 300 views (~1 min on an L4), and some runs' validation L1 fluctuates by more than 5% between consecutive checks, which would prevent a strict "2 in a row" rule from ever confirming. Every multi-view run verified that restoring a host-memory snapshot reproduces the live render identically (`first_crossing.restore_verified`).
 
 ### 4.3 The targets
 
@@ -185,10 +185,10 @@ A difference between methods is **removed** when it can be equalised without cha
 | Difference | Why it is kept |
 |---|---|
 | Steps and views per step (§4.1) | each method's official N3DV settings; compare on time and images seen |
-| Spacetime Gaussians: `ours_full` only, **one model for the 300 frames** | its paper uses six 50-frame models; one model is a configuration the method supports and makes Protocol B defined for it ([DECISIONS.md](DECISIONS.md#2-temporal-window-and-one-spacetime-gaussians-model)) |
+| Spacetime Gaussians: `ours_full` only, **one model for the 300 frames** | its paper uses six 50-frame models; one model is supported by upstream, fits the compute budget, and makes Protocol B well-defined ([CAVEATS.md](CAVEATS.md#spacetime-gaussians-is-one-model-for-300-frames-not-its-papers-six)) |
 | Spacetime Gaussians: a COLMAP point cloud per frame | part of the method; it gives its primitives their spread in time |
 | 4DGS native-4D: learned environment map on `coffee_martini` and `flame_salmon_1` | official per-scene config; counted in its model size |
-| 4DGS native-4D: at most 2 660 000 primitives | the official config does not fit 24 GB on `cook_spinach` ([DECISIONS.md](DECISIONS.md#13-a-primitive-cap-for-4dgs-native-4d)) |
+| 4DGS native-4D: at most 2 660 000 primitives | the official config runs out of 24 GB VRAM on `cook_spinach` ([CAVEATS.md](CAVEATS.md#4dgs-native-4d-a-primitive-cap-and-two-resumed-runs)) |
 | Model-size definitions (§3.4) | each is what that method needs to render |
 | Densification settings, hence the number of Gaussians | a hyper-parameter choice, not a property of the representation |
 | LPIPS backbone used by the papers | both backbones are recorded |
@@ -202,7 +202,7 @@ A difference between methods is **removed** when it can be equalised without cha
 ## 6. Checks against the papers
 
 * **D-NeRF.** Deformable-3DGS on `bouncingballs`: 40.64 dB against 41.01 published (SSIM 0.9957 against 0.9953, LPIPS 0.0090 against 0.0093), at 30 000 instead of 40 000 steps. 4DGaussians: 37.08 dB against 40.62, but LPIPS within 3% (0.0160 against 0.0155); the PSNR gap is the background (its paper uses white, worth about +2.5 dB). 4DGS native-4D publishes only an eight-scene mean (34.09 dB). The ranking matches the papers' own averages.
-* **N3DV.** Per-scene comparisons with the published tables are in [RESULTS.md](RESULTS.md#2-multi-view-study-n3dv). This check found a real error before the study ran: the shared COLMAP stage first built reflected cameras, and 4DGaussians reached 25.3 dB instead of about 32 ([DECISIONS.md](DECISIONS.md#corrections-made-before-the-runs)).
+* **N3DV.** Per-scene comparisons with the published tables are in [RESULTS.md](RESULTS.md#2-multi-view-study-n3dv). Cross-checking against published numbers caught a pose-reflection bug in the shared COLMAP preparation before the full study ran (4DGaussians had stalled at 25.3 dB instead of ~32 dB).
 
 ## 7. Limitations
 

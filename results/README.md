@@ -29,11 +29,14 @@ One folder per run, named after the scene and the protocol:
 | `…_full_block300` | Spacetime Gaussians, `ours_full`, one model for the 300 frames |
 | `…_partial` | stopped before the end: 4DGS native-4D `trex` and `jumpingjacks` (D-NeRF, Protocol A); `coffee_martini` (N3DV, Protocol B, no confirmed crossing) |
 
-Inside each, `benchmark/` holds:
+Inside each run folder, `benchmark/` contains:
 
-* `benchmark_config.json`: the configuration of the run (method, scene, budget, views per step, resolution, frames, …);
-* `benchmark_iterations.json` (Protocol A) or `benchmark_target_eval_loss.json` (Protocol B): the summary (status, best PSNR, peak VRAM, and where measured the model size in `storage`; for N3DV Protocol B runs also the `first_crossing` record) and `entries`, one per sample, with `iteration`, `images_seen`, `training_time_s`, `psnr`, `ssim`, `lpips` (VGG), `lpips_alex` (N3DV), `eval_l1_loss`, `num_gaussians` and, in N3DV, the memory peaks up to that sample (`peak_vram_mb_so_far`, `peak_host_ram_mb_pss_so_far`) and, in Protocol A, the model size at that sample;
-* N3DV only: `resource_series.json` (the memory samples every 2 s) and `attempts.txt`. Two resumed 4DGS native-4D runs also keep `benchmark_iterations.before_resume.json`, which the analysis ignores.
+* **`benchmark_config.json`** — run configuration (method, scene, iteration budget, views per step, resolution, frame count).
+* **`benchmark_iterations.json`** (Protocol A) or **`benchmark_target_eval_loss.json`** (Protocol B) — top-level summary (status, best PSNR, peak VRAM, final model size, and Protocol B's `first_crossing` record) plus an `entries` list with one record per evaluation checkpoint:
+  * quality metrics: `psnr`, `ssim`, `lpips` (VGG), `lpips_alex` (N3DV), `eval_l1_loss`;
+  * progress & size: `iteration`, `images_seen`, `training_time_s`, `num_gaussians`;
+  * N3DV-only: running memory peaks (`peak_vram_mb_so_far`, `peak_host_ram_mb_pss_so_far`) and per-checkpoint model size (Protocol A).
+* **N3DV-only auxiliary logs:** `resource_series.json` (GPU/RAM samples recorded every 2 s) and `attempts.txt`. The two resumed 4DGS native-4D runs also keep `benchmark_iterations.before_resume.json`, which the analysis scripts ignore.
 
 Field definitions are in [docs/METHODOLOGY.md](../docs/METHODOLOGY.md#3-how-the-measurements-are-taken). Trained models, videos and snapshots are not in the repository: see [docs/REPRODUCING.md](../docs/REPRODUCING.md#5-trained-models-and-videos-multi-view-study).
 

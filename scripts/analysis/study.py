@@ -134,7 +134,7 @@ else:
     DATASET = "Neural 3D Video (multi-view)"
 
     # Dynamic 3D Gaussians was part of this study until 2026-10-02 and was then set aside
-    # (docs/DECISIONS.md, "Dynamic 3D Gaussians: set aside").
+    # (docs/CAVEATS.md, "Dynamic 3D Gaussians excluded").
     METHOD_DIR = {
         "4dgaussian_n3dv_output": "4DGaussians (Wu et al.)",
         "4dgs_fudan_n3dv_output": "4DGS native-4D (fudan-zvg)",
@@ -219,7 +219,7 @@ else:
         NUM_FRAMES = 300
         CAVEAT = ("Multi-view study, main: Neural 3D Video, all 300 frames of each scene (300 test "
                   "views), " + _COMMON + "Spacetime Gaussians is one ours_full model trained on all "
-                  "300 frames (docs/DECISIONS.md, decision 2), not the six 50-frame "
+                  "300 frames (docs/CAVEATS.md), not the six 50-frame "
                   "models of its paper. One run per method and scene.")
     else:
         # The short-window study: the first 50 frames, one Spacetime Gaussians block, and
