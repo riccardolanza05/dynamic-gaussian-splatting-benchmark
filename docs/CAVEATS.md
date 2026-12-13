@@ -1,16 +1,16 @@
 # Caveats
 
-What to keep in mind before quoting a number from [RESULTS.md](RESULTS.md). None of these is an open question: they are settled and in the code. The choices behind them are in [DECISIONS.md](DECISIONS.md).
+What to keep in mind before quoting a number from [RESULTS.md](RESULTS.md), along with the practical reasons behind key protocol choices.
 
 ## Both studies
 
 ### One run per configuration
 
-Every method, scene and protocol was trained once, with one seed. Differences of a few tenths of a dB between two methods on one scene could change with a second run, and so could a Protocol B time.
+Every method, scene and protocol was trained once (a single random seed). Differences of a few tenths of a dB on a single scene—and exact Protocol B crossing times—could shift slightly on a second run.
 
 ### A step is not the same amount of work
 
-The methods use different numbers of views per step (1–24 for 4DGS native-4D on D-NeRF; 2–4 on N3DV). Equal steps are therefore unequal training. Compare on training time or on images seen, which every run records.
+Methods process different numbers of views per optimisation step (1–24 for 4DGS native-4D on D-NeRF; 2–4 on N3DV). Equal step counts therefore represent unequal amounts of training work; use wall-clock training time or total images seen for fair comparisons.
 
 ### Times belong to one GPU and one implementation
 
@@ -63,27 +63,31 @@ A Protocol B run stops when 2 of its last 3 checks are at or below the target, a
 
 ### How the Protocol B runs went
 
-* **4DGS native-4D on `coffee_martini` has no confirmed crossing**: stopped at its credit ceiling after 193.6 min of training, with three isolated hits. Reported as a lower bound (> 193.6 min); its record is kept as `coffee_martini_f300_loss0p022278_partial`.
-* **The crossing is that of the confirmed episode.** Four runs touched the target once and lost it before confirming: Spacetime Gaussians on `coffee_martini` (touch at 16.9 min, crossing 21.4) and `cook_spinach` (12.0 and 32.0), both broken by its scheduled opacity resets; 4DGS native-4D on `flame_steak`, `sear_steak` and `flame_salmon_1`.
-* **4DGaussians on `flame_steak` is an upper bound**: it was below the target at fine step 768, before the protocol's minimum of 1 000 steps.
-* **One run was repeated**: 4DGaussians on `coffee_martini` stopped with a CUDA "illegal memory access" error at fine step 1 630; the second run, same code, finished normally.
+* **4DGS native-4D on `coffee_martini` did not confirm a crossing:** the run hit its compute-credit limit after 193.6 min with three isolated hits below the threshold (never two out of three consecutive checks). It is reported as a lower bound (`> 193.6 min`) and stored as `coffee_martini_f300_loss0p022278_partial`.
+* **Only confirmed crossings count:** four runs briefly touched the target once before falling back above it—Spacetime Gaussians on `coffee_martini` (first touch at 16.9 min, confirmed at 21.4 min) and `cook_spinach` (12.0 min vs. 32.0 min), both interrupted by scheduled opacity resets; and 4DGS native-4D on `flame_steak`, `sear_steak` and `flame_salmon_1`.
+* **4DGaussians on `flame_steak` is an upper bound:** it had already crossed the target by fine step 768, before Protocol B's minimum check at 1 000 fine steps.
+* **One repeated run:** 4DGaussians on `coffee_martini` hit a transient CUDA illegal memory access at fine step 1 630; a second run with identical code completed normally.
 
 ### `coffee_martini` includes one unsynchronised camera
 
-`cam13` of `coffee_martini` is out of step with the others (dataset issue [facebookresearch/Neural_3D_Video#5](https://github.com/facebookresearch/Neural_3D_Video/issues/5)). The three repositories use it as released, and so does this study ([DECISIONS.md](DECISIONS.md#11-the-unsynchronised-camera-of-coffee_martini)).
+`cam13` of `coffee_martini` is out of step with the others (dataset issue [facebookresearch/Neural_3D_Video#5](https://github.com/facebookresearch/Neural_3D_Video/issues/5)). Because all three official repositories keep it as released, this study does the same so results stay comparable with the papers.
+
+### Dynamic 3D Gaussians excluded
+
+Dynamic 3D Gaussians (Luiten et al., 3DV 2024) was studied but excluded from the multi-view benchmark: it is primarily a dense 3D tracking method whose published N3DV quality trails the three benchmarked methods (30.67 dB PSNR, 0.099 LPIPS, 2.7 GB model), its training cost scales linearly with frame count (608 000 steps for 300 frames), it requires foreground masks not provided by N3DV, and early stopping under Protocol B would truncate the sequence rather than reduce quality uniformly.
 
 ### Changes to upstream code
 
-Beyond the monitor hook, configuration and environment fixes:
+Beyond attaching the monitor hook, setting protocol configs, and fixing environment/build issues:
 
-* **Notebook 05 (4DGaussians)** makes two hard-coded frame counts readable from the configuration. At 300 frames they keep the upstream value, so nothing changes in this study; pristine copies are kept as `*.orig`.
-* **Notebook 07 (Spacetime Gaussians)** closes, from the monitor code, a decoded copy of each frame that upstream's loader keeps alive next to the training tensor (about 31 GB at 300 frames; the first attempt ran out of 62 GB of RAM). What the model trains on is unchanged.
-* **Notebook 07** also runs upstream's `test.py` through a launcher that adapts one call to current scikit-image (`channel_axis=-1`, `data_range=1.0`). It affects only a secondary value printed by `test.py`.
-* **Notebook 06** loads its model for rendering with the repository's own `restore()`, as `train.py` does to resume, instead of a constructor argument that rejects training checkpoints. No repository file is changed.
+* **Notebook 05 (4DGaussians):** exposes two hard-coded 300-frame constants via an environment variable so shorter windows are possible. At 300 frames the values are unchanged; pristine copies are kept as `*.orig`.
+* **Notebook 07 (Spacetime Gaussians):** frees a redundant decoded copy of each training frame that upstream's loader keeps alongside the training tensor (~31 GB at 300 frames, which otherwise overflows 62 GB of host RAM). Training inputs are bit-identical.
+* **Notebook 07:** wraps upstream's `test.py` to pass `channel_axis=-1, data_range=1.0` to modern `scikit-image` (affects only a secondary printout from `test.py`).
+* **Notebook 06 (4DGS native-4D):** loads checkpoints for video rendering via the repository's own `restore()` helper (the same path `train.py` uses for resuming) instead of a constructor flag that rejects training checkpoints. No upstream file is modified.
 
 ### Notebooks 05–07 are generated
 
-The three multi-view notebooks are assembled by a generator that is not published, so that the monitor core is byte-identical in the three (its check suite verifies that, and that each notebook is valid and consistent). The committed `.ipynb` files are the reference. The checks need no GPU; the notebooks were proven on real runs by the smoke and pilot runs and then by the study itself.
+The three multi-view notebooks are assembled from a local generator (kept outside the public repo) so that the shared monitor core is byte-identical across all three. The committed `.ipynb` files are the self-contained reference; every notebook was validated end-to-end on real GPU runs.
 
 ### Videos instead of a real-time viewer
 

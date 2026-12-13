@@ -51,9 +51,9 @@ Means over the five scenes all methods completed:
 
 [![sear_steak: ground truth and the three methods on the held-out camera](media/n3dv/sear_steak_gt_vs_methods.gif)](media/n3dv/sear_steak_gt_vs_methods.mp4)
 
-The same scene with time frozen, seen from viewpoints between the cameras: the camera sweeps across the rig along the same path for the three methods (N3DV's cameras all face the kitchen, so the sweep stays within their arc). Click for the full clip; the other scenes are in [`media/n3dv/sweeps/`](media/n3dv/sweeps).
+The same scene with time frozen at the midpoint (`frame 150`), seen from a continuous camera sweep across the rig while all three models **evolve side by side on a shared training-time clock** (the bottom bar shows elapsed training minutes, live step, PSNR and model size; once 4DGaussians and Spacetime Gaussians finish, the clock fast-forwards so 4DGS native-4D's full 404-minute run fits in 22.5 s). Click for the full-resolution MP4; all six scenes are in [`media/n3dv/sweeps/`](media/n3dv/sweeps).
 
-[![sear_steak: camera sweep with time frozen, three methods side by side](media/n3dv/sear_steak_orbit.gif)](media/n3dv/sweeps/sear_steak_sweeps.mp4)
+[![sear_steak: continuous camera sweep during training, three methods side by side](media/n3dv/sear_steak_orbit.gif)](media/n3dv/sweeps/sear_steak_sweeps.mp4)
 
 
 Means over the six scenes (all 300 frames, 300 test images per scene):
@@ -88,8 +88,7 @@ Every number, with its caveats: [docs/RESULTS.md](docs/RESULTS.md). One run per 
 ├── docs/
 │   ├── METHODOLOGY.md    how everything is measured, protocols, targets, alignments
 │   ├── RESULTS.md        all results, both studies, and what they mean
-│   ├── CAVEATS.md        what to keep in mind before quoting a number
-│   ├── DECISIONS.md      the choices made along the way, and why
+│   ├── CAVEATS.md        limitations, protocol choices, and what to keep in mind
 │   ├── REPRODUCING.md    how to rerun training and analysis; trained models
 │   └── REFERENCES.md     papers and BibTeX
 ├── results/     raw measurements of every run, and tables, figures, dashboards (dnerf/, n3dv/)
