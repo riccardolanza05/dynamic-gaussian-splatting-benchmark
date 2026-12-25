@@ -51,9 +51,13 @@ Means over the five scenes all methods completed:
 
 [![sear_steak: ground truth and the three methods on the held-out camera](media/n3dv/sear_steak_gt_vs_methods.gif)](media/n3dv/sear_steak_gt_vs_methods.mp4)
 
-The same scene with time frozen at the midpoint (`frame 150`), seen from a continuous camera sweep across the rig while all three models **evolve side by side on a shared training-time clock** (the bottom bar shows elapsed training minutes, live step, PSNR and model size; once 4DGaussians and Spacetime Gaussians finish, the clock fast-forwards so 4DGS native-4D's full 404-minute run fits in 22.5 s). Click for the full-resolution MP4; all six scenes are in [`media/n3dv/sweeps/`](media/n3dv/sweeps).
+The three final Protocol A models side by side on *flame_salmon_1*: all 300 real video frames (`10 s`) play in real time while a horizon-locked camera glides along a smooth elliptical 3D orbit inside the capture rig (exact same physical trajectory for all three methods, `roll = 0°`). Click for the full-resolution MP4; all six scenes are in [`media/n3dv/orbits/`](media/n3dv/orbits).
 
-[![sear_steak: continuous camera sweep during training, three methods side by side](media/n3dv/sear_steak_orbit.gif)](media/n3dv/sweeps/sear_steak_sweeps.mp4)
+[![flame_salmon_1: 4D elliptical orbit of the final models, three methods side by side](media/n3dv/flame_salmon_1_orbit.gif)](media/n3dv/orbits/flame_salmon_1_orbit.mp4)
+
+How the three models converge during training (*sear_steak*, scene time frozen at the midpoint `frame 150`), viewed along the same smooth elliptical 3D orbit while all three panels **evolve side by side on a shared training-time clock** (the bottom bar shows elapsed training minutes, live step, PSNR and model size; once 4DGaussians and Spacetime Gaussians finish, the clock fast-forwards so 4DGS native-4D's full 404-minute run fits in 24 s). Click for the full-resolution MP4; all six scenes are in [`media/n3dv/sweeps/`](media/n3dv/sweeps).
+
+[![sear_steak: smooth elliptical orbit during training, three methods side by side](media/n3dv/sear_steak_evolution.gif)](media/n3dv/sweeps/sear_steak_sweeps.mp4)
 
 
 Means over the six scenes (all 300 frames, 300 test images per scene):
